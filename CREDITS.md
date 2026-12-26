@@ -125,6 +125,26 @@ Every picture and video is openly licensed. They have been resized or shortened;
 | photo | [Cheering for the Artemis II crew](https://images.nasa.gov/details/SLS_MAF_20260401_ArtemisIIPreLaunch_01) | NASA/Michael DeMocker, Public domain |
 | photo | [The eclipse, step by step](https://images.nasa.gov/details/NHQ202608120208) | NASA/Bill Ingalls, Public domain |
 | photo | [Stars drawing circles](https://images.nasa.gov/details/iss073e0427643) | NASA, Public domain |
+| photo | [Mountains of gas, 7,600 light-years away](https://images.nasa.gov/details/carina_nebula) | NASA, ESA, CSA, STScI, Public domain |
+| photo | [One dying star, seen in two kinds of light](https://images.nasa.gov/details/southern_ring_nebula) | NASA, ESA, CSA, STScI, Public domain |
+| photo | [A selfie on Mars](https://images.nasa.gov/details/PIA19808) | NASA/JPL-Caltech/MSSS, Public domain |
+| photo | [A rover and its helicopter on Mars](https://images.nasa.gov/details/PIA24542) | NASA/JPL-Caltech/MSSS, Public domain |
+| photo | [A selfie in open space](https://images.nasa.gov/details/iss061e058345) | NASA, Public domain |
+| photo | [Saturn in its true colours](https://images.nasa.gov/details/PIA06193) | NASA/JPL/Space Science Institute, Public domain |
+| photo | [Pluto has a heart](https://images.nasa.gov/details/PIA19952) | NASA/JHUAPL/SwRI, Public domain |
+| photo | [Earthrise, Christmas Eve 1968](https://images.nasa.gov/details/as08-14-2383) | NASA/Bill Anders, Public domain |
+| photo | [A walk on the Moon, July 1969](https://images.nasa.gov/details/as11-40-5903) | NASA/Neil Armstrong, Public domain |
+| photo | [The Milky Way outside the window](https://images.nasa.gov/details/iss071e256593) | NASA, Public domain |
+| photo | [A rocket lights up the clouds](https://images.nasa.gov/details/AFRC2025-0170-04) | NASA, Public domain |
+| photo | [A rocket leaves a glowing cloud](https://images.nasa.gov/details/KSC-20261013-PH-SPX01_0010) | NASA/SpaceX, Public domain |
+| photo | [The Moon, close up](https://images.nasa.gov/details/art002e020904) | NASA, Public domain |
+| photo | [Holidays with Grandfather Frost](https://images.nasa.gov/details/iss012e14244) | NASA, Public domain |
+| photo | [Hats that won’t hang down](https://images.nasa.gov/details/iss014e10236) | NASA, Public domain |
+| photo | [A Santa hat in space](https://images.nasa.gov/details/iss026e009371) | NASA, Public domain |
+| photo | [Mount Fuji from space](https://images.nasa.gov/details/iss074e0459411) | NASA/Chris Williams, Public domain |
+| photo | [The Bahamas from space](https://images.nasa.gov/details/iss071e449837) | NASA, Public domain |
+| photo | [Tokyo Tower among the skyscrapers](https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan_(Night).jpg) | David Kernan, CC BY 4.0 ([licence](https://creativecommons.org/licenses/by/4.0)) |
+| photo | [New Year in Sydney, 2018](https://commons.wikimedia.org/wiki/File:Sydney_New_Years_Eve_celebrations_2018_(rainbow_fireworks).jpg) | Cabrils, CC BY-SA 4.0 ([licence](https://creativecommons.org/licenses/by-sa/4.0)) |
 | video | [A fire in a log hut](https://archive.org/details/nps-video-vafo-valley-forge-yule-log) | National Park Service, Public domain |
 | video | [Slow flames](https://archive.org/details/FireCUPhotoJPEG) | Jeffrey Beach, Beachfront Productions, CC BY 3.0 ([licence](https://creativecommons.org/licenses/by/3.0/)) |
 | video | [Snow falling in New Mexico](https://archive.org/details/nps-video-vall-light-snowfall-in-the-cabin-district) | National Park Service, L. Ray, Public domain |
@@ -151,6 +171,26 @@ Every picture and video is openly licensed. They have been resized or shortened;
 | video | [Day turns to night in Mazatlán, Mexico](https://images.nasa.gov/details/TIME%20WARP%20TOTAL%20SOLAR%20ECLIPSE%20TIMELAPSE_HD) | NASA, Public domain |
 | video | [Fireworks over Edmonton, Canada](https://archive.org/details/Flickr-7491478880) | Kurt Bauschardt, CC BY-SA 2.0 ([licence](https://creativecommons.org/licenses/by-sa/2.0/)) |
 | video | [Miao women at a festival, China](https://archive.org/details/Flickr-39819924650) | Arian Zwegers, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [The last sunset of 2013](https://archive.org/details/Flickr-11696873445) | Guilhem Vellut, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [Planes landing in Luxembourg](https://archive.org/details/Flickr-14170613729) | Tristan Schmurr, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [Old songs in Tokyo](https://archive.org/details/Flickr-14768876972) | andrew_annemarie (Flickr), CC BY-SA 2.0 ([licence](https://creativecommons.org/licenses/by-sa/2.0/)) |
+| video | [Moon jellyfish](https://archive.org/details/Flickr-17342142052) | Jim G, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [Purple-striped jellyfish](https://archive.org/details/Flickr-27141595224) | Jim G, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [A New Year’s greeting from Brittany](https://archive.org/details/Flickr-24082044706) | Yann Caradec, CC BY-SA 2.0 ([licence](https://creativecommons.org/licenses/by-sa/2.0/)) |
+| video | [Winter cabins in Ustaoset, Norway](https://archive.org/details/Flickr-26623970548) | Espen Faugstad, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [The Moon Festival’s full moon](https://archive.org/details/Flickr-31009736208) | Jay Huang, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [King penguins on the march](https://archive.org/details/Flickr-31187193570) | Gregory “Slobirdr” Smith, CC BY-SA 2.0 ([licence](https://creativecommons.org/licenses/by-sa/2.0/)) |
+| video | [Sunrise over Lake Kukkia, Finland](https://archive.org/details/Flickr-35371479584) | Tero Laakso, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [A dancing fountain](https://archive.org/details/Flickr-3633538182) | stevepj2009 (Flickr), CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [Victoria Harbour, Hong Kong](https://archive.org/details/Flickr-37096270371) | Chris Hoare, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [Marsalforn on Gozo, Malta](https://archive.org/details/Flickr-40790962292) | Dion Hinchcliffe, CC BY-SA 2.0 ([licence](https://creativecommons.org/licenses/by-sa/2.0/)) |
+| video | [Ten minutes of sunset, Iceland](https://archive.org/details/Flickr-6029726515) | riggott (Flickr), CC BY-SA 2.0 ([licence](https://creativecommons.org/licenses/by-sa/2.0/)) |
+| video | [Folk dancers in Madagascar](https://archive.org/details/Flickr-6065628348) | nh53 (Flickr), CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [Sunset at the Grand Canyon](https://archive.org/details/Flickr-8661965788) | Grand Canyon National Park, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [A night by the Empire State Building](https://archive.org/details/Flickr-21150339484) | Betsy Weber, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [Night clouds over the French Riviera](https://archive.org/details/Flickr-8668193433) | Tristan Schmurr, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [Our planet, from the Space Station](https://images.nasa.gov/details/Earth%20Views%20from%20the%20International%20Space%20Station) | NASA, Public domain |
+| video | [A supermoon rises over New Orleans](https://images.nasa.gov/details/MAF_20230801_SupermoonTL) | NASA, Public domain |
 
 ## Everything else
 

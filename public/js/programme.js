@@ -1,6 +1,6 @@
 // Decides what comes next. Pure logic, no DOM, so it can be tested.
 export const shuffle = (a, r = Math.random) => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const WEIGHT = { p_landmarks: 5, p_people: 4, p_culture: 4, p_snow: 3, p_fireworks: 3, p_year: 3, v_fireworks: 4, v_people: 3, v_culture: 3, v_fire: 1.5, v_snow: 2, v_countdown: 1.5, l_map: 2.5, l_globe: 2.5, l_places: 4, l_facts: 5, l_news: 1.5, l_fireworks: 2.5, l_count: 1, l_schedule: 1.5, l_join: 1.5, g_photos: 5, g_words: 4, g_polls: 2 };
+const WEIGHT = { p_landmarks: 5, p_people: 4, p_culture: 4, p_snow: 3, p_fireworks: 3, p_year: 3, p_space: 3, v_fireworks: 4, v_people: 3, v_culture: 3, v_world: 3, v_fire: 1.5, v_snow: 2, v_countdown: 1.5, l_map: 2.5, l_globe: 2.5, l_places: 4, l_facts: 5, l_news: 1.5, l_fireworks: 2.5, l_count: 1, l_schedule: 1.5, l_join: 1.5, g_photos: 5, g_words: 4, g_polls: 2 };
 export class Programme {
   constructor(random = Math.random) { this.r = random; this.decks = {}; this.recent = []; this.soon = []; }
   /** Put something (a new guest photo, say) at the front of the queue. */

@@ -2207,5 +2207,627 @@
   "credit": "Arian Zwegers, CC BY 2.0",
   "src": "https://archive.org/details/Flickr-39819924650",
   "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "cosmiccliffs",
+  "file": "photos/cosmiccliffs.jpg",
+  "type": "photo",
+  "cat": "p_space",
+  "tags": [
+   "space"
+  ],
+  "en": "Mountains of gas, 7,600 light-years away",
+  "sv": "Berg av gas, 7 600 ljusår bort",
+  "sub": {
+   "en": "The Carina Nebula, where new stars are born. Webb Telescope, 2022.",
+   "sv": "Carinanebulosan, där nya stjärnor föds. Webbteleskopet, 2022."
+  },
+  "credit": "NASA, ESA, CSA, STScI, Public domain",
+  "src": "https://images.nasa.gov/details/carina_nebula"
+ },
+ {
+  "id": "southernring",
+  "file": "photos/southernring.jpg",
+  "type": "photo",
+  "cat": "p_space",
+  "tags": [
+   "space"
+  ],
+  "en": "One dying star, seen in two kinds of light",
+  "sv": "En döende stjärna i två sorters ljus",
+  "sub": {
+   "en": "The Southern Ring Nebula. Webb Telescope, 2022.",
+   "sv": "Södra ringnebulosan. Webbteleskopet, 2022."
+  },
+  "credit": "NASA, ESA, CSA, STScI, Public domain",
+  "src": "https://images.nasa.gov/details/southern_ring_nebula"
+ },
+ {
+  "id": "curiosity",
+  "file": "photos/curiosity.jpg",
+  "type": "photo",
+  "cat": "p_space",
+  "tags": [
+   "space"
+  ],
+  "en": "A selfie on Mars",
+  "sv": "En selfie på Mars",
+  "sub": {
+   "en": "The Curiosity rover, August 2015. Put together from many pictures.",
+   "sv": "Rovern Curiosity, augusti 2015. Hopsatt av många bilder."
+  },
+  "credit": "NASA/JPL-Caltech/MSSS, Public domain",
+  "src": "https://images.nasa.gov/details/PIA19808"
+ },
+ {
+  "id": "perseverance",
+  "file": "photos/perseverance.jpg",
+  "type": "photo",
+  "cat": "p_space",
+  "tags": [
+   "space"
+  ],
+  "en": "A rover and its helicopter on Mars",
+  "sv": "En rover och dess helikopter på Mars",
+  "sub": {
+   "en": "April 2021. Ingenuity, in the background, was about to make its first flight.",
+   "sv": "April 2021. Ingenuity, i bakgrunden, skulle snart flyga för första gången."
+  },
+  "credit": "NASA/JPL-Caltech/MSSS, Public domain",
+  "src": "https://images.nasa.gov/details/PIA24542"
+ },
+ {
+  "id": "helmet",
+  "file": "photos/helmet.jpg",
+  "type": "photo",
+  "cat": "p_space",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "A selfie in open space",
+  "sv": "En selfie ute i rymden",
+  "sub": {
+   "en": "Andrew Morgan on a spacewalk, 22 November 2019.",
+   "sv": "Andrew Morgan på rymdpromenad, 22 november 2019."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss061e058345"
+ },
+ {
+  "id": "saturn",
+  "file": "photos/saturn.jpg",
+  "type": "photo",
+  "cat": "p_space",
+  "tags": [
+   "space"
+  ],
+  "en": "Saturn in its true colours",
+  "sv": "Saturnus i sina riktiga färger",
+  "sub": {
+   "en": "126 pictures from the Cassini spacecraft, October 2004.",
+   "sv": "126 bilder från rymdsonden Cassini, oktober 2004."
+  },
+  "credit": "NASA/JPL/Space Science Institute, Public domain",
+  "src": "https://images.nasa.gov/details/PIA06193"
+ },
+ {
+  "id": "pluto",
+  "file": "photos/pluto.jpg",
+  "type": "photo",
+  "cat": "p_space",
+  "tags": [
+   "space"
+  ],
+  "en": "Pluto has a heart",
+  "sv": "Pluto har ett hjärta",
+  "sub": {
+   "en": "A plain of ice, seen by New Horizons in July 2015. The colours are strengthened.",
+   "sv": "En slätt av is, fotograferad av New Horizons i juli 2015. Färgerna är förstärkta."
+  },
+  "credit": "NASA/JHUAPL/SwRI, Public domain",
+  "src": "https://images.nasa.gov/details/PIA19952"
+ },
+ {
+  "id": "earthrise",
+  "file": "photos/earthrise.jpg",
+  "type": "photo",
+  "cat": "p_space",
+  "tags": [
+   "space"
+  ],
+  "en": "Earthrise, Christmas Eve 1968",
+  "sv": "Jorduppgång, julafton 1968",
+  "sub": {
+   "en": "The crew of Apollo 8 were the first people to see this.",
+   "sv": "Besättningen på Apollo 8 var de första som såg detta."
+  },
+  "credit": "NASA/Bill Anders, Public domain",
+  "src": "https://images.nasa.gov/details/as08-14-2383"
+ },
+ {
+  "id": "aldrin",
+  "file": "photos/aldrin.jpg",
+  "type": "photo",
+  "cat": "p_space",
+  "tags": [
+   "space"
+  ],
+  "en": "A walk on the Moon, July 1969",
+  "sv": "En promenad på månen, juli 1969",
+  "sub": {
+   "en": "Buzz Aldrin, photographed by Neil Armstrong.",
+   "sv": "Buzz Aldrin, fotograferad av Neil Armstrong."
+  },
+  "credit": "NASA/Neil Armstrong, Public domain",
+  "src": "https://images.nasa.gov/details/as11-40-5903"
+ },
+ {
+  "id": "milkyway",
+  "file": "photos/milkyway.jpg",
+  "type": "photo",
+  "cat": "p_space",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "The Milky Way outside the window",
+  "sv": "Vintergatan utanför fönstret",
+  "sub": {
+   "en": "A Dragon spacecraft at the Space Station, July 2024.",
+   "sv": "En Dragon-farkost vid rymdstationen, juli 2024."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss071e256593"
+ },
+ {
+  "id": "nightlaunch",
+  "file": "photos/nightlaunch.jpg",
+  "type": "photo",
+  "cat": "p_space",
+  "tags": [
+   "space"
+  ],
+  "en": "A rocket lights up the clouds",
+  "sv": "En raket lyser upp molnen",
+  "sub": {
+   "en": "California, 16 November 2025. It carried a satellite that measures the sea level.",
+   "sv": "Kalifornien, 16 november 2025. Ombord fanns en satellit som mäter havsnivån."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/AFRC2025-0170-04"
+ },
+ {
+  "id": "launchcloud",
+  "file": "photos/launchcloud.jpg",
+  "type": "photo",
+  "cat": "p_year",
+  "tags": [
+   "space"
+  ],
+  "en": "A rocket leaves a glowing cloud",
+  "sv": "En raket lämnar ett lysande moln",
+  "sub": {
+   "en": "13 October 2026, just before sunrise in Florida.",
+   "sv": "13 oktober 2026, strax före soluppgången i Florida."
+  },
+  "credit": "NASA/SpaceX, Public domain",
+  "src": "https://images.nasa.gov/details/KSC-20261013-PH-SPX01_0010"
+ },
+ {
+  "id": "moonedge",
+  "file": "photos/moonedge.jpg",
+  "type": "photo",
+  "cat": "p_year",
+  "tags": [
+   "space"
+  ],
+  "en": "The Moon, close up",
+  "sv": "Månen på nära håll",
+  "sub": {
+   "en": "April 2026. Taken by the Artemis II crew on their way round.",
+   "sv": "April 2026. Tagen av Artemis II:s besättning på väg runt."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/art002e020904"
+ },
+ {
+  "id": "grandfatherfrost",
+  "file": "photos/grandfatherfrost.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "Holidays with Grandfather Frost",
+  "sv": "Helger med Farbror Frost",
+  "sub": {
+   "en": "Bill McArthur and Valery Tokarev on the Space Station, December 2005.",
+   "sv": "Bill McArthur och Valerij Tokarev på rymdstationen, december 2005."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss012e14244"
+ },
+ {
+  "id": "santahats",
+  "file": "photos/santahats.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "Hats that won’t hang down",
+  "sv": "Luvor som inte hänger ner",
+  "sub": {
+   "en": "The Space Station, Christmas Eve 2006.",
+   "sv": "Rymdstationen, julafton 2006."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss014e10236"
+ },
+ {
+  "id": "kellyhat",
+  "file": "photos/kellyhat.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "A Santa hat in space",
+  "sv": "En tomteluva i rymden",
+  "sub": {
+   "en": "Scott Kelly on the Space Station, December 2010.",
+   "sv": "Scott Kelly på rymdstationen, december 2010."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss026e009371"
+ },
+ {
+  "id": "fuji",
+  "file": "photos/fuji.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "Mount Fuji from space",
+  "sv": "Fuji från rymden",
+  "sub": {
+   "en": "It last erupted in 1707. Picture from April 2026.",
+   "sv": "Senaste utbrottet var 1707. Bilden är från april 2026."
+  },
+  "credit": "NASA/Chris Williams, Public domain",
+  "src": "https://images.nasa.gov/details/iss074e0459411"
+ },
+ {
+  "id": "bahamas",
+  "file": "photos/bahamas.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "The Bahamas from space",
+  "sv": "Bahamas från rymden",
+  "sub": {
+   "en": "The light blue is shallow water.",
+   "sv": "Det ljusblå är grunt vatten."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss071e449837"
+ },
+ {
+  "id": "tokyonight2",
+  "file": "photos/tokyonight2.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "Tokyo Tower among the skyscrapers",
+  "sv": "Tokyo Tower bland skyskraporna",
+  "credit": "David Kernan, CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan_(Night).jpg",
+  "licurl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ {
+  "id": "sydneyrainbow",
+  "file": "photos/sydneyrainbow.jpg",
+  "type": "photo",
+  "cat": "p_fireworks",
+  "place": "sydney",
+  "en": "New Year in Sydney, 2018",
+  "sv": "Nyår i Sydney 2018",
+  "credit": "Cabrils, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Sydney_New_Years_Eve_celebrations_2018_(rainbow_fireworks).jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "v_tokyo_sunset",
+  "file": "videos/tokyo-sunset.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "The last sunset of 2013",
+  "sv": "Årets sista solnedgång 2013",
+  "sub": {
+   "en": "Seen from Tokyo Tower.",
+   "sv": "Sedd från Tokyo Tower."
+  },
+  "credit": "Guilhem Vellut, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-11696873445",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_luxembourg",
+  "file": "videos/luxembourg.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "Planes landing in Luxembourg",
+  "sv": "Flygplan landar i Luxemburg",
+  "sub": {
+   "en": "A summer night, speeded up.",
+   "sv": "En sommarnatt i snabbspolning."
+  },
+  "credit": "Tristan Schmurr, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-14170613729",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_edo_music",
+  "file": "videos/edo-music.mp4",
+  "type": "video",
+  "cat": "v_culture",
+  "en": "Old songs in Tokyo",
+  "sv": "Gamla sånger i Tokyo",
+  "sub": {
+   "en": "A performance at the Edo-Tokyo Museum.",
+   "sv": "Ett framträdande på Edo-Tokyo-museet."
+  },
+  "credit": "andrew_annemarie (Flickr), CC BY-SA 2.0",
+  "src": "https://archive.org/details/Flickr-14768876972",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ {
+  "id": "v_moonjelly",
+  "file": "videos/moonjelly.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "Moon jellyfish",
+  "sv": "Öronmaneter",
+  "sub": {
+   "en": "Monterey Bay Aquarium, California.",
+   "sv": "Akvariet i Monterey Bay, Kalifornien."
+  },
+  "credit": "Jim G, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-17342142052",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_stripedjelly",
+  "file": "videos/stripedjelly.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "Purple-striped jellyfish",
+  "sv": "Purpurstrimmiga maneter",
+  "sub": {
+   "en": "Monterey Bay Aquarium, California.",
+   "sv": "Akvariet i Monterey Bay, Kalifornien."
+  },
+  "credit": "Jim G, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-27141595224",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_brittany",
+  "file": "videos/brittany.mp4",
+  "type": "video",
+  "cat": "v_people",
+  "en": "A New Year’s greeting from Brittany",
+  "sv": "En nyårshälsning från Bretagne",
+  "sub": {
+   "en": "“Bloavezh mat” is Happy New Year in Breton.",
+   "sv": "”Bloavezh mat” är gott nytt år på bretonska."
+  },
+  "credit": "Yann Caradec, CC BY-SA 2.0",
+  "src": "https://archive.org/details/Flickr-24082044706",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ {
+  "id": "v_ustaoset",
+  "file": "videos/ustaoset.mp4",
+  "type": "video",
+  "cat": "v_snow",
+  "en": "Winter cabins in Ustaoset, Norway",
+  "sv": "Vinterstugor i Ustaoset, Norge",
+  "credit": "Espen Faugstad, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-26623970548",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_moonrise",
+  "file": "videos/moonrise.mp4",
+  "type": "video",
+  "cat": "v_culture",
+  "en": "The Moon Festival’s full moon",
+  "sv": "Månfestivalens fullmåne",
+  "sub": {
+   "en": "San Francisco Bay, September 2018.",
+   "sv": "San Francisco-bukten, september 2018."
+  },
+  "credit": "Jay Huang, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-31009736208",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_kingpenguins",
+  "file": "videos/kingpenguins.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "King penguins on the march",
+  "sv": "Kungspingviner på marsch",
+  "sub": {
+   "en": "St Andrews Bay, South Georgia. The big ones resting are seals.",
+   "sv": "St Andrews Bay, Sydgeorgien. De stora som vilar är sälar."
+  },
+  "credit": "Gregory “Slobirdr” Smith, CC BY-SA 2.0",
+  "src": "https://archive.org/details/Flickr-31187193570",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ {
+  "id": "v_kukkia",
+  "file": "videos/kukkia.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "Sunrise over Lake Kukkia, Finland",
+  "sv": "Soluppgång över sjön Kukkia, Finland",
+  "credit": "Tero Laakso, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-35371479584",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_magicfountain",
+  "file": "videos/magicfountain.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "A dancing fountain",
+  "sv": "En dansande fontän",
+  "credit": "stevepj2009 (Flickr), CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-3633538182",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_hongkong_harbour",
+  "file": "videos/hongkong-harbour.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "Victoria Harbour, Hong Kong",
+  "sv": "Victoria Harbour, Hongkong",
+  "sub": {
+   "en": "Speeded up.",
+   "sv": "I snabbspolning."
+  },
+  "credit": "Chris Hoare, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-37096270371",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_gozo",
+  "file": "videos/gozo.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "Marsalforn on Gozo, Malta",
+  "sv": "Marsalforn på Gozo, Malta",
+  "sub": {
+   "en": "The harbour at dawn.",
+   "sv": "Hamnen i gryningen."
+  },
+  "credit": "Dion Hinchcliffe, CC BY-SA 2.0",
+  "src": "https://archive.org/details/Flickr-40790962292",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ {
+  "id": "v_iceland_sunset",
+  "file": "videos/iceland-sunset.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "Ten minutes of sunset, Iceland",
+  "sv": "Tio minuter solnedgång på Island",
+  "sub": {
+   "en": "Shown in one.",
+   "sv": "Visas på en."
+  },
+  "credit": "riggott (Flickr), CC BY-SA 2.0",
+  "src": "https://archive.org/details/Flickr-6029726515",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ {
+  "id": "v_madagascar",
+  "file": "videos/madagascar.mp4",
+  "type": "video",
+  "cat": "v_culture",
+  "en": "Folk dancers in Madagascar",
+  "sv": "Folkdans på Madagaskar",
+  "sub": {
+   "en": "The town of Ambositra.",
+   "sv": "Staden Ambositra."
+  },
+  "credit": "nh53 (Flickr), CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-6065628348",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_grandcanyon",
+  "file": "videos/grandcanyon.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "Sunset at the Grand Canyon",
+  "sv": "Solnedgång vid Grand Canyon",
+  "sub": {
+   "en": "Cape Royal, on the North Rim.",
+   "sv": "Cape Royal, på den norra kanten."
+  },
+  "credit": "Grand Canyon National Park, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-8661965788",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_empirestate",
+  "file": "videos/empirestate.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "A night by the Empire State Building",
+  "sv": "En natt vid Empire State Building",
+  "sub": {
+   "en": "New York, speeded up.",
+   "sv": "New York i snabbspolning."
+  },
+  "credit": "Betsy Weber, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-21150339484",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_riviera",
+  "file": "videos/riviera.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "Night clouds over the French Riviera",
+  "sv": "Nattmoln över Franska rivieran",
+  "sub": {
+   "en": "Antibes, speeded up.",
+   "sv": "Antibes i snabbspolning."
+  },
+  "credit": "Tristan Schmurr, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-8668193433",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_earthviews",
+  "file": "videos/earthviews.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "Our planet, from the Space Station",
+  "sv": "Vår planet, från rymdstationen",
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/Earth%20Views%20from%20the%20International%20Space%20Station"
+ },
+ {
+  "id": "v_supermoon",
+  "file": "videos/supermoon.mp4",
+  "type": "video",
+  "cat": "v_world",
+  "en": "A supermoon rises over New Orleans",
+  "sv": "En supermåne går upp över New Orleans",
+  "sub": {
+   "en": "1 August 2023, speeded up.",
+   "sv": "1 augusti 2023, i snabbspolning."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/MAF_20230801_SupermoonTL"
  }
 ]
