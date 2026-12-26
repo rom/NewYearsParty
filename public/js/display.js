@@ -255,7 +255,7 @@ function change(patch, redraw) {
 }
 function openSettings() {
   const d = $('#settings'), acts = { demo: () => { d.close(); demo(); }, jump60: () => { d.close(); jump(60); advance(); }, jump20: () => { d.close(); jump(20); }, mini: () => { d.close(); mini(WAVE[Math.floor(Math.random() * WAVE.length)], true); }, voice: async () => { await sound.unlock(); sound.say(`/audio/${S.lang}/happy.mp3`, { late: 5 }); }, full, redraw: () => { const y = d.scrollTop; openSettings(); d.scrollTop = y; } };
-  d.replaceChildren(h('header', h('h2', t('settings')), h('button.btn', { onclick: () => d.close() }, t('close'))), settingsForm({ t, s: { ...S }, set: (p) => change(p, 'lang' in p), actions: acts, footer: h('p.hint', t('thisScreen'), ' ', h('a', { href: '/admin', target: '_blank', style: { color: 'var(--flare)' } }, t('adminLink'))) })); if (!d.open) d.showModal();
+  d.replaceChildren(h('header', h('h2', t('settings')), h('button.btn', { onclick: () => d.close() }, t('close'))), settingsForm({ t, isEmpty: (c) => !itemsOf(c).length, s: { ...S }, set: (p) => change(p, 'lang' in p), actions: acts, footer: h('p.hint', t('thisScreen'), ' ', h('a', { href: '/admin', target: '_blank', style: { color: 'var(--flare)' } }, t('adminLink'))) })); if (!d.open) d.showModal();
 }
 function full() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); }
 
