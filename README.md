@@ -2,7 +2,7 @@
 
 An all-day show for the TV on New Year's Eve: photos and videos from celebrations around the world, a live map of where it is midnight, facts, news, your guests' pictures and greetings, and a spoken countdown. Each guest designs a firework on their phone, and at midnight they all go off on the big screen.
 
-English and Swedish. The download is about 350 MB, most of it pictures and video. No accounts and nothing to install except [Node.js](https://nodejs.org) 20 or newer.
+English and Swedish. The download is about 400 MB, most of it pictures and video. No accounts and nothing to install except [Node.js](https://nodejs.org) 20 or newer.
 
 *Svensk snabbstart: installera Node.js, kör `start.bat` (Windows) eller `./start.sh` (Mac, Linux) och klicka på flaggan uppe till höger för att byta språk.*
 
@@ -24,7 +24,7 @@ More screens can show the same party: open the computer's address on them, for e
 
 1. **Run the test.** Press `S` on the screen and choose "Jump to 23:59". You get the last minute, the voice, the declaration and everyone's fireworks. Check the volume on the TV itself.
 2. **Scan the QR code with a phone.** The phone has to be on the same wifi as the computer. If the page does not open, the computer's firewall is probably blocking Node.js, or the wifi is a guest network that keeps devices apart.
-3. **Set your programme** on the admin page: drinks, dinner, speeches, toast, breakfast. Items marked "Announce" take over the screen with a chime and a voice.
+3. **Set your programme** on the admin page: drinks, dinner, speeches, toast, breakfast. Items marked "Announce" take over the screen with a chime and a voice, ten minutes ahead so that people can get ready ("Dinner in 10 minutes"). You choose how long before. If that moment is a full or half hour, or midnight somewhere in the world, the announcement moves a few minutes earlier, and two announcements never play at the same time.
 4. **Turn off sleep and the screen saver** on the computer.
 5. **Turn on automatic time.** The countdown follows the computer's clock. The admin page warns you if it is wrong.
 
@@ -41,13 +41,17 @@ Tests stop by themselves, and are locked during the last five minutes before the
 
 Settings cover text size, language, sound, seconds per picture and video, where the timer sits, and what to show: everything shuffled, chosen categories, or just one (the fireplace, for example). **Demo mode** tours every kind of content in about four minutes, with made-up guests, and ends with the countdown.
 
+### After midnight
+
+When the fireworks on the screen are over, about five minutes past midnight, the evening plays again: the guests' pictures, videos and greetings in the order they came. It is shown once more at 00:40 and 01:40, for those who were outside. "Photo recap" on the admin page or in the settings starts it at any time, and you can turn it off in the settings.
+
 ### Flashing lights
 
 The show warns when it starts, before videos with strong flashing, and five minutes and one minute before midnight. **Calmer mode** in the settings gives softer fireworks, one at a time, and leaves those videos out. Set it for every screen on the admin page. Videos from guests, and ones you add yourself, are not checked: write `{"flash": true}` in `my video.mp4.json` next to a video to mark it.
 
 ## Guests: `/join`
 
-Guests sign in with the guest password and can design a firework, send photos and short videos, write a greeting, prediction, resolution or best moment of the year, and vote. On the admin page you can put the password in the QR code, so that scanning is enough, and choose to approve everything before it is shown.
+Guests sign in with the guest password and can design a firework, send photos and short videos, write a greeting, prediction, resolution or best moment of the year, and vote. The row of emojis on the phone sends hearts, applause and cheers floating up across the TV straight away. Fireworks sent in after midnight go up at once. On the admin page you can put the password in the QR code, so that scanning is enough, and choose to approve everything before it is shown.
 
 Photos and videos lose their hidden details, such as where they were taken, before they are stored. Files that cannot be read are refused. Anyone who can open the show's address can see what is on the screen, without the password.
 
@@ -63,7 +67,7 @@ Put files in the folders under `data/extra/`, such as `pictures-highlights` or `
 
 ### More videos
 
-Crowds, countdowns and more fireworks from Wikimedia Commons, about ten clips with captions and credits:
+Crowds, countdowns and more fireworks from Wikimedia Commons, about twenty clips with captions and credits:
 
 ```
 node tools/get-videos.js

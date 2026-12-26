@@ -7,7 +7,7 @@ import { FACTS } from './facts.js';
 import { Fireworks, COLOURS, randomDesign, SHAPES } from './fireworks.js';
 import { Earth } from './earth.js';
 import { Sound } from './audio.js';
-import { localZone, partyYear, midnight, eventTime, split, clockText, pad, wave } from './time.js';
+import { localZone, partyYear, midnight, eventTime, split, clockText, pad, wave, heads } from './time.js';
 import qrcode from './qrcode.js';
 
 const $ = (s) => document.querySelector(s), body = document.body, Q = new URLSearchParams(location.search);
@@ -30,17 +30,18 @@ const realTarget = () => midnight(zone(), partyYear(real(), zone()));
 const nearMidnight = () => { const d = realTarget() - real(); return d < 5 * 60e3 && d > -10 * 60e3; };
 function jump(seconds, as = 'test') {
   if (nearMidnight()) return live();
-  stopShow(); const y = partyYear(real(), zone()); shift = midnight(zone(), y) - seconds * 1000 - real(); last = now(); lastSec = null; setMode(as); retime(); hud();
+  stopShow(); recap = null; const y = partyYear(real(), zone()); shift = midnight(zone(), y) - seconds * 1000 - real(); last = now(); lastSec = null; setMode(as); retime(); hud();
   if (as === 'test') modeEnds = real() + seconds * 1000 + 5 * 60e3;
 }
 function setMode(m) { mode = m; hud(); }
-function live() { const was = mode; shift = 0; last = now(); lastSec = null; modeEnds = 0; demoRun++; stopShow(); setMode('live'); retime(); if (was !== 'live') advance(); }
+function live() { const was = mode; shift = 0; last = now(); lastSec = null; modeEnds = 0; demoRun++; stopShow(); recap = null; setMode('live'); retime(); if (was !== 'live') advance(); }
 
 // ---------- content ----------
 const demoGuests = () => [
   ['greeting', 'Best company, best night. Cheers to all of you!', 'Bästa sällskapet, bästa kvällen. Skål för er alla!', 'Astrid'], ['prediction', 'We will all finally learn the second verse of Auld Lang Syne.', 'Alla lär sig äntligen andra versen av ”Auld Lang Syne”.', 'Omar'],
   ['resolution', 'Swim in the sea every month. Yes, February too.', 'Bada i havet varje månad. Ja, även i februari.', 'Linnea'], ['memory', 'Watching the Sun disappear in August.', 'Att se solen försvinna i augusti.', 'Jonas'],
-].map(([kind, en, sv, name], i) => ({ id: `demo${i}`, kind, text: S.lang === 'sv' ? sv : en, name, demo: true })).concat(['Astrid', 'Omar', 'Linnea', 'Jonas', 'Mira', 'Elsa', 'Viktor', 'Noor'].map((name, i) => ({ id: `demof${i}`, kind: 'firework', name, demo: true, design: { ...randomDesign(), shape: SHAPES[i] } })));
+].map(([kind, en, sv, name], i) => ({ id: `demo${i}`, kind, text: S.lang === 'sv' ? sv : en, name, demo: true })).concat(media.filter((m) => m.cat === 'p_people' && m.type === 'photo').slice(0, 6).map((m, i) => ({ id: `demop${i}`, kind: 'photo', url: src(m), credit: m.credit, type: 'photo', text: '', name: ['Mira', 'Omar', 'Elsa', 'Viktor', 'Noor', 'Jonas'][i], demo: true })))
+  .map((g, i) => ({ ...g, at: TARGET - (6 - (i * 7 % 10) * 0.55) * 36e5 })).concat(['Astrid', 'Omar', 'Linnea', 'Jonas', 'Mira', 'Elsa', 'Viktor', 'Noor'].map((name, i) => ({ id: `demof${i}`, kind: 'firework', name, demo: true, design: { ...randomDesign(), shape: SHAPES[i] } })));
 let demoItems = [];
 const guests = () => (mode === 'demo' ? [...items, ...demoItems] : items);
 const rockets = () => guests().filter((i) => i.kind === 'firework');
@@ -70,7 +71,7 @@ const text = (...k) => h('div.text', k);
 const credit = (m) => (m?.credit ? h('div.credit', `${t(m.type === 'video' ? 'videoCredit' : 'photoCredit')}: ${m.credit}`) : null);
 const img = (src, sec, still) => new Promise((ok, no) => { const i = h(`img.pic${still ? '' : '.move'}`, { alt: '', decoding: 'async', style: { '--t': `${sec + 4}s`, '--dx': `${Math.random() < 0.5 ? -1.6 : 1.6}%`, '--dy': `${Math.random() < 0.5 ? -1.2 : 1.2}%` } }); i.onload = () => ok(i); i.onerror = () => no(new Error('image')); i.src = src; });
 const film = (src, loop) => new Promise((ok, no) => {
-  const v = h('video', { playsInline: true, loop, preload: 'auto' }), loud = sound.on && S.videoVol > 0; v.muted = !loud; v.volume = S.videoVol / 100;
+  const v = h('video', { playsInline: true, loop, preload: 'auto' }), loud = sound.on && S.videoVol > 0 && !overUntil; v.muted = !loud; v.volume = S.videoVol / 100;
   const fail = setTimeout(() => no(new Error('video')), 12000); v.oncanplay = () => { clearTimeout(fail); v.oncanplay = null; v.play().then(() => ok(v), () => { v.muted = true; v.play().then(() => ok(v), no); }); }; v.onerror = () => { clearTimeout(fail); no(new Error('video')); }; v.src = src;
 });
 async function backed(cls, pic, sec, ...kids) { const e = h(`div.slide.big-text${cls}`); if (pic) try { e.append(await img(src(pic), sec)); } catch { /* text works without it */ } e.append(h('div.shade.all'), ...kids.filter(Boolean)); const c = credit(pic); if (c) e.append(c); return e; }
@@ -104,10 +105,18 @@ const RENDER = {
   },
   async fact(id, sec) { const f = FACTS.find((x) => x.id === id); return backed('', picFor(f.pic) || anyPic(), sec, text(kind(t('didYouKnow'), 'l'), h('h2', L(f.head)), h('p', L(f.body)))); },
   async words(id, sec) { const g = guests().find((x) => x.id === id), y = g.kind === 'memory' ? YEAR - 1 : YEAR; return backed('.quote', picFor('sparkler', 'people', 'champagne') || anyPic(), sec, text(kind(t(g.kind, { y }), 'g'), h('p', g.text), g.name && h('p.by', g.name))); },
-  async guest(id, sec) {
+  async guest(id, sec, cat) {
     const g = guests().find((x) => x.id === id), e = h('div.slide.guest');
     if (g.kind === 'video') { const v = await film(g.url, false); v.style.objectFit = 'contain'; e.append(v); e.video = v; } else { const a = await img(g.url, sec, true), b = a.cloneNode(); a.className = 'shot'; b.className = 'blur'; e.append(b, a); }
-    e.append(h('div.shade'), text(kind(g.name ? t('from', { p: g.name }) : t('tonight'), 'g'), g.text && h('h2', { style: { 'font-size': 'calc(3*var(--u))' } }, g.text))); return e;
+    e.append(h('div.shade'), text(kind(`${cat === 'g_recap' && g.at ? `${hhmm(g.at)} · ` : ''}${g.name ? t('from', { p: g.name }) : t('tonight')}`, 'g'), g.text && h('h2', { style: { 'font-size': 'calc(3*var(--u))' } }, g.text))); const c = credit(g); if (c) e.append(c); return e;
+  },
+  async recap(id, sec, cat) {
+    if (id !== 'open' && id !== 'close') { const g = guests().find((x) => x.id === id); return g.kind === 'photo' || g.kind === 'video' ? RENDER.guest(id, sec, cat) : RENDER.words(id, sec); }
+    const all = tonight(), pics = all.filter((i) => i.kind === 'photo'), films = all.filter((i) => i.kind === 'video').length + pics.length, words = all.length - films, e = h('div.slide.big-text');
+    const wall = shuffle(pics).slice(0, 12), shown = wall.slice(0, wall.length >= 12 ? 12 : wall.length >= 8 ? 8 : wall.length >= 6 ? 6 : wall.length >= 4 ? 4 : wall.length);
+    if (shown.length) { const w = h('div.wall', { style: { '--n': shown.length > 3 ? Math.ceil(shown.length / (shown.length > 8 ? 3 : 2)) : shown.length } }); w.append(...(await Promise.all(shown.map((g) => img(g.url, sec, true).catch(() => null)))).filter(Boolean)); e.append(w); }
+    const sum = [films && (films === 1 ? t(pics.length ? 'recapPic1' : 'recapFilm1') : t(films === pics.length ? 'recapOnly' : 'recapPics', { n: films })), words && (words === 1 ? t('recapWord1') : t('recapWords', { n: words }))].filter(Boolean);
+    e.append(h('div.shade.all'), text(id === 'open' ? [kind(L(CFG.title) || t('tonight'), 'g'), h('h2', t('recapHead')), h('p', listNames(sum))] : [h('h2', t('recapEnd')), now() >= TARGET && h('div.hi', t('happyY', { y: YEAR }))].filter(Boolean))); return e;
   },
   async poll(id, sec) {
     const p = CFG.polls.find((x) => x.id === id), CS = ['--flare', '--red', '--blue', '--green', '--violet', '--dim'], box = h('div.bars'), n = h('p');
@@ -120,7 +129,7 @@ const RENDER = {
     return backed('', picFor('table', 'champagne') || anyPic(), sec, text(kind(L(CFG.title) || t('programme'), 'l'), h('h2', { style: { 'font-size': 'calc(4.4*var(--u))' } }, nx ? `${t('next')}: ${title(nx)} ${t('at', { t: hhmm(nx.at) })}` : t('happyY', { y: YEAR })), h('ul.list', s.slice(from, from + 6).map((x) => h('li', { className: x === nx ? 'on' : x.at < now() ? 'past' : '' }, h('span.when', hhmm(x.at)), h('span', title(x), h('small', [x.day === 'day' && x.time > '04' ? t('tomorrow') : '', x.note].filter(Boolean).join('. '))))))));
   },
   async join(_, sec) {
-    const n = rockets().length, e = await backed('.join', picFor('fireworks'), sec, text(kind(t('joinShort'), 'g'), h('h2', t('joinHead')), h('p', t('joinBody')), h('p.addr', CFG.join.url.replace(/^https?:\/\//, '')), !CFG.join.qr.includes('#') && h('p', t('joinPw')), n > 0 && h('p.hi', n === 1 ? t('rocket1') : t('rockets', { n })))); e.append(h('div.qr', { svg: qr(CFG.join.qr) })); return e;
+    const n = rockets().length, up = now() >= TARGET, e = await backed('.join', picFor('fireworks'), sec, text(kind(t('joinShort'), 'g'), h('h2', t('joinHead')), h('p', t(up ? 'joinAfter' : 'joinBody')), h('p.addr', CFG.join.url.replace(/^https?:\/\//, '')), !CFG.join.qr.includes('#') && h('p', t('joinPw')), n > 0 && h('p.hi', t(up ? (n === 1 ? 'rocketUp1' : 'rocketsUp') : n === 1 ? 'rocket1' : 'rockets', { n })))); e.append(h('div.qr', { svg: qr(CFG.join.qr) })); return e;
   },
   async count(_, sec) { const m = picFor('midnight', 'fireworks'), c = h('h2'), e = h('div.slide.bigclock'); if (m) e.append(await img(src(m), sec)); const f = () => { const d = split(TARGET - now()); c.textContent = `${d.d ? `${d.d}:` : ''}${pad(d.h)}:${pad(d.m)}:${pad(d.s)}`; }; f(); const i = setInterval(f, 100); e.leave = () => clearInterval(i); e.append(h('div.shade'), text(h('div.hi', t('liveCount')), c)); return e; },
   async fireworks(id, sec) {
@@ -137,7 +146,7 @@ const RENDER = {
   },
 };
 const qrCache = {}; const qr = (u) => (qrCache[u] ??= (() => { const q = qrcode(0, 'M'); q.addData(u); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); })());
-const HOW = { l_map: (_, s) => earthSlide(true, s), l_globe: (_, s) => earthSlide(false, s), l_places: RENDER.place, l_facts: RENDER.fact, l_news: RENDER.news, l_fireworks: RENDER.fireworks, l_count: RENDER.count, l_schedule: RENDER.schedule, l_join: RENDER.join, g_photos: RENDER.guest, g_words: RENDER.words, g_polls: RENDER.poll };
+const HOW = { l_map: (_, s) => earthSlide(true, s), l_globe: (_, s) => earthSlide(false, s), l_places: RENDER.place, l_facts: RENDER.fact, l_news: RENDER.news, l_fireworks: RENDER.fireworks, l_count: RENDER.count, l_schedule: RENDER.schedule, l_join: RENDER.join, g_photos: RENDER.guest, g_words: RENDER.words, g_polls: RENDER.poll, g_recap: RENDER.recap };
 
 /** Keep the words clear of the timer, and shrink them just enough to fit, whatever text size is chosen. */
 function fit(el, over) {
@@ -147,7 +156,7 @@ function fit(el, over) {
   while (tall() > H - top - low && f > 0.35) f -= 0.05;
 }
 const prog = new Programme(); let cur = null, turn = 0, nextTimer;
-const secFor = (c, video) => (mode === 'demo' ? 8 : video ? S.videoSec : c[0] === 'p' || c === 'g_photos' ? S.photoSec : S.infoSec);
+const secFor = (c, video) => (c === 'g_recap' ? (mode === 'demo' ? 4 : video ? 20 : 8) : mode === 'demo' ? 8 : video ? S.videoSec : c[0] === 'p' || c === 'g_photos' ? S.photoSec : S.infoSec);
 async function showItem(pick, tries = 0) {
   const my = ++turn; clearTimeout(nextTimer); nextTimer = setTimeout(() => advance(), 25000); // whatever goes wrong, the show moves on
   try {
@@ -161,7 +170,28 @@ async function showItem(pick, tries = 0) {
   }
 }
 function drop(el, ms) { const v = el.video, end = () => { if (v) { v.pause(); v.removeAttribute('src'); v.load(); } el.remove(); }; if (v && ms) { const s = v.volume; let n = 10; const i = setInterval(() => { v.volume = Math.max(0, s * --n / 10); if (!n) clearInterval(i); }, ms / 12); } if (!ms) el.leave?.(); setTimeout(end, ms); }
-function advance(tries = 0) { if (showing) return; const p = mode === 'demo' && demoNext ? demoNext() : prog.next(S, Object.keys(CATS), itemsOf); if (p) showItem(p, tries); }
+function advance(tries = 0) {
+  if (showing) return;
+  if (recap) { // wait behind an announcement, so that nobody's picture is missed
+    if (overUntil) { clearTimeout(nextTimer); nextTimer = setTimeout(() => advance(), 1000); return; }
+    let x; while ((x = recap.shift()) && !['open', 'close'].includes(x) && !guests().some((g) => g.id === x)); if (x) { showItem({ cat: 'g_recap', id: x }, tries); return; }
+    recap = null; if (mode === 'demo') { demoStep(); return; }
+  }
+  const p = mode === 'demo' && demoNext ? demoNext() : prog.next(S, Object.keys(CATS), itemsOf); if (p) showItem(p, tries); }
+
+// ---------- the evening in pictures, after midnight ----------
+let recap = null, anyDay = false; // what is left to show; a test may use older pictures too
+const RECAP_AT = [40, 100]; // minutes past midnight: again, for those who were outside for the fireworks
+/** Everything guests sent for this party, in the order it came. */
+const tonight = () => guests().filter((i) => i.kind !== 'firework' && !bad.has(i.id) && (!i.at || (i.at > TARGET - 36 * 36e5 && i.at < TARGET + 12 * 36e5) || anyDay)).sort((a, b) => a.at - b.at);
+function startRecap(asked) {
+  anyDay = !!asked || mode === 'test';
+  const all = tonight(), pics = all.filter((i) => i.kind === 'photo' || i.kind === 'video'), words = all.filter((i) => !pics.includes(i));
+  if (!all.length || (!asked && all.length < 3)) { if (asked) tell(t('nothingYet'), 10); return false; }
+  const some = (l, n) => l.filter((_, i) => Math.floor(i * n / l.length) !== Math.floor((i - 1) * n / l.length)); // spread evenly over the evening
+  const keep = new Set([...some(pics, Math.min(pics.length, 36)), ...some(words, Math.min(words.length, 12))]);
+  recap = ['open', ...all.filter((i) => keep.has(i)).map((i) => i.id), 'close']; return true;
+}
 
 // ---------- heads-up display ----------
 let timerB, timerS, note = '';
@@ -187,7 +217,7 @@ let showing = null, showRun = 0, overTimer, overUntil = 0, begun = false;
 let midPic = null; // fetched early, so that midnight does not depend on the network
 function readyMidnight() { midPic = picFor('midnight', 'fireworks'); if (midPic) (readyMidnight.keep = new Image()).src = src(midPic); }
 async function backdrop(on) { const b = $('#backdrop'); if (!on) { b.classList.remove('in'); return; } const m = midPic; if (m) try { const i = await img(src(m), 300); b.replaceChildren(i); } catch { b.replaceChildren(); } b.classList.add('in'); }
-function stopShow() { showRun++; const was = showing; showing = null; quiet(); sky.clear(); sky.water = 0; $('#big').className = ''; $('#big').replaceChildren(); $('#names').replaceChildren(); $('#over').classList.remove('in'); overUntil = 0; body.classList.remove('solo'); sound.hush(); backdrop(false); return was; }
+function stopShow() { showRun++; const was = showing; showing = null; quiet(); sky.clear(); sky.water = 0; $('#big').className = ''; $('#big').replaceChildren(); $('#names').replaceChildren(); $('#over').classList.remove('in'); overUntil = 0; body.classList.remove('solo'); waiting = []; late_ = []; clearTimeout(overTimer); sound.hush(); backdrop(false); return was; }
 function second(n) { // n = whole seconds left
   if ((n === 300 || n === 60) && !S.calm) tell(`${t('flashMidnight')}. ${t('flashHow')}`, n === 60 ? 25 : 40);
   if (n === 60 && n !== lastSec) sound.say(`/audio/${S.lang}/minute.mp3`);
@@ -208,10 +238,18 @@ function midnightShow({ late = 0 } = {}) {
   after(4, () => volley(520)); after(14, () => { big.className = ''; body.classList.remove('solo'); });
   // then each guest gets a solo, with their name in the sky
   if (own.length) { const gap = demo ? 2 : Math.min(6, Math.max(1.1, (end - 60) / own.length)); after(15, () => volley(1900)); own.forEach((g, i) => { if (15 + i * gap < end - 14) after(15 + i * gap, () => sky.launch({ design: { ...g.design, size: 3 }, name: g.name || t('someone'), x: ((i * 0.618034) % 1 - 0.5) * W * 0.66, y: 0.66 + (i % 3) * 0.07 })); }); }
-  after(end - 12, () => volley(230)); after(end - 3, quiet); after(end, () => { stopShow(); if (mode === 'demo') demoStep(); else advance(); });
+  after(end - 12, () => volley(230)); after(end - 3, quiet); after(end, () => { stopShow(); if (S.recap && startRecap()) advance(); else if (mode === 'demo') demoStep(); else advance(); });
+}
+/** Announcements and other places' midnights share the screen and the voice: one at a time, the rest wait their turn. */
+let waiting = [], free = 0, late_ = [];
+function inTurn(run, until) { waiting.push({ run, until }); nextInLine(); }
+function nextInLine() {
+  if (showing || overUntil || Date.now() < free) return;
+  while (waiting.length && !overUntil) { const x = waiting.shift(); if (now() <= x.until) x.run(); }
+  if (!overUntil && late_.length) late_.splice(0).slice(-12).forEach((i, k) => setTimeout(() => flyGuest(i), k * 350));
 }
 function overlay(pic, sec, ...kids) { clearTimeout(overTimer); const o = $('#over'); overUntil = Date.now() + sec * 1000; body.classList.add('solo'); const base = h('div.slide.in', { style: { transition: 'none' } }); o.replaceChildren(base); if (pic) img(src(pic), sec).then((i) => base.prepend(i), () => {}); base.append(h('div.shade'), text(kids)); const c = credit(pic); if (c) base.append(c); fit(base, true); o.classList.add('in'); cur?.video && (cur.video.muted = true);
-  overTimer = setTimeout(() => { o.classList.remove('in'); overUntil = 0; quiet(); if (!showing) body.classList.remove('solo'); if (cur?.video && sound.on) cur.video.muted = false; }, sec * 1000); }
+  overTimer = setTimeout(() => { o.classList.remove('in'); overUntil = 0; free = Date.now() + 1500; quiet(); if (!showing) body.classList.remove('solo'); if (cur?.video && sound.on) cur.video.muted = false; }, sec * 1000); }
 const FAMOUS = ['sydney', 'tokyo', 'dubai', 'paris', 'london', 'rio', 'newyork', 'losangeles', 'stockholm', 'giza', 'hongkong', 'bangkok', 'athens', 'reykjavik', 'delhi', 'auckland', 'kathmandu', 'chicago', 'honolulu'];
 function mini(w, force) {
   if (showing || (!force && (!S.minis || Math.abs(TARGET - w.at) < 90e3))) return; const ps = [...w.places].sort((a, b) => (FAMOUS.indexOf(b.id) >= 0) - (FAMOUS.indexOf(a.id) >= 0) || (!!picFor(b.id)) - (!!picFor(a.id))), p = ps[0];
@@ -219,13 +257,29 @@ function mini(w, force) {
   overlay(picFor(p.id) || picFor('fireworks'), 22, h('h2', t('nowIn', { y: YEAR, p: L(p.name) })), h('div.hi', p.hi), ps.length > 1 && h('p', t('alsoIn', { p: listNames(ps.slice(1, 5).map((x) => L(x.name))) })));
   sky.water = 0; volley(850); setTimeout(() => { if (overUntil) quiet(); }, 17000);
 }
-function announce(s) {
-  if (showing || Math.abs(TARGET - now()) < 40e3) return; sound.chime(); setTimeout(() => (s.type === 'other' ? 0 : sound.say(`/audio/${S.lang}/${s.type}.mp3`)), 1300);
-  const pic = { drinks: 'champagne', dinner: 'table', toast: 'champagne', speeches: 'table', fireworks: 'fireworks', games: 'people', dancing: 'people', breakfast: 'snow' }[s.type]; overlay(picFor(pic, 'champagne') || anyPic(), 25, h('div.hi', hhmm(now())), h('h2', title(s)), s.note && h('p', s.note));
+function announce(s, soon = true) {
+  if (showing || Math.abs(TARGET - now()) < 40e3) return; sound.chime(); setTimeout(() => (s.type === 'other' || !overUntil ? 0 : sound.say(`/audio/${S.lang}/${soon ? 'soon-' : ''}${s.type}.mp3`, { late: 4 })), 1300);
+  const n = Math.round((s.at - now()) / 60e3), head = !soon ? title(s) : n === 1 ? t('in1', { p: title(s) }) : n > 1 && n <= 90 ? t('inMin', { p: title(s), n }) : t('soonAt', { p: title(s) });
+  const pic = { drinks: 'champagne', dinner: 'table', toast: 'champagne', speeches: 'table', fireworks: 'fireworks', games: 'people', dancing: 'people', breakfast: 'snow' }[s.type]; overlay(picFor(pic, 'champagne') || anyPic(), 25, h('div.hi', soon ? cap(t('at', { t: hhmm(s.at) })) : hhmm(now())), h('h2', head), s.note && h('p', s.note));
+}
+const cap = (x) => x[0].toUpperCase() + x.slice(1);
+function flyGuest(i) {
+  const p = i.name || t('someone'), up = now() >= TARGET; sky.launch({ design: i.design, name: up ? p : `${t('testShot')}: ${p}`, y: 0.68 });
+  const e = h('div.chip', t(up ? 'rocketSent' : 'rocketIn', { p })); $('#hud .tm').append(e); setTimeout(() => e.remove(), 7000);
+}
+const emojis = { n: 0 };
+/** Emojis from the phones float up across the picture: { heart: 3, clap: 1 }. */
+function react(counts) {
+  if (!S.reactions || !begun) return; const max = S.calm ? 10 : 45, all = shuffle(Object.entries(counts).flatMap(([e, n]) => Array(Math.min(n, 20)).fill(e)));
+  for (const [i, e] of all.entries()) {
+    if (emojis.n >= max) return; emojis.n++; const sec = (S.calm ? 9 : 5.5) + Math.random() * 2.5;
+    const el = h('div', { style: { '--x': `${3 + Math.random() * 89}%`, '--w': `${(4 + Math.random() * 3.2).toFixed(1)}rem`, '--t': `${sec}s`, 'animation-delay': `${Math.min(i * 0.09, 1.5)}s` } }, h('img', { src: `/emoji/${e}.svg`, alt: '', style: { 'animation-delay': `${-Math.random() * 3}s` } }));
+    $('#react').append(el); setTimeout(() => { el.remove(); emojis.n--; }, (sec + 1.6) * 1000);
+  }
 }
 function arrived(i) {
   if (i.kind === 'photo' || i.kind === 'video') prog.push('g_photos', i.id); else if (i.kind !== 'firework') prog.push('g_words', i.id);
-  else if (!showing && !overUntil) { sky.launch({ design: i.design, name: `${t('testShot')}: ${i.name || t('someone')}`, y: 0.68 }); const e = h('div.chip', t('rocketIn', { p: i.name || t('someone') })); $('#hud .tm').append(e); setTimeout(() => e.remove(), 7000); }
+  else if (showing === 'midnight') flyGuest(i); else if (overUntil) late_.push(i); else if (!showing) flyGuest(i);
 }
 
 // ---------- heartbeat ----------
@@ -236,8 +290,11 @@ function beat() {
   if (sec !== lastSec) {
     if (sec >= 1) second(sec); else if (last < TARGET && n >= TARGET && n - TARGET < 5 * 60e3) midnightShow({ late: (n - TARGET) / 1000 });
     lastSec = sec; tickHud(); if (sec % 2 === 0) fit(cur);
-    for (const w of crossed(WAVE, last, n)) mini(w);
-    for (const s of crossed(sched().filter((x) => x.announce), last, n)) announce(s);
+    for (const w of crossed(WAVE, last, n)) inTurn(() => mini(w), n + 3 * 60e3);
+    for (const x of crossed(heads(sched().filter((s) => s.announce), CFG.leadMin ?? 10, WAVE, TARGET), last, n)) inTurn(() => announce(x.event), x.event.at - 60e3);
+    if (S.recap && !showing && mode !== 'demo' && crossed(RECAP_AT.map((m) => ({ at: TARGET + m * 60e3 })), last, n).length && !recap && startRecap()) advance();
+    if (mode === 'demo' && sec % 7 === 0) react({ [['party', 'cheers', 'heart', 'laugh', 'clap', 'wow', 'fire'][Math.floor(Math.random() * 7)]]: 3, heart: 1 });
+    nextInLine();
   }
   last = n; if (n - zoneMin > 60e3 || n < zoneMin) { zoneMin = n; if (partyYear(n, zone()) !== YEAR) { retime(); hud(); } }
 }
@@ -257,10 +314,10 @@ const demoStep = () => demo();
 function change(patch, redraw) {
   const lang = S.lang; S = tidy(patch, S); stored = S; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode: keep it for this session */ }
   sound.volumes(); if (S.lang !== lang) { sound.preload(S.lang, CFG.voice); if (mode === 'demo') demoItems = demoGuests(); } if (cur?.video) cur.video.volume = S.videoVol / 100; if ('calm' in patch) { sky.calm = S.calm; if (S.calm) { sky.clear(); note = ''; if (cur?.extra) advance(); } } if ('quality' in patch) sky.quality = S.quality === 'low' ? 0.4 : 1; hud(); if (redraw && begun && !showing) advance();
-  if (['mode', 'cats', 'one'].some((k) => k in patch) && begun && cur && !showing && !prog.allowed(S, Object.keys(CATS)).includes(cur.pick.cat)) advance();
+  if (['mode', 'cats', 'one'].some((k) => k in patch) && begun && cur && !showing && !recap && !prog.allowed(S, Object.keys(CATS)).includes(cur.pick.cat)) advance();
 }
 function openSettings() {
-  const d = $('#settings'), acts = { demo: () => { d.close(); demo(); }, jump60: () => { d.close(); jump(60); advance(); }, jump20: () => { d.close(); jump(20); }, mini: () => { d.close(); mini(WAVE[Math.floor(Math.random() * WAVE.length)], true); }, voice: async () => { await sound.unlock(); sound.say(`/audio/${S.lang}/happy.mp3`, { late: 5 }); }, full, redraw: () => { const y = d.scrollTop; openSettings(); d.scrollTop = y; } };
+  const d = $('#settings'), acts = { demo: () => { d.close(); demo(); }, jump60: () => { d.close(); jump(60); advance(); }, jump20: () => { d.close(); jump(20); }, recap: () => { d.close(); if (!showing && startRecap(true)) advance(); }, mini: () => { d.close(); mini(WAVE[Math.floor(Math.random() * WAVE.length)], true); }, voice: async () => { await sound.unlock(); sound.say(`/audio/${S.lang}/happy.mp3`, { late: 5 }); }, full, redraw: () => { const y = d.scrollTop; openSettings(); d.scrollTop = y; } };
   d.replaceChildren(h('header', h('h2', t('settings')), h('button.btn', { onclick: () => d.close() }, t('close'))), settingsForm({ t, isEmpty: (c) => !itemsOf(c).length, s: { ...S }, set: (p) => change(p, 'lang' in p), actions: acts, footer: h('p.hint', t('thisScreen'), ' ', h('a', { href: '/admin', target: '_blank', style: { color: 'var(--flare)' } }, t('adminLink'))) })); if (!d.open) d.showModal();
 }
 function full() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); }
@@ -274,10 +331,10 @@ function listen() {
   es.onopen = async () => { clearTimeout(lost); lost = 0; if (!online) { online = true; try { take(await api('GET', '/api/bootstrap')); retime(); } catch { /* the next event will tell */ } hud(); } };
   es.onerror = () => { lost ||= setTimeout(() => { online = false; hud(); }, 8000); if (es.readyState === 2) setTimeout(listen, 5000); };
   es.onmessage = (m) => { const { type, data } = JSON.parse(m.data);
-    if (type === 'items') { items = data; if (cur && ['g_photos', 'g_words'].includes(cur.pick?.cat) && !guests().some((i) => i.id === cur.pick.id)) advance(); } else if (type === 'arrived') arrived(data); else if (type === 'votes') { votes = data; cur?.votes?.(); } else if (type === 'news') news = data;
+    if (type === 'items') { items = data; if (cur && ['g_photos', 'g_words', 'g_recap'].includes(cur.pick?.cat) && !['open', 'close'].includes(cur.pick.id) && !guests().some((i) => i.id === cur.pick.id)) advance(); } else if (type === 'arrived') arrived(data); else if (type === 'votes') { votes = data; cur?.votes?.(); } else if (type === 'react') react(data); else if (type === 'news') news = data;
     else if (type === 'config') { take({ config: data }); sound.preload(S.lang, CFG.voice); retime(); hud(); } else if (type === 'settings') change(data, true); else if (type === 'command') command(data); };
 }
-function command(c) { ({ jump: () => { jump(c.seconds); if (c.seconds > 20) advance(); }, mini: () => mini(WAVE[Math.floor(Math.random() * WAVE.length)], true), demo, live, next: () => advance(), reload: () => location.reload(), announce: () => { const s = sched().find((x) => x.id === c.id); if (s) announce(s); } })[c.name]?.(); }
+function command(c) { ({ jump: () => { jump(c.seconds); if (c.seconds > 20) advance(); }, mini: () => inTurn(() => mini(WAVE[Math.floor(Math.random() * WAVE.length)], true), Infinity), demo, live, next: () => advance(), reload: () => location.reload(), announce: () => { const s = sched().find((x) => x.id === c.id); if (s) inTurn(() => announce(s, c.when !== 'now'), Infinity); }, recap: () => { if (!showing && startRecap(true)) advance(); } })[c.name]?.(); }
 
 async function wake() { try { await navigator.wakeLock?.request('screen'); } catch { /* not allowed on plain http */ } }
 async function begin(fullscreen) { if (begun) return; begun = true; $('#start').replaceChildren(); await sound.unlock(); if (fullscreen && !Q.has('window')) full(); sound.preload(S.lang, CFG.voice); wake(); hud(); if (!S.calm) tell(`${t('flashShow')}. ${t('flashHow')}`, 15); if (Q.get('demo')) demo(); else if (Q.get('test')) { jump(+Q.get('test') || 60); if (now() < TARGET - 16e3) advance(); } else if (now() >= TARGET && now() - TARGET < 5 * 60e3) midnightShow({ late: (now() - TARGET) / 1000 }); else if (!showing) advance(); }
@@ -292,5 +349,5 @@ async function main() {
 let mouse; addEventListener('mousemove', () => { body.classList.add('mouse'); clearTimeout(mouse); mouse = setTimeout(() => body.classList.remove('mouse'), 3000); });
 addEventListener('pointerdown', async () => { if (begun && !sound.on) { await sound.unlock(); sound.preload(S.lang, CFG.voice); hud(); } });
 addEventListener('keydown', (e) => { if (!begun || $('#settings').open || e.ctrlKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (k === 's' || k === 'contextmenu') openSettings(); else if (k === 'f') full(); else if (k === 'arrowright') advance(); else if (k === 'escape' && mode !== 'live') live(); else if (k === 'enter' && e.target === body) openSettings(); });
-window.party = { jump, demo, live, mini, get state() { return { mode, showing, now: now(), target: TARGET, year: YEAR, cat: cur?.pick, voices: sound.voices, particles: sky.n, sound: sound.on }; }, showItem, sky, itemsOf };
+window.party = { jump, demo, live, mini, react, recap: () => startRecap(true) && advance(), get state() { return { mode, showing, over: overUntil > 0, waiting: waiting.length, recap: recap?.length ?? null, now: now(), target: TARGET, year: YEAR, cat: cur?.pick, voices: sound.voices, particles: sky.n, sound: sound.on }; }, showItem, sky, itemsOf };
 main();

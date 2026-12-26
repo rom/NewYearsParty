@@ -6,6 +6,7 @@ const app = document.querySelector('#app'); let tab = 'rocket', me = { items: []
 const mem = { get name() { try { return localStorage.getItem('nyp-name') || ''; } catch { return ''; } }, set name(v) { try { localStorage.setItem('nyp-name', v); } catch { /* fine */ } } };
 let design = { shape: 'peony', a: 'strontium', b: 'magnesium', size: 2, crackle: true }, wordKind = 'greeting';
 const fail = (e) => { toast(errText(t, e), true); if (e.message === 'login') { inside = false; draw(); } };
+const after = () => party.left <= 0; // from midnight, fireworks go up straight away
 const calm = () => info.config.displayDefaults?.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const refresh = async () => { me = await api('GET', '/api/guest/me'); const d = me.items.find((i) => i.kind === 'firework'); if (d) design = { ...d.design }; };
 const nameField = () => h('label.field', h('span', t('yourName')), h('input', { type: 'text', maxLength: 30, value: mem.name, autocomplete: 'given-name', oninput: (e) => { mem.name = e.target.value; } }));
@@ -20,11 +21,11 @@ function rocket() {
   const again = () => { clearTimeout(wait); wait = setTimeout(fire, 120); }; const fire = () => { if (!sky?.ok) return; sky.launch({ design, x: 0, y: 0.6 }); };
   const up = (k) => (v) => { design = { ...design, [k]: v }; again(); }; const sv = getLang() === 'sv';
   setTimeout(() => { if (!cv.isConnected) return; sky = new Fireworks(cv, { quality: 0.6, max: 6000, calm: calm() }); sky.start(); fire(); sky.timer = setInterval(fire, 4200); }, 30);
-  return h('form', { onsubmit: async (e) => { e.preventDefault(); try { await api('POST', '/api/guest/firework', { ...design, name: mem.name }); await refresh(); toast(t('loaded')); draw(); } catch (x) { fail(x); } } },
-    h('div', h('h1', t('rocketHead')), h('p.hint', t('rocketBody'))), h('div.pad', { onclick: fire }, cv), nameField(),
+  return h('form', { onsubmit: async (e) => { e.preventDefault(); try { await api('POST', '/api/guest/firework', { ...design, name: mem.name }); await refresh(); toast(t(after() ? 'fired' : 'loaded')); draw(); } catch (x) { fail(x); } } },
+    h('div', h('h1', t('rocketHead')), h('p.hint', t(after() ? 'rocketNow' : 'rocketBody'))), h('div.pad', { onclick: fire }, cv), nameField(),
     choice('', t('shape'), 'shape', SHAPES.map((s) => [s, t(`s_${s}`)]), design.shape, up('shape')),
     choice('', t('colour1'), 'a', Object.entries(COLOURS).map(([k, c]) => [k, (sv ? c.sv : c.en).split(',')[0], c.css]), design.a, up('a')), choice('', t('colour2'), 'b', Object.entries(COLOURS).map(([k, c]) => [k, (sv ? c.sv : c.en).split(',')[0], c.css]), design.b, up('b')),
-    choice('.three', t('size'), 'size', [[1, t('sizeS')], [2, t('sizeM')], [3, t('sizeL')]], design.size, up('size')), h('label.check', h('input', { type: 'checkbox', checked: design.crackle, onchange: (e) => up('crackle')(e.target.checked) }), t('crackle')), h('button.btn.go', t(mine ? 'reloadIt' : 'loadIt')));
+    choice('.three', t('size'), 'size', [[1, t('sizeS')], [2, t('sizeM')], [3, t('sizeL')]], design.size, up('size')), h('label.check', h('input', { type: 'checkbox', checked: design.crackle, onchange: (e) => up('crackle')(e.target.checked) }), t('crackle')), h('button.btn.go', t(after() ? (mine ? 'fireAgain' : 'fireIt') : mine ? 'reloadIt' : 'loadIt')));
 }
 /** Phones take huge photos (iPhones in a format TVs cannot show): shrink to a screen-sized JPEG first. */
 async function shrink(file) {
@@ -49,11 +50,18 @@ function mine() {
   const l = me.items.filter((i) => i.kind !== 'firework'); if (!l.length || !['photo', 'words'].includes(tab)) return null;
   return h('section.stack', h('h2', t('mine')), h('ul.mine', l.reverse().map((i) => h('li', i.kind === 'photo' ? h('img', { src: i.url, alt: '' }) : h('span', i.kind === 'video' ? '▶' : ''), h('div', h('p', i.text), h('small', i.kind in { photo: 1, video: 1 } ? '' : t(`k_${i.kind}`))), h('button.btn.bad', { type: 'button', onclick: async () => { try { await api('POST', '/api/guest/remove', { id: i.id }); await refresh(); draw(); } catch (x) { fail(x); } } }, t('remove'))))));
 }
+const REACT = ['party', 'cheers', 'heart', 'laugh', 'clap', 'wow', 'fire'];
+function reactions() {
+  return h('div.react', { role: 'group', 'aria-label': t('react') }, REACT.map((e) => h('button', { type: 'button', 'aria-label': t(`r_${e}`), onclick: async (ev) => {
+    const b = ev.currentTarget, up = h('img', { src: `/emoji/${e}.svg`, alt: '' }); b.append(up); setTimeout(() => up.remove(), 900); navigator.vibrate?.(12);
+    try { await api('POST', '/api/guest/react', { e }); } catch (x) { fail(x); }
+  } }, h('img', { src: `/emoji/${e}.svg`, alt: '' }))));
+}
 function draw() {
-  if (sky) { clearInterval(sky.timer); sky.destroy(); sky = null; } document.querySelector('nav')?.remove();
+  if (sky) { clearInterval(sky.timer); sky.destroy(); sky = null; } document.querySelector('nav')?.remove(); document.querySelector('.react')?.remove();
   if (!inside) { app.replaceChildren(login()); return; }
   const at = scrollY; app.replaceChildren(...[{ rocket, photo, words, vote }[tab](), mine()].filter(Boolean)); scrollTo(0, at);
-  document.body.append(h('nav.tabs', [['rocket', 'tabRocket'], ['photo', 'tabPhoto'], ['words', 'tabWords'], ['vote', 'tabVote']].map(([k, l]) => h('button', { type: 'button', 'aria-current': String(tab === k), onclick: () => { tab = k; draw(); scrollTo(0, 0); } }, t(l)))));
+  document.body.append(reactions(), h('nav.tabs', [['rocket', 'tabRocket'], ['photo', 'tabPhoto'], ['words', 'tabWords'], ['vote', 'tabVote']].map(([k, l]) => h('button', { type: 'button', 'aria-current': String(tab === k), onclick: () => { tab = k; draw(); scrollTo(0, 0); } }, t(l)))));
 }
 function boom() { // midnight, in every hand
   if (document.querySelector('#boom')) return; const c = h('canvas'), b = h('div', { id: 'boom', onclick: () => { clearInterval(i); s.destroy(); b.remove(); } }, c, h('h1', t('happy'), h('div', { style: { 'font-size': '.42em', 'margin-top': '.6em' } }, t('lookUp')))); document.body.append(b);
@@ -64,6 +72,6 @@ async function main() {
   const k = new URLSearchParams(location.hash.slice(1)).get('k'); if (k) { history.replaceState(null, '', '/join'); try { await api('POST', '/api/login', { role: 'guest', password: k }); } catch { /* fall back to typing it */ } }
   try { await refresh(); inside = true; } catch { inside = false; } draw();
   const es = new EventSource('/api/events'); es.onmessage = (m) => { const { type, data } = JSON.parse(m.data); if (type === 'votes') { info.votes = data; if (tab === 'vote' && inside) draw(); } else if (type === 'config') { info.config = data; if (tab === 'vote' && inside) draw(); } };
-  let before = party.left; setInterval(() => { const l = party.left; if (before > 0 && before < 5000 && l <= 0) boom(); before = l; }, 100);
+  let before = party.left; setInterval(() => { const l = party.left; if (before > 0 && before < 5000 && l <= 0) boom(); if ((before > 0) !== (l > 0) && tab === 'rocket' && inside) draw(); before = l; }, 100);
 }
 main();
