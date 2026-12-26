@@ -26,7 +26,7 @@ test('data survives a restart and a damaged file', () => { app.store.saveNow(); 
 test('news keeps the parties and drops the rest', () => { const it = (x) => `<item><title>${x}</title><pubDate>Thu, 31 Dec 2026 12:00:00 GMT</pubDate><source url="x">BBC</source></item>`; const n = parseFeed(`<rss><title>F</title>${it('Sydney welcomes New Year&#39;s Eve crowds - BBC')}${it('Budget vote delayed')}${it('Man killed at New Year party')}</rss>`, 'en'); assert.deepEqual(n.map((x) => x.title), ["Sydney welcomes New Year's Eve crowds"]); });
 test('file types', () => { assert.deepEqual(sniff(JPG), ['photo', '.jpg']); assert.equal(sniff(Buffer.from('GET / HTTP/1.1\r\n')), null); });
 test('the host’s own files join the show, captioned by name', async () => {
-  const f = path.join(dir, 'extra', 'pictures-snow'); fs.writeFileSync(path.join(f, 'Ice swimming #1.jpg'), JPG); fs.writeFileSync(path.join(f, 'IMG_1.JPG'), JPG); fs.writeFileSync(path.join(f, 'notes.txt'), 'x');
-  const { extra } = (await client()('GET', '/api/bootstrap')).j; assert.deepEqual(extra.map((x) => [x.cat, x.en]), [['p_snow', undefined], ['p_snow', 'Ice swimming #1']]);
+  const f = path.join(dir, 'extra', 'pictures-snow'); fs.writeFileSync(path.join(f, 'Ice swimming #1.jpg'), JPG); fs.writeFileSync(path.join(f, 'IMG_1.JPG'), JPG); fs.writeFileSync(path.join(f, 'notes.txt'), 'x'); fs.writeFileSync(path.join(f, 'IMG_1.JPG.json'), '{"en":"Snow","sv":"Snö","credit":"Eva","url":"http://x"}');
+  const { extra } = (await client()('GET', '/api/bootstrap')).j; assert.deepEqual(extra.map((x) => [x.cat, x.en, x.credit]), [['p_snow', 'Snow', 'Eva'], ['p_snow', 'Ice swimming #1', undefined]]); assert.ok(extra.every((x) => x.url.startsWith('/extra/')));
   for (const x of extra) assert.equal((await client()('GET', x.url)).s, 200); for (const u of ['/extra/..%2fparty.json', '/extra/%2e%2e/party.json']) assert.equal((await client()('GET', u)).s, 404);
 });

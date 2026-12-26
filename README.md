@@ -55,6 +55,16 @@ Forgot the password? Run `node server.js --reset-password` while the server is s
 
 Put files in the folders under `data/extra/`, such as `pictures-highlights` or `videos-fireplace`, then choose "Reload screens" on the admin page. They are mixed in with the rest. A file name with spaces, such as `Ice swimming in March.jpg`, becomes the caption. JPEG, PNG, WebP, GIF, MP4 and WebM work.
 
+### More videos
+
+Crowds, countdowns and more fireworks from Wikimedia Commons, about ten clips with captions and credits:
+
+```
+node tools/get-videos.js
+```
+
+If the server asks for a pause, the script waits. You can stop it and run it again; finished files are kept.
+
 ## Good to know
 
 - Everything your party creates is stored in `data/`, which git ignores. Delete that folder to start over.
