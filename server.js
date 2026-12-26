@@ -21,8 +21,9 @@ const MB = 1 << 20;
 const KINDS = ['greeting', 'prediction', 'resolution', 'memory'];
 export const SHAPES = ['peony', 'willow', 'ring', 'heart', 'star', 'palm', 'crossette', 'spiral'];
 export const COLOURS = ['strontium', 'calcium', 'sodium', 'barium', 'copper', 'violet', 'magnesium', 'charcoal'];
+export const REACTIONS = ['party', 'cheers', 'heart', 'laugh', 'clap', 'wow', 'fire']; // pictures in public/emoji
 const SCHEDULE_TYPES = ['drinks', 'dinner', 'toast', 'speeches', 'fireworks', 'games', 'dancing', 'breakfast', 'other'];
-const COMMANDS = ['jump', 'mini', 'demo', 'live', 'next', 'reload', 'announce'];
+const COMMANDS = ['jump', 'mini', 'demo', 'live', 'next', 'reload', 'announce', 'recap'];
 
 const clean = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const both = (v, n) => (typeof v === 'object' && v ? { en: clean(v.en || v.sv, n), sv: clean(v.sv || v.en, n) } : { en: clean(v, n), sv: clean(v, n) });
@@ -68,9 +69,13 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
   };
   const tally = () => Object.fromEntries(store.config.polls.map((p) => { const v = Object.values(store.votes[p.id] || {}); return [p.id, p.options.map((_, i) => v.filter((x) => x === i).length)]; }));
   const pub = ({ guest, clean: _, ...i }) => i;
-  const publicConfig = () => { const { title, timezone, schedule, polls, displayDefaults, voice, news: n } = store.config; return { title, timezone, schedule, polls, displayDefaults, voice, news: n, join: joinUrl() }; };
+  const publicConfig = () => { const { title, timezone, schedule, leadMin, polls, displayDefaults, voice, news: n } = store.config; return { title, timezone, schedule, leadMin, polls, displayDefaults, voice, news: n, join: joinUrl() }; };
   const visible = () => store.items.filter((i) => i.ok).map(pub);
   const pushItems = () => emit('items', visible());
+
+  // Reactions are gathered for a moment, so that a cheering room does not mean hundreds of messages a second.
+  let cheers = {}, cheerTimer = null;
+  const cheer = (e) => { cheers[e] = (cheers[e] || 0) + 1; cheerTimer ||= setTimeout(() => { emit('react', cheers); cheers = {}; cheerTimer = null; }, 250); };
 
   const cookies = (req) => Object.fromEntries((req.headers.cookie || '').split(';').map((c) => { const i = c.indexOf('='); return [c.slice(0, i).trim(), c.slice(i + 1).trim()]; }));
   const who = (req, role) => store.verify(cookies(req)[`nyp_${role}`], role);
@@ -146,6 +151,11 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
       const c = (x, d) => (COLOURS.includes(x) ? x : d);
       send(res, addItem(g, { kind: 'firework', name: clean(b.name, 30), ok: true, design: { shape: SHAPES.includes(b.shape) ? b.shape : 'peony', a: c(b.a, 'strontium'), b: c(b.b, 'magnesium'), size: Math.min(3, Math.max(1, Math.round(+b.size) || 2)), crackle: !!b.crackle } }));
     },
+    'POST /api/guest/react': async (req, res) => {
+      const g = need(req, 'guest'); limit(rates, `react:${g}`, 40, 10e3); const b = await body(req);
+      if (!REACTIONS.includes(b.e)) throw new Bad('not-found', 404);
+      cheer(b.e); send(res, { ok: true });
+    },
     'POST /api/guest/vote': async (req, res) => {
       const g = need(req, 'guest'), b = await body(req), p = store.config.polls.find((x) => x.id === b.poll);
       if (!p || !Number.isInteger(b.option) || !p.options[b.option]) throw new Bad('not-found', 404);
@@ -171,6 +181,7 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
       if ('timezone' in b) { try { if (b.timezone !== 'auto') new Intl.DateTimeFormat('en', { timeZone: b.timezone }); c.timezone = b.timezone; } catch { throw new Bad('timezone'); } }
       if ('publicUrl' in b) { const v = clean(b.publicUrl, 200); if (v && !/^https?:\/\/[^\s/]+/.test(v)) throw new Bad('url'); c.publicUrl = v; }
       for (const k of ['qrSignsIn', 'moderation', 'news']) if (k in b) c[k] = !!b[k];
+      if ('leadMin' in b) c.leadMin = Math.min(60, Math.max(3, Math.round(+b.leadMin) || 10));
       if ('schedule' in b) c.schedule = cleanSchedule(b.schedule);
       if (Array.isArray(b.polls)) c.polls = b.polls.slice(0, 20).map((p) => ({ id: clean(p.id, 20) || crypto.randomUUID().slice(0, 8), q: both(p.q, 120), options: (p.options || []).slice(0, 6).map((o) => both(o, 50)).filter((o) => o.en) })).filter((p) => p.q.en && p.options.length > 1);
       if (Array.isArray(b.newsFeeds)) c.newsFeeds = b.newsFeeds.map((s) => clean(s, 400)).filter((s) => /^https?:\/\//.test(s)).slice(0, 12);
@@ -194,7 +205,7 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
     'POST /api/admin/command': async (req, res) => {
       need(req, 'admin'); const b = await body(req);
       if (!COMMANDS.includes(b.name)) throw new Bad('command');
-      emit('command', { name: b.name, id: clean(b.id, 20), seconds: Math.min(3600, Math.max(5, +b.seconds || 60)), at: Date.now() }); send(res, { ok: true, screens: streams.size });
+      emit('command', { name: b.name, id: clean(b.id, 20), when: b.when === 'now' ? 'now' : 'soon', seconds: Math.min(3600, Math.max(5, +b.seconds || 60)), at: Date.now() }); send(res, { ok: true, screens: streams.size });
     },
     'PUT /api/admin/voice': async (req, res, u) => {
       need(req, 'admin'); const slot = u.searchParams.get('slot');
@@ -251,7 +262,7 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
   server.requestTimeout = 15 * 60e3;
   const beat = setInterval(() => { for (const s of streams) s.write(': hi\n\n'); }, 20e3);
   const poll = setInterval(() => news.refresh().then(() => emit('news', news.items)), 10 * 60e3);
-  server.on('close', () => { clearInterval(beat); clearInterval(poll); store.saveNow(); });
+  server.on('close', () => { clearInterval(beat); clearInterval(poll); clearTimeout(cheerTimer); store.saveNow(); });
   return { server, store, news, joinUrl, listen: (p = port) => new Promise((ok, no) => { server.once('error', no); server.listen(p, () => { realPort = server.address().port; ok(realPort); }); }), close: () => { for (const s of streams) s.end(); server.closeAllConnections(); return new Promise((r) => server.close(r)); } };
 }
 

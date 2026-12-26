@@ -1640,5 +1640,81 @@
   "src": "https://archive.org/details/Flickr-14305320369",
   "licurl": "https://creativecommons.org/licenses/by/2.0/",
   "flash": true
+ },
+ {
+  "id": "v_countdown_night",
+  "file": "videos/countdown-night.mp4",
+  "type": "video",
+  "cat": "v_countdown",
+  "en": "Thirty seconds to liftoff",
+  "sv": "Trettio sekunder till start",
+  "sub": {
+   "en": "Four astronauts leave for the Space Station, 15 November 2020.",
+   "sv": "Fyra astronauter lyfter mot rymdstationen, 15 november 2020."
+  },
+  "credit": "NASA/SpaceX, Public domain",
+  "src": "https://images.nasa.gov/details/NASA-SpaxeX%20Crew-1%20Liftoff"
+ },
+ {
+  "id": "v_countdown_moon",
+  "file": "videos/countdown-moon.mp4",
+  "type": "video",
+  "cat": "v_countdown",
+  "en": "Ten, nine, eight… to the Moon",
+  "sv": "Tio, nio, åtta … till månen",
+  "sub": {
+   "en": "The countdown for Artemis II, 1 April 2026.",
+   "sv": "Nedräkningen för Artemis II, 1 april 2026."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/KSC-20260401-MH-AJN01-0001-Artemis_II_Launch_ISO_VAB_Roof_4K"
+ },
+ {
+  "id": "v_station",
+  "file": "videos/station.mp4",
+  "type": "video",
+  "cat": "v_countdown",
+  "en": "New Year in space",
+  "sv": "Nyår i rymden",
+  "sub": {
+   "en": "The crew of the Space Station drops a ball for the new year, 2020.",
+   "sv": "Rymdstationens besättning ”släpper” nyårsbollen, 2020."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/jsc2020m001439_NTV_VF__2020_ISS_Crew_Exp64_New_Years_Eve_Message"
+ },
+ {
+  "id": "v_silhouettes",
+  "file": "videos/silhouettes.mp4",
+  "type": "video",
+  "cat": "v_people",
+  "en": "A full dance floor",
+  "sv": "Ett fullt dansgolv",
+  "credit": "Mário J.R. Matos, CC BY 4.0",
+  "src": "https://archive.org/details/4k-free-stock-footage-mariojrmatos-people-dancing-slow-motion",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "id": "v_dancefloor",
+  "file": "videos/dancefloor.mp4",
+  "type": "video",
+  "cat": "v_people",
+  "en": "Out on the dance floor",
+  "sv": "Ute på dansgolvet",
+  "credit": "Mário J.R. Matos, CC BY 4.0",
+  "src": "https://archive.org/details/freestockfootage4kwomanandmandrinkdancemariojrmatos",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "flash": true
+ },
+ {
+  "id": "v_folkdance",
+  "file": "videos/folkdance.mp4",
+  "type": "video",
+  "cat": "v_culture",
+  "en": "Dancing the old way",
+  "sv": "Dans på gammalt vis",
+  "credit": "Mário J.R. Matos, CC BY 4.0",
+  "src": "https://archive.org/details/peopledancingfeetwithrackfocus",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/"
  }
 ]

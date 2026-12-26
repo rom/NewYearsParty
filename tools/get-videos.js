@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = path.join(process.env.DATA_DIR || path.join(ROOT, 'data'), 'extra');
 const SA = 'CC BY-SA 4.0';
-const FLASHING = ['budapest']; // measured: more than three flashes a second
+const FLASHING = ['budapest', 'malmo', 'jakarta', 'backyard', 'dhaka1', 'dhaka2']; // budapest is measured; the others are fireworks nobody has measured, so warn to be safe
 // name, folder, path on Commons, largest ready-made size, English, Swedish, credit
 export const CLIPS = [
   ['budapest', 'videos-countdown', 'b/b3/New_Year_countdown_party_in_Budapest.ogv', 1080, 'Countdown party in Budapest', 'Nedräkning på nyårsfest i Budapest', `Elekes Andor, ${SA}`],
@@ -22,12 +22,22 @@ export const CLIPS = [
   ['madeira', 'videos-fireworks', '8/83/Madeira_New_Year_Fireworks_2017.webm', 720, 'New Year in Funchal, Madeira', 'Nyår i Funchal, Madeira', 'Peter Curtis, CC BY 3.0'],
   ['sparklers', 'videos-people', '3/31/Sparklers_-_tokyo_-_2020_8_11.webm', 1080, 'Sparklers in Tokyo', 'Tomtebloss i Tokyo', `Nesnad, ${SA}`],
   ['market', 'videos-culture', 'b/b6/Christmas_Market_in_Germany.webm', 1080, 'A Christmas market in Germany', 'En julmarknad i Tyskland', `Alumni.aserbaidschan, ${SA}`],
+  ['malmo', 'videos-people', '4/4c/Nyårsafton_Malmö_2020.webm', 540, 'New Year’s Eve at Möllevången, Malmö, 2020', 'Nyårsafton på Möllevången i Malmö 2020', `Johan Jönsson, ${SA}`],
+  ['jakarta', 'videos-people', '0/05/Roman_Candle_Jakarta_NYE2020.webm', 1080, 'New Year’s Eve at Merdeka Square, Jakarta', 'Nyårsafton på Merdekatorget i Jakarta', 'Flip619, CC BY 4.0'],
+  ['dhaka1', 'videos-people', '6/6d/New_year_celebrations_in_Dhaka_01.webm', 1080, 'New Year in Dhaka, Bangladesh, 2023', 'Nyår i Dhaka, Bangladesh, 2023', `MdsShakil, ${SA}`],
+  ['dhaka2', 'videos-people', '8/86/New_year_celebrations_in_Dhaka_02.webm', 1080, 'New Year in Dhaka, Bangladesh, 2023', 'Nyår i Dhaka, Bangladesh, 2023', `MdsShakil, ${SA}`],
+  ['manchester1', 'videos-people', '4/49/Chinese_New_Year_2012_in_Manchester_1.webm', 1080, 'Chinese New Year in Manchester, 2012', 'Kinesiskt nyår i Manchester 2012', `Mike Peel (www.mikepeel.net), ${SA}`],
+  ['manchester2', 'videos-people', '9/97/Chinese_New_Year_2012_in_Manchester_2.webm', 1080, 'Chinese New Year in Manchester, 2012', 'Kinesiskt nyår i Manchester 2012', `Mike Peel (www.mikepeel.net), ${SA}`],
+  ['manchester3', 'videos-people', 'd/d4/Chinese_New_Year_2012_in_Manchester_3.webm', 1080, 'Chinese New Year in Manchester, 2012', 'Kinesiskt nyår i Manchester 2012', `Mike Peel (www.mikepeel.net), ${SA}`],
+  ['toronto', 'videos-people', '3/32/2010_Cavalcade_of_Lights.webm', 720, 'Cavalcade of Lights, Toronto, 2010', 'Ljusfesten Cavalcade of Lights i Toronto 2010', 'Dalton Scavassa, CC BY 3.0'],
+  ['backyard', 'videos-fireworks', '9/95/Happy_New_Year.webm', 1080, 'New Year fireworks', 'Nyårsfyrverkeri', `Betty Wills, ${SA}`],
+  ['winterswim', 'videos-culture', 'f/f1/2018_Christmas-Eve_Winter-Swimming_for_New_Year_2019.webm', 720, 'A winter swim to greet 2019', 'Vinterbad inför 2019', `Jason M. C. Han, ${SA}`],
 ];
 
 /** Ready-made versions first (smaller, and every browser we use can play them), then the original. */
 export function addresses(file, size) {
   const [a, b, ...n] = file.split('/'), name = encodeURIComponent(n.join('/')), base = 'https://upload.wikimedia.org/wikipedia/commons';
-  return [...[1080, 720, 480].filter((s) => s <= size).map((s) => `${base}/transcoded/${a}/${b}/${name}/${name}.${s}p.vp9.webm`), ...(file.endsWith('.webm') ? [`${base}/${a}/${b}/${name}`] : [])];
+  return [...[1080, 720, 480, 360].filter((s) => s <= size).map((s) => `${base}/transcoded/${a}/${b}/${name}/${name}.${s}p.vp9.webm`), ...(file.endsWith('.webm') ? [`${base}/${a}/${b}/${name}`] : [])];
 }
 const wait = (s) => new Promise((r) => setTimeout(r, s * 1000));
 

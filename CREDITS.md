@@ -115,11 +115,18 @@ Every picture and video is openly licensed. They have been resized or shortened;
 | video | [The Monkey King at Lunar New Year](https://archive.org/details/Flickr-24831606416) | S. Pakhrin, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
 | video | [Lunar New Year in Washington, D.C.](https://archive.org/details/Flickr-24562400640) | S. Pakhrin, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
 | video | [A whole show in seconds](https://archive.org/details/Flickr-14305320369) | Tristan Schmurr, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [Thirty seconds to liftoff](https://images.nasa.gov/details/NASA-SpaxeX%20Crew-1%20Liftoff) | NASA/SpaceX, Public domain |
+| video | [Ten, nine, eight… to the Moon](https://images.nasa.gov/details/KSC-20260401-MH-AJN01-0001-Artemis_II_Launch_ISO_VAB_Roof_4K) | NASA, Public domain |
+| video | [New Year in space](https://images.nasa.gov/details/jsc2020m001439_NTV_VF__2020_ISS_Crew_Exp64_New_Years_Eve_Message) | NASA, Public domain |
+| video | [A full dance floor](https://archive.org/details/4k-free-stock-footage-mariojrmatos-people-dancing-slow-motion) | Mário J.R. Matos, CC BY 4.0 ([licence](https://creativecommons.org/licenses/by/4.0/)) |
+| video | [Out on the dance floor](https://archive.org/details/freestockfootage4kwomanandmandrinkdancemariojrmatos) | Mário J.R. Matos, CC BY 4.0 ([licence](https://creativecommons.org/licenses/by/4.0/)) |
+| video | [Dancing the old way](https://archive.org/details/peopledancingfeetwithrackfocus) | Mário J.R. Matos, CC BY 4.0 ([licence](https://creativecommons.org/licenses/by/4.0/)) |
 
 ## Everything else
 
 - Earth by day and night: NASA Blue Marble and Black Marble (public domain), via the npm package three-globe
 - Time zone borders: timezone-boundary-builder, © OpenStreetMap contributors, [ODbL](https://opendatacommons.org/licenses/odbl/), via geo-tz
+- Emojis: [Twemoji](https://github.com/jdecked/twemoji), Copyright Twitter, Inc and other contributors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Font: Familjen Grotesk, [SIL Open Font License](public/fonts/OFL.txt)
 - QR codes: qrcode-generator by Kazuhiko Arase (MIT)
 - English voice: generated with Piper, voice “cori” (public domain)
