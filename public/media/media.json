@@ -1,0 +1,734 @@
+[
+ {
+  "id": "acropolis",
+  "file": "photos/acropolis.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "athens",
+  "en": "The Acropolis, Athens",
+  "sv": "Akropolis, Aten",
+  "sub": {
+   "en": "The Parthenon has watched over the city for almost 2,500 years.",
+   "sv": "Parthenon har vakat över staden i nästan 2 500 år."
+  },
+  "credit": "Giles Laurent, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:1029_Acropolis_of_Athens_in_Greece_at_night_Photo_by_Giles_Laurent.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "bosphorus",
+  "file": "photos/bosphorus.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "istanbul",
+  "en": "The Bosphorus Bridge, Istanbul",
+  "sv": "Bosporenbron, Istanbul",
+  "sub": {
+   "en": "It joins Europe and Asia.",
+   "sv": "Den förbinder Europa och Asien."
+  },
+  "credit": "Huseyinakbas63, CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Bosphorus_Bridge_(1973)_in_Istanbul.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ {
+  "id": "boudhanath",
+  "file": "photos/boudhanath.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "kathmandu",
+  "en": "Boudhanath, Kathmandu",
+  "sv": "Boudhanath, Katmandu",
+  "sub": {
+   "en": "One of the largest stupas in the world.",
+   "sv": "En av världens största stupor."
+  },
+  "credit": "Sunuwargr, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Boudhanath_Stupa_–_A_Sacred_Buddhist_Monument_of_Kathmandu,_Nepal.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "brandenburg",
+  "file": "photos/brandenburg.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "berlin",
+  "en": "The Brandenburg Gate, Berlin",
+  "sv": "Brandenburger Tor, Berlin",
+  "sub": {
+   "en": "Once on the border between East and West, now a place for parties.",
+   "sv": "En gång på gränsen mellan öst och väst, nu en plats för fest."
+  },
+  "credit": "Thomas Wolf, www.foto-tw.de, CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Brandenburger_Tor_abends.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "id": "burj",
+  "file": "photos/burj.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "dubai",
+  "en": "Burj Khalifa, Dubai",
+  "sv": "Burj Khalifa, Dubai",
+  "sub": {
+   "en": "828 metres: the tallest building in the world.",
+   "sv": "828 meter: världens högsta byggnad."
+  },
+  "credit": "imran shahabuddin, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "waikiki",
+  "file": "photos/waikiki.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "honolulu",
+  "en": "Waikiki, Honolulu",
+  "sv": "Waikiki, Honolulu",
+  "sub": {
+   "en": "One of the last places to reach the new year.",
+   "sv": "En av de sista platserna som når det nya året."
+  },
+  "credit": "Pickle the cool, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:City_of_Waikiki_view.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "colosseum",
+  "file": "photos/colosseum.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "rome",
+  "en": "The Colosseum, Rome",
+  "sv": "Colosseum, Rom",
+  "sub": {
+   "en": "It was Rome that moved New Year to 1 January.",
+   "sv": "Det var Rom som flyttade nyåret till den 1 januari."
+  },
+  "credit": "FeaturedPics, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "gamlastan",
+  "file": "photos/gamlastan.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "stockholm",
+  "en": "Gamla stan, Stockholm",
+  "sv": "Gamla stan, Stockholm",
+  "sub": {
+   "en": "The old town on its island in the middle of the capital.",
+   "sv": "Den gamla staden på sin ö mitt i huvudstaden."
+  },
+  "credit": "Arild Vågen, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Gamla_stan_September_2014_01.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "goldengate",
+  "file": "photos/goldengate.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "The Golden Gate Bridge, San Francisco",
+  "sv": "Golden Gate-bron, San Francisco",
+  "sub": {
+   "en": "The colour is called International Orange.",
+   "sv": "Färgen heter International Orange."
+  },
+  "credit": "Frank Schulenburg, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Golden_Gate_Bridge_as_seen_from_Battery_East.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "kiritimati",
+  "file": "photos/kiritimati.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "kiritimati",
+  "en": "Kiritimati, seen from space",
+  "sv": "Kiritimati, sett från rymden",
+  "sub": {
+   "en": "The first inhabited place on Earth to reach the new year.",
+   "sv": "Den första bebodda platsen på jorden som når det nya året."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Kiritimati-EO.jpg"
+ },
+ {
+  "id": "lagos",
+  "file": "photos/lagos.jpg",
+  "type": "photo",
+  "cat": "x",
+  "place": "lagos",
+  "en": "Lagos, Nigeria",
+  "sv": "Lagos, Nigeria",
+  "credit": "FrankvEck, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Lagos-centre-from-executive-lounge-Continental-hotel-2026-IMG_7970.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "marinabay",
+  "file": "photos/marinabay.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "Marina Bay Sands, Singapore",
+  "sv": "Marina Bay Sands, Singapore",
+  "sub": {
+   "en": "Three towers, with a park the shape of a ship on top.",
+   "sv": "Tre torn med en park formad som ett skepp på toppen."
+  },
+  "credit": "This Photo was taken by Supanut Arunoprayote. Feel free t…, CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_(I).jpg",
+  "licurl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ {
+  "id": "timessquare",
+  "file": "photos/timessquare.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "Times Square, New York",
+  "sv": "Times Square, New York",
+  "sub": {
+   "en": "“The Crossroads of the World”.",
+   "sv": "”Världens korsväg”."
+  },
+  "credit": "Terabass, CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:New_york_times_square-terabass.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "id": "pyramids",
+  "file": "photos/pyramids.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "giza",
+  "en": "The pyramids of Giza",
+  "sv": "Pyramiderna i Giza",
+  "sub": {
+   "en": "The last of the seven ancient wonders still standing.",
+   "sv": "Det sista av antikens sju underverk som fortfarande står."
+  },
+  "credit": "KennyOMG, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Pyramids_of_the_Giza_Necropolis.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "shwedagon",
+  "file": "photos/shwedagon.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "yangon",
+  "en": "Shwedagon Pagoda, Yangon",
+  "sv": "Shwedagonpagoden, Yangon",
+  "sub": {
+   "en": "Covered in real gold.",
+   "sv": "Täckt av äkta guld."
+  },
+  "credit": "Bjørn Christian Tørrissen, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Shwedagon_Pagoda_2017.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "operahouse",
+  "file": "photos/operahouse.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "Sydney Opera House",
+  "sv": "Operahuset i Sydney",
+  "sub": {
+   "en": "Designed by the Dane Jørn Utzon and opened in 1973.",
+   "sv": "Ritat av dansken Jørn Utzon och invigt 1973."
+  },
+  "credit": "Mfield, Matthew Field, http://www.photography.mattfield.com, CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Sydney_opera_house_side_view.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "id": "tablemountain",
+  "file": "photos/tablemountain.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "Table Mountain, Cape Town",
+  "sv": "Taffelberget, Kapstaden",
+  "sub": {
+   "en": "Midsummer: New Year’s Day is for the beach.",
+   "sv": "Högsommar: nyårsdagen tillbringas på stranden."
+  },
+  "credit": "Danie van der Merwe from Cape Town, South Africa, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Table_Mountain_DanieVDM.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "anchorage",
+  "file": "photos/anchorage.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "anchorage",
+  "en": "Anchorage, Alaska",
+  "sv": "Anchorage, Alaska",
+  "credit": "Frank K. from Anchorage, Alaska, USA, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Anchorage_on_an_April_evening.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "griffith",
+  "file": "photos/griffith.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "losangeles",
+  "en": "Griffith Observatory, Los Angeles",
+  "sv": "Griffith-observatoriet, Los Angeles",
+  "credit": "Matthew Field, CC BY 2.5",
+  "src": "https://commons.wikimedia.org/wiki/File:Griffith_observatory_2006.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.5"
+ },
+ {
+  "id": "obelisco",
+  "file": "photos/obelisco.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "buenosaires",
+  "en": "The Obelisk, Buenos Aires",
+  "sv": "Obelisken, Buenos Aires",
+  "credit": "Luis Santos, CC BY-SA 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Panorama_Obelisco_de_Buenos_Aires_2019.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ {
+  "id": "nairobi",
+  "file": "photos/nairobi.jpg",
+  "type": "photo",
+  "cat": "x",
+  "place": "nairobi",
+  "en": "Nairobi, Kenya",
+  "sv": "Nairobi, Kenya",
+  "credit": "Daniel Case, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Nairobi_skyline_from_Gem_Hotel.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "puertadelsol",
+  "file": "photos/puertadelsol.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "madrid",
+  "en": "Puerta del Sol, Madrid",
+  "sv": "Puerta del Sol, Madrid",
+  "sub": {
+   "en": "Here Spain counts down, one grape at a time.",
+   "sv": "Här räknar Spanien ner, en vindruva i taget."
+  },
+  "credit": "Matt Joseph, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:2026-09-03_-_Puerta_del_Sol_in_Madrid_Spain.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "azadi",
+  "file": "photos/azadi.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "tehran",
+  "en": "The Azadi Tower, Tehran",
+  "sv": "Azaditornet, Teheran",
+  "credit": "Blondinrikard Fröberg from Göteborg, Sweden, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Azadi_Tower_(29358497718).jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "badshahi",
+  "file": "photos/badshahi.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "The Badshahi Mosque, Lahore",
+  "sv": "Badshahimoskén, Lahore",
+  "credit": "Romero Maia, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Badshahi_Mosque_front_picture.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "beijing",
+  "file": "photos/beijing.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "beijing",
+  "en": "Beijing at dusk",
+  "sv": "Peking i skymningen",
+  "credit": "N509FZ, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Skyline_of_Beijing_CBD_with_B-5906_approaching_(20211016171955).jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "tokyotower",
+  "file": "photos/tokyotower.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "tokyo",
+  "en": "Tokyo Tower",
+  "sv": "Tokyo Tower",
+  "sub": {
+   "en": "Inspired by the Eiffel Tower, and a little taller.",
+   "sv": "Inspirerat av Eiffeltornet, och lite högre."
+  },
+  "credit": "David Kernan, CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ {
+  "id": "tokyonight",
+  "file": "photos/tokyonight.jpg",
+  "type": "photo",
+  "cat": "x",
+  "tags": [
+   "midnight"
+  ],
+  "en": "Tokyo by night",
+  "sv": "Tokyo på natten",
+  "credit": "David Kernan, CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan_(Night)-denoised.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ {
+  "id": "eiffel",
+  "file": "photos/eiffel.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "Fireworks at the Eiffel Tower, Paris",
+  "sv": "Fyrverkerier vid Eiffeltornet, Paris",
+  "credit": "Yann Caradec from Paris, France, CC BY-SA 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:2013_Fireworks_on_Eiffel_Tower_10.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ {
+  "id": "sydneynye",
+  "file": "photos/sydneynye.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "sydney",
+  "tags": [
+   "fireworks"
+  ],
+  "en": "Sydney Harbour on New Year’s Eve",
+  "sv": "Sydneys hamn på nyårsafton",
+  "sub": {
+   "en": "The bridge, the Opera House and a million spectators.",
+   "sv": "Bron, operahuset och en miljon åskådare."
+  },
+  "credit": "Linh_rOm, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Sydney_habour_bridge_&_opera_house_fireworks_new_year_eve_2008.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "sydneynye2",
+  "file": "photos/sydneynye2.jpg",
+  "type": "photo",
+  "cat": "p_fireworks",
+  "place": "sydney",
+  "tags": [
+   "fireworks"
+  ],
+  "en": "Sydney welcomes the new year",
+  "sv": "Sydney välkomnar det nya året",
+  "credit": "Rob Chandler, CC BY-SA 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:New_Year's_Eve_on_Sydney_Harbour.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ {
+  "id": "paris2020",
+  "file": "photos/paris2020.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "place": "paris",
+  "tags": [
+   "people"
+  ],
+  "en": "New Year at the Arc de Triomphe, Paris",
+  "sv": "Nyår vid Triumfbågen, Paris",
+  "credit": "DDupard, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:2020_New_Year_celebration_in_Paris.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "taipei101",
+  "file": "photos/taipei101.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "taipei",
+  "tags": [
+   "fireworks"
+  ],
+  "en": "Taipei 101 on New Year’s night",
+  "sv": "Taipei 101 på nyårsnatten",
+  "sub": {
+   "en": "The whole tower becomes a firework.",
+   "sv": "Hela tornet blir ett fyrverkeri."
+  },
+  "credit": "台北市政府觀光傳播局, Attribution",
+  "src": "https://commons.wikimedia.org/wiki/File:2024台北101煙火(gov).jpg"
+ },
+ {
+  "id": "banff",
+  "file": "photos/banff.jpg",
+  "type": "photo",
+  "cat": "p_fireworks",
+  "en": "New Year’s Eve in Banff, Canada",
+  "sv": "Nyårsafton i Banff, Kanada",
+  "credit": "Wilson Hui from Calgary, Canada, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Banff_New_Years_Eve_Fireworks_(15977474337).jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "romenye",
+  "file": "photos/romenye.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "place": "rome",
+  "tags": [
+   "people"
+  ],
+  "en": "New Year by the Colosseum, Rome",
+  "sv": "Nyår vid Colosseum, Rom",
+  "credit": "Zabbo, CC BY-SA 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Capodanno_romano.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "id": "singaporenye",
+  "file": "photos/singaporenye.jpg",
+  "type": "photo",
+  "cat": "p_fireworks",
+  "place": "singapore",
+  "tags": [
+   "fireworks"
+  ],
+  "en": "New Year over Marina Bay, Singapore",
+  "sv": "Nyår över Marina Bay, Singapore",
+  "credit": "Fisher Chia, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:DSC_4864_2012_New_Year_Fireworks.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "hogmanay",
+  "file": "photos/hogmanay.jpg",
+  "type": "photo",
+  "cat": "p_culture",
+  "place": "edinburgh",
+  "en": "Hogmanay in Edinburgh",
+  "sv": "Hogmanay i Edinburgh",
+  "sub": {
+   "en": "Scotland’s New Year lasts for days. 2 January is a public holiday too.",
+   "sv": "Skottlands nyår varar i dagar. Den 2 januari är också helgdag."
+  },
+  "credit": "Robbie Shade, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:EdinburghNYE.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "copacabana",
+  "file": "photos/copacabana.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "place": "rio",
+  "tags": [
+   "fireworks"
+  ],
+  "en": "Réveillon on Copacabana, Rio de Janeiro",
+  "sv": "Réveillon på Copacabana, Rio de Janeiro",
+  "sub": {
+   "en": "Dressed in white, with bare feet in the sand.",
+   "sv": "Klädda i vitt, med bara fötter i sanden."
+  },
+  "credit": "Leandro Neumann Ciuffo, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Feliz_2013_(8332275903).jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "bangkoknye",
+  "file": "photos/bangkoknye.jpg",
+  "type": "photo",
+  "cat": "p_fireworks",
+  "place": "bangkok",
+  "tags": [
+   "fireworks"
+  ],
+  "en": "New Year over the Chao Phraya, Bangkok",
+  "sv": "Nyår över Chao Phraya, Bangkok",
+  "credit": "PEAK99, CC BY 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Fireworks_in_Bangkok_Thailand_2019_01.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/3.0"
+ },
+ {
+  "id": "hongkongnye",
+  "file": "photos/hongkongnye.jpg",
+  "type": "photo",
+  "cat": "p_fireworks",
+  "place": "hongkong",
+  "tags": [
+   "fireworks"
+  ],
+  "en": "New Year’s Eve in Hong Kong",
+  "sv": "Nyårsafton i Hongkong",
+  "credit": "Edward L, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:HK_NYE.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "ruka",
+  "file": "photos/ruka.jpg",
+  "type": "photo",
+  "cat": "p_snow",
+  "place": "helsinki",
+  "tags": [
+   "fireworks"
+  ],
+  "en": "New Year in the snowy forest, Ruka, Finland",
+  "sv": "Nyår i den snöiga skogen, Ruka, Finland",
+  "credit": "Timo Newton-Syms from Helsinki, Finland &amp; Maidenhead,…, CC BY-SA 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Happy_New_Year!_(16137156226).jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ {
+  "id": "mexiconye",
+  "file": "photos/mexiconye.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "place": "mexico",
+  "tags": [
+   "fireworks"
+  ],
+  "en": "The Angel of Independence, Mexico City",
+  "sv": "Självständighetsängeln, Mexico City",
+  "credit": "Eneas De Troya from Mexico City, México, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Mexico_City_New_Years_2013!_(8333128248).jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "capetownnye",
+  "file": "photos/capetownnye.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "place": "capetown",
+  "en": "New Year’s Eve at the V&A Waterfront, Cape Town",
+  "sv": "Nyårsafton vid V&A Waterfront, Kapstaden",
+  "credit": "Olga Ernst, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:New_Year's_Eve_at_V&A_Waterfront,_Cape_Town_(2017).jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "dhakanye",
+  "file": "photos/dhakanye.jpg",
+  "type": "photo",
+  "cat": "x",
+  "place": "dhaka",
+  "en": "New Year in Bangladesh",
+  "sv": "Nyår i Bangladesh",
+  "credit": "Wasiul Bahar, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:New_year_celebrating_in_Bangladesh_03.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "prague",
+  "file": "photos/prague.jpg",
+  "type": "photo",
+  "cat": "p_fireworks",
+  "tags": [
+   "fireworks"
+  ],
+  "en": "New Year over the Old Town, Prague",
+  "sv": "Nyår över Gamla stan, Prag",
+  "credit": "Jan Fidler from Prague, Czech Republic, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Prague_New_Year_2016_fireworks._Happy_New_Year!_(23741249829).jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "seattle",
+  "file": "photos/seattle.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "New Year at the Space Needle, Seattle",
+  "sv": "Nyår vid Space Needle, Seattle",
+  "credit": "Dan Bennett from Seattle, USA, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Seattle_New_Years_Eve_Fireworks_2011.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "swabia",
+  "file": "photos/swabia.jpg",
+  "type": "photo",
+  "cat": "p_fireworks",
+  "en": "New Year in a village in Swabia, Germany",
+  "sv": "Nyår i en by i Schwaben, Tyskland",
+  "credit": "Andreas Weith, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Fireworks_on_New_Year's_Eve_in_a_small_Swabian_village_(1),_brightened.jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "muneco",
+  "file": "photos/muneco.jpg",
+  "type": "photo",
+  "cat": "p_culture",
+  "en": "Burning the old year, La Plata, Argentina",
+  "sv": "Det gamla året bränns, La Plata, Argentina",
+  "sub": {
+   "en": "Big dolls go up in flames so that the new year can start clean.",
+   "sv": "Stora dockor går upp i lågor så att det nya året kan börja rent."
+  },
+  "credit": "Tincho GELP, CC BY 3.0",
+  "src": "https://commons.wikimedia.org/wiki/File:QuemamuñecoLP01despues.JPG",
+  "licurl": "https://creativecommons.org/licenses/by/3.0"
+ },
+ {
+  "id": "vina",
+  "file": "photos/vina.jpg",
+  "type": "photo",
+  "cat": "p_fireworks",
+  "en": "New Year on the coast of Chile",
+  "sv": "Nyår på Chiles kust",
+  "sub": {
+   "en": "More than a million visitors come to Valparaíso and Viña del Mar.",
+   "sv": "Fler än en miljon besökare kommer till Valparaíso och Viña del Mar."
+  },
+  "credit": "Davidlohr Bueso from Santiago, Chile, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Año_Nuevo_Viña.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "id": "confetti",
+  "file": "photos/confetti.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "place": "newyork",
+  "tags": [
+   "people"
+  ],
+  "en": "Confetti over Times Square, New York",
+  "sv": "Konfetti över Times Square, New York",
+  "sub": {
+   "en": "More than a tonne of paper, thrown by hand from the rooftops.",
+   "sv": "Mer än ett ton papper, kastat för hand från taken."
+  },
+  "credit": "Alex Lozupone, CC BY 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Loz_ny_batrch5.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/4.0"
+ },
+ {
+  "id": "millennium",
+  "file": "photos/millennium.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "tags": [
+   "people"
+  ],
+  "en": "Times Square, New Year’s Eve 1999",
+  "sv": "Times Square, nyårsafton 1999",
+  "sub": {
+   "en": "Everyone waited to see whether the computers would survive.",
+   "sv": "Alla väntade på att se om datorerna skulle överleva."
+  },
+  "credit": "Rob Boudon, CC BY 2.0",
+  "src": "https://commons.wikimedia.org/wiki/File:New_Years_Eve_1999-2000_-_Times_Square.jpg",
+  "licurl": "https://creativecommons.org/licenses/by/2.0"
+ }
+]
