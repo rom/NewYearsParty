@@ -179,7 +179,9 @@ function tickHud() { if (!timerB) return; const r = TARGET - now(); if (r > 0) {
 const sky = new Fireworks($('#sky'), { quality: S.quality === 'low' ? 0.4 : 1, onSound: (...a) => sound.firework(...a), onBurst: (x, y, d, name) => { if (!name || $('#names').children.length > 14) return; const n = h('div.fwname', { style: { left: `${Math.min(92, Math.max(8, (x / sky.aspect + 0.5) * 100))}%`, top: `${Math.min(88, (1 - y) * 100 + 13)}%`, '--c': COLOURS[d.a]?.css } }, name); $('#names').append(n); setTimeout(() => n.remove(), 3400); } });
 sky.start();
 let showing = null, showRun = 0, overTimer, overUntil = 0, begun = false;
-async function backdrop(on) { const b = $('#backdrop'); if (!on) { b.classList.remove('in'); return; } const m = picFor('midnight', 'fireworks'); if (m) try { const i = await img(src(m), 300); b.replaceChildren(i); } catch { b.replaceChildren(); } b.classList.add('in'); }
+let midPic = null; // fetched early, so that midnight does not depend on the network
+function readyMidnight() { midPic = picFor('midnight', 'fireworks'); if (midPic) (readyMidnight.keep = new Image()).src = src(midPic); }
+async function backdrop(on) { const b = $('#backdrop'); if (!on) { b.classList.remove('in'); return; } const m = midPic; if (m) try { const i = await img(src(m), 300); b.replaceChildren(i); } catch { b.replaceChildren(); } b.classList.add('in'); }
 function stopShow() { showRun++; const was = showing; showing = null; quiet(); sky.clear(); sky.water = 0; $('#big').className = ''; $('#big').replaceChildren(); $('#names').replaceChildren(); $('#over').classList.remove('in'); overUntil = 0; body.classList.remove('solo'); sound.hush(); backdrop(false); return was; }
 function second(n) { // n = whole seconds left
   if (n === 60 && n !== lastSec) sound.say(`/audio/${S.lang}/minute.mp3`);
@@ -263,8 +265,8 @@ function take(b) { if (b.config) { CFG = b.config; const fresh = !Object.keys(st
 let lost = 0;
 function listen() {
   const es = new EventSource('/api/events');
-  es.onopen = async () => { clearTimeout(lost); if (!online) { online = true; try { take(await api('GET', '/api/bootstrap')); retime(); } catch { /* the next event will tell */ } hud(); } };
-  es.onerror = () => { clearTimeout(lost); lost = setTimeout(() => { online = false; hud(); }, 8000); if (es.readyState === 2) setTimeout(listen, 5000); };
+  es.onopen = async () => { clearTimeout(lost); lost = 0; if (!online) { online = true; try { take(await api('GET', '/api/bootstrap')); retime(); } catch { /* the next event will tell */ } hud(); } };
+  es.onerror = () => { lost ||= setTimeout(() => { online = false; hud(); }, 8000); if (es.readyState === 2) setTimeout(listen, 5000); };
   es.onmessage = (m) => { const { type, data } = JSON.parse(m.data);
     if (type === 'items') { items = data; if (cur && ['g_photos', 'g_words'].includes(cur.pick?.cat) && !guests().some((i) => i.id === cur.pick.id)) advance(); } else if (type === 'arrived') arrived(data); else if (type === 'votes') { votes = data; cur?.votes?.(); } else if (type === 'news') news = data;
     else if (type === 'config') { take({ config: data }); sound.preload(S.lang, CFG.voice); retime(); hud(); } else if (type === 'settings') change(data, true); else if (type === 'command') command(data); };
@@ -276,7 +278,7 @@ async function begin(fullscreen) { if (begun) return; begun = true; $('#start').
 
 async function main() {
   const [b, m] = await Promise.all([api('GET', '/api/bootstrap').catch(() => null), fetch('/media/media.json').then((r) => (r.ok ? r.json() : [])).catch(() => []), sync()]);
-  if (b) take(b); else online = false; media = m; last = now(); retime(); hud(); listen(); setInterval(beat, 50); setInterval(sync, 10 * 60e3);
+  if (b) take(b); else online = false; media = m; readyMidnight(); last = now(); retime(); hud(); listen(); setInterval(beat, 50); setInterval(sync, 10 * 60e3);
   setInterval(() => { if (document.visibilityState === 'visible') wake(); }, 5 * 60e3);
   const go = h('button.btn.go', { onclick: () => begin(true) }, t('start')); $('#start').append(h('div', h('h1', t('startHead')), h('p', t('startHint')), go)); go.focus();
   if (Q.has('go')) begin(false); else setTimeout(() => begin(false), 25000); // unattended screens start by themselves
