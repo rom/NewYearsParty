@@ -16,6 +16,7 @@ const S = {
   drinks: ['Welcome drinks', 'Fördrink'], dinner: ['Dinner', 'Middag'], toast: ['Toast', 'Skål'], speeches: ['Speeches', 'Tal'], fireworks: ['Fireworks', 'Fyrverkerier'], games: ['Games', 'Lekar'], dancing: ['Dancing', 'Dans'], breakfast: ['Breakfast', 'Frukost'], other: ['Something fun', 'Något kul'],
   photoCredit: ['Photo', 'Foto'], videoCredit: ['Video', 'Video'],
   // settings
+  noVideos: ['no videos yet', 'inga filmer än'],
   settings: ['Settings', 'Inställningar'], close: ['Close', 'Stäng'], language: ['Language', 'Språk'], fontSize: ['Text size', 'Textstorlek'], show: ['What to show', 'Vad som ska visas'], modeAll: ['Everything, shuffled', 'Allt, blandat'], modeSome: ['Chosen categories', 'Valda kategorier'], modeOne: ['Just one category', 'Bara en kategori'], onlyThis: ['Category', 'Kategori'],
   photoTime: ['Each picture', 'Varje bild'], videoTime: ['Each video, at most', 'Varje film, längst'], infoTime: ['Each map, fact or list', 'Varje karta, faktaruta eller lista'], sec: ['{n} s', '{n} s'], min: ['{n} min', '{n} min'],
   timer: ['Countdown timer', 'Nedräkning'], timerPos: ['Position', 'Placering'], tl: ['Upper left', 'Uppe till vänster'], tm: ['Upper middle', 'Uppe i mitten'], tr: ['Upper right', 'Uppe till höger'], bl: ['Lower left', 'Nere till vänster'], bm: ['Lower middle', 'Nere i mitten'], br: ['Lower right', 'Nere till höger'],

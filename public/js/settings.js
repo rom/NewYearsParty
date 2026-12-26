@@ -21,7 +21,8 @@ export function tidy(raw, base = DEFAULTS) {
   }
   return o;
 }
-export function settingsForm({ t, s, set, actions, footer }) {
+export function settingsForm({ t, s, set, actions, footer, isEmpty = () => false }) {
+  const name = (c) => (c[0] === 'v' && isEmpty(c) ? `${t(c)} (${t('noVideos')})` : t(c));
   const time = (n) => (n >= 60 ? t('min', { n: Math.round(n / 6) / 10 }) : t('sec', { n }));
   const range = (key, label, min, max, step, show) => { const out = h('output', show(s[key])); return h('label.row', h('span', t(label)), h('input', { type: 'range', min, max, step, value: s[key], oninput: (e) => { out.textContent = show(+e.target.value); set({ [key]: +e.target.value }); } }), out); };
   const steps = (key, label, list) => { const at = Math.max(0, list.findIndex((x) => x >= s[key])), out = h('output', time(s[key])); return h('label.row', h('span', t(label)), h('input', { type: 'range', min: 0, max: list.length - 1, step: 1, value: at, oninput: (e) => { const v = list[+e.target.value]; out.textContent = time(v); set({ [key]: v }); } }), out); };
@@ -29,8 +30,8 @@ export function settingsForm({ t, s, set, actions, footer }) {
   const radio = (name, key, val, label, after) => h('label.check', h('input', { type: 'radio', name, checked: s[key] === val, onchange: () => { set({ [key]: val }); after?.(); } }), label);
   const uid = Math.random().toString(36).slice(2, 7), pct = (n) => `${n}%`;
   const groups = ['catPictures', 'catVideos', 'catLive', 'catGuests'], some = h('div'), one = h('div');
-  some.append(...groups.map((g) => h('div', h('p.lab', { style: { margin: '.5em 0 0' } }, t(g)), h('div.two', Object.keys(CATS).filter((c) => CATS[c] === g).map((c) => h('label.check', h('input', { type: 'checkbox', checked: s.cats.includes(c), onchange: (e) => { s.cats = e.target.checked ? [...new Set([...s.cats, c])] : s.cats.filter((x) => x !== c); set({ cats: s.cats }); } }), t(c)))))));
-  one.append(h('label.field', h('span', t('onlyThis')), h('select', { onchange: (e) => set({ one: e.target.value }) }, groups.map((g) => h('optgroup', { label: t(g) }, Object.keys(CATS).filter((c) => CATS[c] === g).map((c) => h('option', { value: c, selected: s.one === c }, t(c))))))));
+  some.append(...groups.map((g) => h('div', h('p.lab', { style: { margin: '.5em 0 0' } }, t(g)), h('div.two', Object.keys(CATS).filter((c) => CATS[c] === g).map((c) => h('label.check', h('input', { type: 'checkbox', checked: s.cats.includes(c), onchange: (e) => { s.cats = e.target.checked ? [...new Set([...s.cats, c])] : s.cats.filter((x) => x !== c); set({ cats: s.cats }); } }), name(c)))))));
+  one.append(h('label.field', h('span', t('onlyThis')), h('select', { onchange: (e) => set({ one: e.target.value }) }, groups.map((g) => h('optgroup', { label: t(g) }, Object.keys(CATS).filter((c) => CATS[c] === g).map((c) => h('option', { value: c, selected: s.one === c }, name(c))))))));
   const mode = (m) => { some.hidden = m !== 'some'; one.hidden = m !== 'one'; }; mode(s.mode);
   return h('div.set',
     actions && h('section', h('h3', t('tryIt')), h('div.btns', [['demo', 'demoMode'], ['jump60', 'jump60'], ['jump20', 'jump20'], ['mini', 'mini'], ['voice', 'testVoice'], ['full', 'fullscreen']].filter(([k]) => actions[k]).map(([k, l]) => h('button.btn', { type: 'button', onclick: actions[k] }, t(l)))), h('p.hint', t('testHint'))),
