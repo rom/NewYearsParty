@@ -105,6 +105,26 @@ Every picture and video is openly licensed. They have been resized or shortened;
 | photo | [The new Constellation Ball, Times Square](https://commons.wikimedia.org/wiki/File:Constellation_Ball_at_Times_Square,_2026.jpg) | User697755, CC0 ([licence](http://creativecommons.org/publicdomain/zero/1.0/deed.en)) |
 | photo | [Bubbles for the toast](https://commons.wikimedia.org/wiki/File:All_those_bubbles_%2837038366944%29.jpg) | Susanne Nilsson, CC BY-SA 2.0 ([licence](https://creativecommons.org/licenses/by-sa/2.0)) |
 | photo | [Bubbles](https://commons.wikimedia.org/wiki/File:All_those_bubbles_%2837038749404%29.jpg) | Susanne Nilsson, CC BY-SA 2.0 ([licence](https://creativecommons.org/licenses/by-sa/2.0)) |
+| photo | [Reykjavík from Hallgrímskirkja](https://commons.wikimedia.org/wiki/File:Reykjavík,_view_from_Hallgrímskirkja_(2).jpg) | Olga Ernst, CC BY-SA 4.0 ([licence](https://creativecommons.org/licenses/by-sa/4.0)) |
+| photo | [Hallstatt, Austria](https://commons.wikimedia.org/wiki/File:Hallstatt_-_Zentrum_.JPG) | C.Stadler/Bwag, CC BY-SA 4.0 ([licence](https://creativecommons.org/licenses/by-sa/4.0)) |
+| photo | [Moraine Lake, Canada](https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg) | Gorgo, Public domain |
+| photo | [Las Vegas from space](https://images.nasa.gov/details/iss026e006255) | NASA, Public domain |
+| photo | [New York from space](https://images.nasa.gov/details/iss064e016772) | NASA, Public domain |
+| photo | [Seoul from space](https://images.nasa.gov/details/iss062e082060) | NASA, Public domain |
+| photo | [The Himalayas from space](https://images.nasa.gov/details/iss069e003192) | NASA, Public domain |
+| photo | [Where Europe meets Asia](https://images.nasa.gov/details/iss062e103874) | NASA, Public domain |
+| photo | [Northern lights over northern Europe](https://images.nasa.gov/details/iss042e215971) | NASA, Public domain |
+| photo | [New Year’s morning over Cuba](https://images.nasa.gov/details/iss072e420661) | NASA, Public domain |
+| photo | [Christmas brunch in space](https://images.nasa.gov/details/iss061e096558) | NASA, Public domain |
+| photo | [A guitar with a view](https://images.nasa.gov/details/iss034e009787) | NASA, Public domain |
+| photo | [Letting go of a lantern](https://commons.wikimedia.org/wiki/File:YI_PENG_LANTERN_FESTIVAL_THAILAND.jpg) | DEBA PRASAD ROY, CC0 ([licence](http://creativecommons.org/publicdomain/zero/1.0/deed.en)) |
+| photo | [A reindeer made of cargo bags](https://images.nasa.gov/details/iss072e362773) | NASA, Public domain |
+| photo | [Northern lights from above](https://images.nasa.gov/details/iss072e159172) | NASA, Public domain |
+| photo | [Nine minutes in orbit](https://images.nasa.gov/details/iss074e0319988) | NASA/Chris Williams, Public domain |
+| photo | [A crescent Earth above the Moon](https://images.nasa.gov/details/art002e015231) | NASA, Public domain |
+| photo | [Cheering for the Artemis II crew](https://images.nasa.gov/details/SLS_MAF_20260401_ArtemisIIPreLaunch_01) | NASA/Michael DeMocker, Public domain |
+| photo | [The eclipse, step by step](https://images.nasa.gov/details/NHQ202608120208) | NASA/Bill Ingalls, Public domain |
+| photo | [Stars drawing circles](https://images.nasa.gov/details/iss073e0427643) | NASA, Public domain |
 | video | [A fire in a log hut](https://archive.org/details/nps-video-vafo-valley-forge-yule-log) | National Park Service, Public domain |
 | video | [Slow flames](https://archive.org/details/FireCUPhotoJPEG) | Jeffrey Beach, Beachfront Productions, CC BY 3.0 ([licence](https://creativecommons.org/licenses/by/3.0/)) |
 | video | [Snow falling in New Mexico](https://archive.org/details/nps-video-vall-light-snowfall-in-the-cabin-district) | National Park Service, L. Ray, Public domain |
@@ -121,6 +141,16 @@ Every picture and video is openly licensed. They have been resized or shortened;
 | video | [A full dance floor](https://archive.org/details/4k-free-stock-footage-mariojrmatos-people-dancing-slow-motion) | Mário J.R. Matos, CC BY 4.0 ([licence](https://creativecommons.org/licenses/by/4.0/)) |
 | video | [Out on the dance floor](https://archive.org/details/freestockfootage4kwomanandmandrinkdancemariojrmatos) | Mário J.R. Matos, CC BY 4.0 ([licence](https://creativecommons.org/licenses/by/4.0/)) |
 | video | [Dancing the old way](https://archive.org/details/peopledancingfeetwithrackfocus) | Mário J.R. Matos, CC BY 4.0 ([licence](https://creativecommons.org/licenses/by/4.0/)) |
+| video | [Coloured lights over Ruka, Finland](https://archive.org/details/Flickr-25187957367) | Timo Newton-Syms, CC BY-SA 2.0 ([licence](https://creativecommons.org/licenses/by-sa/2.0/)) |
+| video | [Snow on the rowan berries](https://archive.org/details/snowymountainashberries) | zfootage.com, CC BY 3.0 ([licence](https://creativecommons.org/licenses/by/3.0/)) |
+| video | [The snow festival in Sapporo](https://archive.org/details/Flickr-4460664689) | David McKelvey, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
+| video | [Ready for the dance floor](https://archive.org/details/discomirrorballfreestockfootagemariojrmatos) | Mário J.R. Matos, CC BY 4.0 ([licence](https://creativecommons.org/licenses/by/4.0/)) |
+| video | [A slow flame](https://archive.org/details/FireCU2PhotoJPEG) | Jeffrey Beach (Beachfront Productions), CC BY 3.0 ([licence](https://creativecommons.org/licenses/by/3.0/)) |
+| video | [Christmas greetings from space](https://images.nasa.gov/details/jsc2026m000970_Space_Station_Astronauts_Record_Christmas_Message_261222) | NASA, Public domain |
+| video | [Artemis II comes home](https://images.nasa.gov/details/KSC-20260410-MH-JBP01-0001-Artemis_II_Splashdown_GSS_Visual_60fps-M19183) | NASA, Public domain |
+| video | [Day turns to night in Mazatlán, Mexico](https://images.nasa.gov/details/TIME%20WARP%20TOTAL%20SOLAR%20ECLIPSE%20TIMELAPSE_HD) | NASA, Public domain |
+| video | [Fireworks over Edmonton, Canada](https://archive.org/details/Flickr-7491478880) | Kurt Bauschardt, CC BY-SA 2.0 ([licence](https://creativecommons.org/licenses/by-sa/2.0/)) |
+| video | [Miao women at a festival, China](https://archive.org/details/Flickr-39819924650) | Arian Zwegers, CC BY 2.0 ([licence](https://creativecommons.org/licenses/by/2.0/)) |
 
 ## Everything else
 

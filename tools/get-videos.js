@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = path.join(process.env.DATA_DIR || path.join(ROOT, 'data'), 'extra');
 const SA = 'CC BY-SA 4.0';
-const FLASHING = ['budapest', 'malmo', 'jakarta', 'backyard', 'dhaka1', 'dhaka2']; // budapest is measured; the others are fireworks nobody has measured, so warn to be safe
+const FLASHING = ['budapest', 'backyard', 'manchester1', 'manchester2', 'manchester3', 'toronto']; // measured: more than three flashes in a second
 // name, folder, path on Commons, largest ready-made size, English, Swedish, credit
 export const CLIPS = [
   ['budapest', 'videos-countdown', 'b/b3/New_Year_countdown_party_in_Budapest.ogv', 1080, 'Countdown party in Budapest', 'Nedräkning på nyårsfest i Budapest', `Elekes Andor, ${SA}`],
@@ -22,10 +22,7 @@ export const CLIPS = [
   ['madeira', 'videos-fireworks', '8/83/Madeira_New_Year_Fireworks_2017.webm', 720, 'New Year in Funchal, Madeira', 'Nyår i Funchal, Madeira', 'Peter Curtis, CC BY 3.0'],
   ['sparklers', 'videos-people', '3/31/Sparklers_-_tokyo_-_2020_8_11.webm', 1080, 'Sparklers in Tokyo', 'Tomtebloss i Tokyo', `Nesnad, ${SA}`],
   ['market', 'videos-culture', 'b/b6/Christmas_Market_in_Germany.webm', 1080, 'A Christmas market in Germany', 'En julmarknad i Tyskland', `Alumni.aserbaidschan, ${SA}`],
-  ['malmo', 'videos-people', '4/4c/Nyårsafton_Malmö_2020.webm', 540, 'New Year’s Eve at Möllevången, Malmö, 2020', 'Nyårsafton på Möllevången i Malmö 2020', `Johan Jönsson, ${SA}`],
   ['jakarta', 'videos-people', '0/05/Roman_Candle_Jakarta_NYE2020.webm', 1080, 'New Year’s Eve at Merdeka Square, Jakarta', 'Nyårsafton på Merdekatorget i Jakarta', 'Flip619, CC BY 4.0'],
-  ['dhaka1', 'videos-people', '6/6d/New_year_celebrations_in_Dhaka_01.webm', 1080, 'New Year in Dhaka, Bangladesh, 2023', 'Nyår i Dhaka, Bangladesh, 2023', `MdsShakil, ${SA}`],
-  ['dhaka2', 'videos-people', '8/86/New_year_celebrations_in_Dhaka_02.webm', 1080, 'New Year in Dhaka, Bangladesh, 2023', 'Nyår i Dhaka, Bangladesh, 2023', `MdsShakil, ${SA}`],
   ['manchester1', 'videos-people', '4/49/Chinese_New_Year_2012_in_Manchester_1.webm', 1080, 'Chinese New Year in Manchester, 2012', 'Kinesiskt nyår i Manchester 2012', `Mike Peel (www.mikepeel.net), ${SA}`],
   ['manchester2', 'videos-people', '9/97/Chinese_New_Year_2012_in_Manchester_2.webm', 1080, 'Chinese New Year in Manchester, 2012', 'Kinesiskt nyår i Manchester 2012', `Mike Peel (www.mikepeel.net), ${SA}`],
   ['manchester3', 'videos-people', 'd/d4/Chinese_New_Year_2012_in_Manchester_3.webm', 1080, 'Chinese New Year in Manchester, 2012', 'Kinesiskt nyår i Manchester 2012', `Mike Peel (www.mikepeel.net), ${SA}`],

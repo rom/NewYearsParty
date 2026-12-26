@@ -1716,5 +1716,496 @@
   "credit": "Mário J.R. Matos, CC BY 4.0",
   "src": "https://archive.org/details/peopledancingfeetwithrackfocus",
   "licurl": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "id": "reykjavik",
+  "file": "photos/reykjavik.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "Reykjavík from Hallgrímskirkja",
+  "sv": "Reykjavik från Hallgrímskirkja",
+  "sub": {
+   "en": "The view from the tower of Iceland’s best-known church.",
+   "sv": "Utsikten från tornet på Islands mest kända kyrka."
+  },
+  "credit": "Olga Ernst, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Reykjavík,_view_from_Hallgrímskirkja_(2).jpg",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "hallstatt",
+  "file": "photos/hallstatt.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "Hallstatt, Austria",
+  "sv": "Hallstatt, Österrike",
+  "sub": {
+   "en": "People have mined salt here for thousands of years.",
+   "sv": "Här har människor brutit salt i tusentals år."
+  },
+  "credit": "C.Stadler/Bwag, CC BY-SA 4.0",
+  "src": "https://commons.wikimedia.org/wiki/File:Hallstatt_-_Zentrum_.JPG",
+  "licurl": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "id": "moraine",
+  "file": "photos/moraine.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "en": "Moraine Lake, Canada",
+  "sv": "Moraine Lake, Kanada",
+  "sub": {
+   "en": "Fine rock dust from the glacier gives the water its colour.",
+   "sv": "Fint stendamm från glaciären ger vattnet dess färg."
+  },
+  "credit": "Gorgo, Public domain",
+  "src": "https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg"
+ },
+ {
+  "id": "vegasorbit",
+  "file": "photos/vegasorbit.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "Las Vegas from space",
+  "sv": "Las Vegas från rymden",
+  "sub": {
+   "en": "The brightest line is the Strip.",
+   "sv": "Det ljusaste strecket är The Strip."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss026e006255"
+ },
+ {
+  "id": "nycorbit",
+  "file": "photos/nycorbit.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "New York from space",
+  "sv": "New York från rymden",
+  "sub": {
+   "en": "The night before New Year’s Eve, 30 December 2020.",
+   "sv": "Kvällen före nyårsafton, 30 december 2020."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss064e016772"
+ },
+ {
+  "id": "seoulorbit",
+  "file": "photos/seoulorbit.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "seoul",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "Seoul from space",
+  "sv": "Seoul från rymden",
+  "sub": {
+   "en": "The dark ribbon through the lights is the Han River.",
+   "sv": "Det mörka bandet genom ljusen är Hanfloden."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss062e082060"
+ },
+ {
+  "id": "everest",
+  "file": "photos/everest.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "place": "kathmandu",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "The Himalayas from space",
+  "sv": "Himalaya från rymden",
+  "sub": {
+   "en": "Mount Everest is near the middle of the picture.",
+   "sv": "Mount Everest ligger nära mitten av bilden."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss069e003192"
+ },
+ {
+  "id": "europeasia",
+  "file": "photos/europeasia.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "Where Europe meets Asia",
+  "sv": "Där Europa möter Asien",
+  "sub": {
+   "en": "City lights and stars, seen from the Space Station.",
+   "sv": "Stadsljus och stjärnor, sedda från rymdstationen."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss062e103874"
+ },
+ {
+  "id": "scandinavia",
+  "file": "photos/scandinavia.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "tags": [
+   "aurora",
+   "iss",
+   "space"
+  ],
+  "en": "Northern lights over northern Europe",
+  "sv": "Norrsken över norra Europa",
+  "sub": {
+   "en": "Ireland, the United Kingdom and Scandinavia on a moonlit night.",
+   "sv": "Irland, Storbritannien och Skandinavien en månljus natt."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss042e215971"
+ },
+ {
+  "id": "cubadawn",
+  "file": "photos/cubadawn.jpg",
+  "type": "photo",
+  "cat": "p_landmarks",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "New Year’s morning over Cuba",
+  "sv": "Nyårsmorgon över Kuba",
+  "sub": {
+   "en": "1 January 2025, seen from the Space Station.",
+   "sv": "1 januari 2025, sett från rymdstationen."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss072e420661"
+ },
+ {
+  "id": "crewbrunch",
+  "file": "photos/crewbrunch.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "Christmas brunch in space",
+  "sv": "Julbrunch i rymden",
+  "sub": {
+   "en": "The crew of the Space Station, 25 December 2019.",
+   "sv": "Rymdstationens besättning, 25 december 2019."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss061e096558"
+ },
+ {
+  "id": "spaceguitar",
+  "file": "photos/spaceguitar.jpg",
+  "type": "photo",
+  "cat": "p_people",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "A guitar with a view",
+  "sv": "Gitarr med utsikt",
+  "sub": {
+   "en": "Chris Hadfield plays in the Space Station’s window, Christmas Day 2012.",
+   "sv": "Chris Hadfield spelar i rymdstationens fönster, juldagen 2012."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss034e009787"
+ },
+ {
+  "id": "lanterns",
+  "file": "photos/lanterns.jpg",
+  "type": "photo",
+  "cat": "p_culture",
+  "en": "Letting go of a lantern",
+  "sv": "En lykta släpps upp",
+  "sub": {
+   "en": "The Yi Peng festival in Thailand.",
+   "sv": "Yi Peng-festivalen i Thailand."
+  },
+  "credit": "DEBA PRASAD ROY, CC0",
+  "src": "https://commons.wikimedia.org/wiki/File:YI_PENG_LANTERN_FESTIVAL_THAILAND.jpg",
+  "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ {
+  "id": "spacereindeer",
+  "file": "photos/spacereindeer.jpg",
+  "type": "photo",
+  "cat": "p_culture",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "A reindeer made of cargo bags",
+  "sv": "En ren av packväskor",
+  "sub": {
+   "en": "Christmas decorations on the Space Station, 2024.",
+   "sv": "Julpynt på rymdstationen, 2024."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss072e362773"
+ },
+ {
+  "id": "manitoba",
+  "file": "photos/manitoba.jpg",
+  "type": "photo",
+  "cat": "p_snow",
+  "tags": [
+   "aurora",
+   "iss",
+   "space"
+  ],
+  "en": "Northern lights from above",
+  "sv": "Norrsken från ovan",
+  "sub": {
+   "en": "Over Manitoba, Canada, seen from the Space Station.",
+   "sv": "Över Manitoba i Kanada, sett från rymdstationen."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss072e159172"
+ },
+ {
+  "id": "streaks",
+  "file": "photos/streaks.jpg",
+  "type": "photo",
+  "cat": "p_year",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "Nine minutes in orbit",
+  "sv": "Nio minuter i omloppsbana",
+  "sub": {
+   "en": "February 2026. City lights and stars in one long exposure.",
+   "sv": "Februari 2026. Stadsljus och stjärnor i en lång exponering."
+  },
+  "credit": "NASA/Chris Williams, Public domain",
+  "src": "https://images.nasa.gov/details/iss074e0319988"
+ },
+ {
+  "id": "crescents",
+  "file": "photos/crescents.jpg",
+  "type": "photo",
+  "cat": "p_year",
+  "tags": [
+   "space"
+  ],
+  "en": "A crescent Earth above the Moon",
+  "sv": "En jordskära ovanför månen",
+  "sub": {
+   "en": "April 2026. Taken by the Artemis II crew behind the Moon.",
+   "sv": "April 2026. Tagen av Artemis II:s besättning bakom månen."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/art002e015231"
+ },
+ {
+  "id": "cheering",
+  "file": "photos/cheering.jpg",
+  "type": "photo",
+  "cat": "p_year",
+  "en": "Cheering for the Artemis II crew",
+  "sv": "Hurrarop för Artemis II:s besättning",
+  "sub": {
+   "en": "1 April 2026, on the way to the rocket.",
+   "sv": "1 april 2026, på väg till raketen."
+  },
+  "credit": "NASA/Michael DeMocker, Public domain",
+  "src": "https://images.nasa.gov/details/SLS_MAF_20260401_ArtemisIIPreLaunch_01"
+ },
+ {
+  "id": "eclipsesteps",
+  "file": "photos/eclipsesteps.jpg",
+  "type": "photo",
+  "cat": "p_year",
+  "tags": [
+   "eclipse"
+  ],
+  "en": "The eclipse, step by step",
+  "sv": "Förmörkelsen steg för steg",
+  "sub": {
+   "en": "San Millán de los Caballeros, Spain, 12 August 2026.",
+   "sv": "San Millán de los Caballeros, Spanien, 12 augusti 2026."
+  },
+  "credit": "NASA/Bill Ingalls, Public domain",
+  "src": "https://images.nasa.gov/details/NHQ202608120208"
+ },
+ {
+  "id": "startrails",
+  "file": "photos/startrails.jpg",
+  "type": "photo",
+  "cat": "p_year",
+  "year": 2025,
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "Stars drawing circles",
+  "sv": "Stjärnor som ritar cirklar",
+  "sub": {
+   "en": "July 2025. A 31-minute exposure from the Space Station.",
+   "sv": "Juli 2025. En 31 minuter lång exponering från rymdstationen."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/iss073e0427643"
+ },
+ {
+  "id": "v_snowlodge",
+  "file": "videos/snowlodge.mp4",
+  "type": "video",
+  "cat": "v_snow",
+  "en": "Coloured lights over Ruka, Finland",
+  "sv": "Färgade ljus över Ruka, Finland",
+  "sub": {
+   "en": "The Polar Night Light Festival, with real northern lights joining in.",
+   "sv": "Ljusfestivalen Polar Night Light, och riktigt norrsken på köpet."
+  },
+  "credit": "Timo Newton-Syms, CC BY-SA 2.0",
+  "src": "https://archive.org/details/Flickr-25187957367",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ {
+  "id": "v_rowanberries",
+  "file": "videos/rowanberries.mp4",
+  "type": "video",
+  "cat": "v_snow",
+  "en": "Snow on the rowan berries",
+  "sv": "Snö på rönnbären",
+  "credit": "zfootage.com, CC BY 3.0",
+  "src": "https://archive.org/details/snowymountainashberries",
+  "licurl": "https://creativecommons.org/licenses/by/3.0/"
+ },
+ {
+  "id": "v_sapporo",
+  "file": "videos/sapporo.mp4",
+  "type": "video",
+  "cat": "v_snow",
+  "en": "The snow festival in Sapporo",
+  "sv": "Snöfestivalen i Sapporo",
+  "sub": {
+   "en": "Odori Park in Japan, seen from the television tower.",
+   "sv": "Odoriparken i Japan, sedd från tv-tornet."
+  },
+  "credit": "David McKelvey, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-4460664689",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "id": "v_mirrorball",
+  "file": "videos/mirrorball.mp4",
+  "type": "video",
+  "cat": "v_people",
+  "en": "Ready for the dance floor",
+  "sv": "Redo för dansgolvet",
+  "credit": "Mário J.R. Matos, CC BY 4.0",
+  "src": "https://archive.org/details/discomirrorballfreestockfootagemariojrmatos",
+  "licurl": "https://creativecommons.org/licenses/by/4.0/",
+  "flash": true
+ },
+ {
+  "id": "v_stove",
+  "file": "videos/stove.mp4",
+  "type": "video",
+  "cat": "v_fire",
+  "en": "A slow flame",
+  "sv": "En långsam låga",
+  "credit": "Jeffrey Beach (Beachfront Productions), CC BY 3.0",
+  "src": "https://archive.org/details/FireCU2PhotoJPEG",
+  "licurl": "https://creativecommons.org/licenses/by/3.0/"
+ },
+ {
+  "id": "v_station_christmas",
+  "file": "videos/station-christmas.mp4",
+  "type": "video",
+  "cat": "v_people",
+  "tags": [
+   "iss",
+   "space"
+  ],
+  "en": "Christmas greetings from space",
+  "sv": "Julhälsning från rymden",
+  "sub": {
+   "en": "The crew of the Space Station, 23 December 2026.",
+   "sv": "Rymdstationens besättning, 23 december 2026."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/jsc2026m000970_Space_Station_Astronauts_Record_Christmas_Message_261222"
+ },
+ {
+  "id": "v_splashdown",
+  "file": "videos/splashdown.mp4",
+  "type": "video",
+  "cat": "p_year",
+  "en": "Artemis II comes home",
+  "sv": "Artemis II kommer hem",
+  "sub": {
+   "en": "10 April 2026, in the Pacific Ocean.",
+   "sv": "10 april 2026, i Stilla havet."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/KSC-20260410-MH-JBP01-0001-Artemis_II_Splashdown_GSS_Visual_60fps-M19183"
+ },
+ {
+  "id": "v_eclipse",
+  "file": "videos/eclipse.mp4",
+  "type": "video",
+  "cat": "p_year",
+  "year": 2024,
+  "tags": [
+   "eclipse"
+  ],
+  "en": "Day turns to night in Mazatlán, Mexico",
+  "sv": "Dag blir natt i Mazatlán, Mexiko",
+  "sub": {
+   "en": "The total solar eclipse of 8 April 2024.",
+   "sv": "Den totala solförmörkelsen 8 april 2024."
+  },
+  "credit": "NASA, Public domain",
+  "src": "https://images.nasa.gov/details/TIME%20WARP%20TOTAL%20SOLAR%20ECLIPSE%20TIMELAPSE_HD"
+ },
+ {
+  "id": "v_edmonton",
+  "file": "videos/edmonton.mp4",
+  "type": "video",
+  "cat": "v_fireworks",
+  "en": "Fireworks over Edmonton, Canada",
+  "sv": "Fyrverkeri över Edmonton, Kanada",
+  "sub": {
+   "en": "Canada Day, 2012.",
+   "sv": "Kanadas nationaldag 2012."
+  },
+  "credit": "Kurt Bauschardt, CC BY-SA 2.0",
+  "src": "https://archive.org/details/Flickr-7491478880",
+  "licurl": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "flash": true
+ },
+ {
+  "id": "v_miao",
+  "file": "videos/miao.mp4",
+  "type": "video",
+  "cat": "v_culture",
+  "en": "Miao women at a festival, China",
+  "sv": "Miaokvinnor på festival, Kina",
+  "sub": {
+   "en": "The silver is worn for celebrations.",
+   "sv": "Silvret bärs vid högtider."
+  },
+  "credit": "Arian Zwegers, CC BY 2.0",
+  "src": "https://archive.org/details/Flickr-39819924650",
+  "licurl": "https://creativecommons.org/licenses/by/2.0/"
  }
 ]
