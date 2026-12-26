@@ -1,2 +1,78 @@
-# NewYearsParty
-Something to have running in the background on the TV or big screen
+# New Year's party 2027
+
+An all-day show for the TV on New Year's Eve: photos and videos from celebrations around the world, a live map of where it is midnight, facts, news, your guests' pictures and greetings, and a spoken countdown. Each guest designs a firework on their phone, and at midnight they all go off on the big screen.
+
+English and Swedish. The download is about 200 MB, most of it pictures and video. No accounts and nothing to install except [Node.js](https://nodejs.org) 20 or newer.
+
+*Svensk snabbstart: installera Node.js, kör `start.bat` (Windows) eller `./start.sh` (Mac, Linux) och klicka på flaggan uppe till höger för att byta språk.*
+
+## Start
+
+On the computer connected to the TV:
+
+| | |
+|---|---|
+| Windows | double-click `start.bat` |
+| Mac, Linux | `./start.sh` |
+| Any other way | `node server.js`, then open `http://localhost:2027/` |
+
+The window prints the **guest password** and, the first time, the **admin password**. The start scripts open the show full screen in Chrome, Edge or Chromium with sound allowed. In any other browser, click once so that the browser lets the sound through.
+
+More screens can show the same party: open the computer's address on them, for example `http://192.168.1.20:2027/`.
+
+## Before the guests arrive
+
+1. **Run the test.** Press `S` on the screen and choose "Jump to 23:59". You get the last minute, the voice, the declaration and everyone's fireworks. Check the volume on the TV itself.
+2. **Scan the QR code with a phone.** The phone has to be on the same wifi as the computer. If the page does not open, the computer's firewall is probably blocking Node.js, or the wifi is a guest network that keeps devices apart.
+3. **Set your programme** on the admin page: drinks, dinner, speeches, toast, breakfast. Items marked "Announce" take over the screen with a chime and a voice.
+4. **Turn off sleep and the screen saver** on the computer.
+5. **Turn on automatic time.** The countdown follows the computer's clock. The admin page warns you if it is wrong.
+
+Tests stop by themselves, and are locked during the last five minutes before the real midnight.
+
+## On the screen
+
+| Key | |
+|---|---|
+| `S` | settings |
+| `F` | full screen |
+| `→` | next picture |
+| `Esc` | leave test or demo mode |
+
+Settings cover text size, language, sound, seconds per picture and video, where the timer sits, and what to show: everything shuffled, chosen categories, or just one (the fireplace, for example). **Demo mode** tours every kind of content in about four minutes, with made-up guests, and ends with the countdown.
+
+## Guests: `/join`
+
+Guests sign in with the guest password and can design a firework, send photos and short videos, write a greeting, prediction, resolution or best moment of the year, and vote. On the admin page you can put the password in the QR code, so that scanning is enough, and choose to approve everything before it is shown.
+
+## Admin: `/admin`
+
+Remote control for all screens, the programme, guest content, passwords, votes, settings for every screen, news feeds, and your own voice recording for the countdown.
+
+Forgot the password? Run `node server.js --reset-password` while the server is stopped.
+
+## Your own pictures and videos
+
+Put files in the folders under `data/extra/`, such as `pictures-highlights` or `videos-fireplace`, then choose "Reload screens" on the admin page. They are mixed in with the rest. A file name with spaces, such as `Ice swimming in March.jpg`, becomes the caption. JPEG, PNG, WebP, GIF, MP4 and WebM work.
+
+### More videos
+
+Crowds, countdowns and more fireworks from Wikimedia Commons, about ten clips with captions and credits:
+
+```
+node tools/get-videos.js
+```
+
+If the server asks for a pause, the script waits. You can stop it and run it again; finished files are kept.
+
+## Good to know
+
+- Everything your party creates is stored in `data/`, which git ignores. Delete that folder to start over.
+- The show works without internet, apart from the news.
+- It is made for a home network and has no encryption. If guests should join over mobile data, put a tunnel with https in front and enter its address under "Address in the QR code".
+- The news comes from public RSS feeds. Google's feed is meant for personal, non-commercial use; replace it on the admin page if you show this in public.
+- The built-in voices are synthetic.
+- Other options: `PORT`, `DATA_DIR`, `ADMIN_PASSWORD`, `GUEST_PASSWORD` and `BROWSER_PATH` as environment variables.
+- Tests: `npm test`.
+
+Pictures, videos, fonts and voices are openly licensed and listed in [CREDITS.md](CREDITS.md). The code is GPL-3.0.

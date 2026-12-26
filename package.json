@@ -1,0 +1,10 @@
+{
+  "name": "newyearsparty",
+  "version": "1.0.0",
+  "description": "An all-day New Year's show for the TV, with phones as confetti cannons",
+  "type": "module",
+  "private": true,
+  "license": "GPL-3.0",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js", "test": "node --test test/" }
+}
