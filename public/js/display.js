@@ -148,7 +148,7 @@ const secFor = (c, video) => (mode === 'demo' ? 8 : video ? S.videoSec : c[0] ==
 async function showItem(pick, tries = 0) {
   const my = ++turn; clearTimeout(nextTimer); nextTimer = setTimeout(() => advance(), 25000); // whatever goes wrong, the show moves on
   try {
-    const isVid = pick.cat[0] === 'v' || guests().find((g) => g.id === pick.id)?.kind === 'video', sec = secFor(pick.cat, isVid);
+    const isVid = [...media, ...extra].find((m) => m.id === pick.id)?.type === 'video' || guests().find((g) => g.id === pick.id)?.kind === 'video', sec = secFor(pick.cat, isVid);
     const el = await (HOW[pick.cat] || RENDER.media)(pick.id, sec, pick.cat); if (my !== turn) { drop(el, 0); return; }
     el.pick = pick; body.dataset.cat = pick.cat; $('#stage').append(el); fit(el); void el.offsetWidth; el.classList.add('in'); const old = cur; cur = el; el.enter?.(); if (old) { old.classList.add('out'); old.leave?.(); drop(old, 1800); }
     if (el.video && !el.video.loop) el.video.onended = () => { if (cur === el) advance(); };

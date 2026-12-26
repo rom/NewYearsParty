@@ -2,7 +2,7 @@
 
 An all-day show for the TV on New Year's Eve: photos and videos from celebrations around the world, a live map of where it is midnight, facts, news, your guests' pictures and greetings, and a spoken countdown. Each guest designs a firework on their phone, and at midnight they all go off on the big screen.
 
-English and Swedish. No accounts and nothing to install except [Node.js](https://nodejs.org) 20 or newer.
+English and Swedish. The download is about 200 MB, most of it pictures and video. No accounts and nothing to install except [Node.js](https://nodejs.org) 20 or newer.
 
 *Svensk snabbstart: installera Node.js, kör `start.bat` (Windows) eller `./start.sh` (Mac, Linux) och klicka på flaggan uppe till höger för att byta språk.*
 
