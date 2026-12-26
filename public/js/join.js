@@ -6,6 +6,7 @@ const app = document.querySelector('#app'); let tab = 'rocket', me = { items: []
 const mem = { get name() { try { return localStorage.getItem('nyp-name') || ''; } catch { return ''; } }, set name(v) { try { localStorage.setItem('nyp-name', v); } catch { /* fine */ } } };
 let design = { shape: 'peony', a: 'strontium', b: 'magnesium', size: 2, crackle: true }, wordKind = 'greeting';
 const fail = (e) => { toast(errText(t, e), true); if (e.message === 'login') { inside = false; draw(); } };
+const calm = () => info.config.displayDefaults?.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const refresh = async () => { me = await api('GET', '/api/guest/me'); const d = me.items.find((i) => i.kind === 'firework'); if (d) design = { ...d.design }; };
 const nameField = () => h('label.field', h('span', t('yourName')), h('input', { type: 'text', maxLength: 30, value: mem.name, autocomplete: 'given-name', oninput: (e) => { mem.name = e.target.value; } }));
 
@@ -18,7 +19,7 @@ function rocket() {
   const cv = h('canvas'), mine = me.items.some((i) => i.kind === 'firework'); let wait;
   const again = () => { clearTimeout(wait); wait = setTimeout(fire, 120); }; const fire = () => { if (!sky?.ok) return; sky.launch({ design, x: 0, y: 0.6 }); };
   const up = (k) => (v) => { design = { ...design, [k]: v }; again(); }; const sv = getLang() === 'sv';
-  setTimeout(() => { if (!cv.isConnected) return; sky = new Fireworks(cv, { quality: 0.6, max: 6000 }); sky.start(); fire(); sky.timer = setInterval(fire, 4200); }, 30);
+  setTimeout(() => { if (!cv.isConnected) return; sky = new Fireworks(cv, { quality: 0.6, max: 6000, calm: calm() }); sky.start(); fire(); sky.timer = setInterval(fire, 4200); }, 30);
   return h('form', { onsubmit: async (e) => { e.preventDefault(); try { await api('POST', '/api/guest/firework', { ...design, name: mem.name }); await refresh(); toast(t('loaded')); draw(); } catch (x) { fail(x); } } },
     h('div', h('h1', t('rocketHead')), h('p.hint', t('rocketBody'))), h('div.pad', { onclick: fire }, cv), nameField(),
     choice('', t('shape'), 'shape', SHAPES.map((s) => [s, t(`s_${s}`)]), design.shape, up('shape')),
@@ -56,7 +57,7 @@ function draw() {
 }
 function boom() { // midnight, in every hand
   if (document.querySelector('#boom')) return; const c = h('canvas'), b = h('div', { id: 'boom', onclick: () => { clearInterval(i); s.destroy(); b.remove(); } }, c, h('h1', t('happy'), h('div', { style: { 'font-size': '.42em', 'margin-top': '.6em' } }, t('lookUp')))); document.body.append(b);
-  const s = new Fireworks(c, { quality: 0.6, max: 6000 }); s.start(); const own = me.items.find((i) => i.kind === 'firework')?.design; let n = 0; const f = () => s.launch({ design: n++ % 2 || !own ? undefined : own, y: 0.6 + Math.random() * 0.25 }); f(); const i = setInterval(f, 1100); setTimeout(() => b.click(), 45000); navigator.vibrate?.([200, 80, 200, 80, 500]);
+  const s = new Fireworks(c, { quality: 0.6, max: 6000, calm: calm() }); s.start(); const own = me.items.find((i) => i.kind === 'firework')?.design; let n = 0; const f = () => s.launch({ design: n++ % 2 || !own ? undefined : own, y: 0.6 + Math.random() * 0.25 }); f(); const i = setInterval(f, 1100); setTimeout(() => b.click(), 45000); navigator.vibrate?.([200, 80, 200, 80, 500]);
 }
 async function main() {
   header('', draw); try { info = await api('GET', '/api/bootstrap'); if (info.config.timezone !== 'auto') party.zone = info.config.timezone; } catch (e) { fail(e); }

@@ -10,6 +10,7 @@ import { Store } from './lib/store.js';
 import { News } from './lib/news.js';
 import { listExtra, makeFolders } from './lib/extra.js';
 import { openKiosk } from './lib/kiosk.js';
+import { cleanFile } from './lib/clean.js';
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC = path.join(ROOT, 'public');
@@ -66,7 +67,7 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
     return { url: `${base.replace(/\/$/, '')}/join`, qr: `${base.replace(/\/$/, '')}/join${c.qrSignsIn ? '#k=' + encodeURIComponent(store.auth.guest) : ''}` };
   };
   const tally = () => Object.fromEntries(store.config.polls.map((p) => { const v = Object.values(store.votes[p.id] || {}); return [p.id, p.options.map((_, i) => v.filter((x) => x === i).length)]; }));
-  const pub = ({ guest, ...i }) => i;
+  const pub = ({ guest, clean: _, ...i }) => i;
   const publicConfig = () => { const { title, timezone, schedule, polls, displayDefaults, voice, news: n } = store.config; return { title, timezone, schedule, polls, displayDefaults, voice, news: n, join: joinUrl() }; };
   const visible = () => store.items.filter((i) => i.ok).map(pub);
   const pushItems = () => emit('items', visible());
@@ -97,8 +98,9 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
       await pipeline(req, new Transform({ transform(c, _, cb) { size += c.length; if (head.length < 16) head = Buffer.concat([head, c.subarray(0, 16)]); cb(size > max ? new Bad('too-big', 413) : null, c); } }), fs.createWriteStream(tmp));
       const kind = head.length >= 12 ? sniff(head) : null;
       if (!kind || !kinds.includes(kind[0])) throw new Bad('file-type', 415);
-      const name = crypto.randomUUID() + kind[1];
-      fs.renameSync(tmp, path.join(store.uploads, name));
+      const name = crypto.randomUUID() + kind[1], file = path.join(store.uploads, name);
+      fs.renameSync(tmp, file); // takes out where and when it was made; a file that cannot be read is refused
+      try { cleanFile(file); } catch { fs.rmSync(file, { force: true }); fs.rmSync(`${file}.part`, { force: true }); throw new Bad('file-type', 415); }
       return { kind: kind[0], url: `/uploads/${name}` };
     } catch (e) { fs.rmSync(tmp, { force: true }); throw e; }
   }
@@ -106,12 +108,15 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
   const removeItem = (id) => { const i = store.items.findIndex((x) => x.id === id); if (i < 0) throw new Bad('not-found', 404); dropFile(store.items[i].url); store.items.splice(i, 1); store.save(); pushItems(); };
   const addItem = (guest, item) => {
     if (store.items.filter((i) => i.guest === guest).length >= 200) throw new Bad('slow-down', 429);
-    const it = { id: crypto.randomUUID().slice(0, 12), at: Date.now(), ok: !store.config.moderation, guest, ...item };
+    const it = { id: crypto.randomUUID().slice(0, 12), at: Date.now(), ok: !store.config.moderation, guest, clean: true, ...item };
     store.items.push(it); store.save();
     if (it.ok) { pushItems(); emit('arrived', pub(it)); }
     emit('admin-ping', 1);
     return pub(it);
   };
+
+  // Uploads from before hidden details were taken out: do it now. What cannot be cleaned is hidden until the host decides.
+  for (const i of store.items) if (i.url && !i.clean) { try { cleanFile(path.join(store.uploads, path.basename(i.url))); i.clean = true; } catch (e) { if (e.code !== 'ENOENT') i.ok = false; } store.save(); }
 
   const routes = {
     'GET /api/time': (req, res) => send(res, { now: Date.now() }),

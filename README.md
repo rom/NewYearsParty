@@ -41,9 +41,15 @@ Tests stop by themselves, and are locked during the last five minutes before the
 
 Settings cover text size, language, sound, seconds per picture and video, where the timer sits, and what to show: everything shuffled, chosen categories, or just one (the fireplace, for example). **Demo mode** tours every kind of content in about four minutes, with made-up guests, and ends with the countdown.
 
+### Flashing lights
+
+The show warns when it starts, before videos with strong flashing, and five minutes and one minute before midnight. **Calmer mode** in the settings gives softer fireworks, one at a time, and leaves those videos out. Set it for every screen on the admin page. Videos from guests, and ones you add yourself, are not checked: write `{"flash": true}` in `my video.mp4.json` next to a video to mark it.
+
 ## Guests: `/join`
 
 Guests sign in with the guest password and can design a firework, send photos and short videos, write a greeting, prediction, resolution or best moment of the year, and vote. On the admin page you can put the password in the QR code, so that scanning is enough, and choose to approve everything before it is shown.
+
+Photos and videos lose their hidden details, such as where they were taken, before they are stored. Files that cannot be read are refused. Anyone who can open the show's address can see what is on the screen, without the password.
 
 ## Admin: `/admin`
 
@@ -53,7 +59,7 @@ Forgot the password? Run `node server.js --reset-password` while the server is s
 
 ## Your own pictures and videos
 
-Put files in the folders under `data/extra/`, such as `pictures-highlights` or `videos-fireplace`, then choose "Reload screens" on the admin page. They are mixed in with the rest. A file name with spaces, such as `Ice swimming in March.jpg`, becomes the caption. JPEG, PNG, WebP, GIF, MP4 and WebM work.
+Put files in the folders under `data/extra/`, such as `pictures-highlights` or `videos-fireplace`, then choose "Reload screens" on the admin page. They are mixed in with the rest. A file name with spaces, such as `Ice swimming in March.jpg`, becomes the caption. JPEG, PNG, WebP, GIF, MP4 and WebM work. These files are shown as they are: hidden details such as location are not taken out.
 
 ### More videos
 

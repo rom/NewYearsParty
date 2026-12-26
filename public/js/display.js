@@ -61,7 +61,7 @@ const SOURCES = {
   g_photos: () => guests().filter((i) => i.kind === 'photo' || i.kind === 'video').map((i) => i.id), g_words: () => guests().filter((i) => ['greeting', 'prediction', 'resolution', 'memory'].includes(i.kind)).map((i) => i.id), g_polls: pollsNow,
 };
 const bad = new Set(); // files this screen could not show
-const itemsOf = (c) => (SOURCES[c] ? SOURCES[c]() : byCat(c).map((m) => m.id)).filter((id) => !bad.has(id));
+const itemsOf = (c) => (SOURCES[c] ? SOURCES[c]() : byCat(c).filter((m) => !(S.calm && m.flash)).map((m) => m.id)).filter((id) => !bad.has(id));
 
 // ---------- slides ----------
 const DOT = { p: '--flare', v: '--red', l: '--blue', g: '--green' };
@@ -93,7 +93,7 @@ async function earthSlide(flat, sec) {
 }
 
 let live_ = null; // timer that keeps launching fireworks
-function volley(every, make = () => ({})) { clearInterval(live_); live_ = setInterval(() => sky.launch(make()), every); sky.launch(make()); }
+function volley(every, make = () => ({})) { if (S.calm) every = Math.max(every, 1100); clearInterval(live_); live_ = setInterval(() => sky.launch(make()), every); sky.launch(make()); }
 const quiet = () => { clearInterval(live_); live_ = null; };
 
 const RENDER = {
@@ -129,7 +129,10 @@ const RENDER = {
   },
   async media(id, sec, cat) {
     const m = [...media, ...extra].find((x) => x.id === id), e = h('div.slide'), loop = ['v_fire', 'v_snow'].includes(cat) || (S.mode === 'one' && itemsOf(cat).length === 1);
-    if (m.type === 'video') { e.video = await film(src(m), loop); e.append(e.video); } else e.append(await img(src(m), sec));
+    if (m.type === 'video') {
+      e.video = await film(src(m), loop); e.append(e.video);
+      if (m.flash) { const v = e.video, w = h('div.warn', h('h2', t('flashNext')), h('p', t('flashHow'))); v.pause(); v.currentTime = 0; e.append(w); e.extra = 4; let i; e.enter = () => { i = setTimeout(() => { w.remove(); if (e === cur && !showing) v.play().catch(() => {}); }, 4000); }; e.leave = () => clearTimeout(i); } // time to look away
+    } else e.append(await img(src(m), sec));
     if (S.captions && cat !== 'v_fire' && L(m)) { e.append(h('div.shade'), text(kind(cat === 'p_year' ? t('highlight', { y: m.year || YEAR - 1 }) : t(cat), cat), h('h2', L(m)), m.sub && h('p', L(m.sub)))); } const c = credit(m); if (c) e.append(c); return e;
   },
 };
@@ -152,7 +155,7 @@ async function showItem(pick, tries = 0) {
     const el = await (HOW[pick.cat] || RENDER.media)(pick.id, sec, pick.cat); if (my !== turn) { drop(el, 0); return; }
     el.pick = pick; body.dataset.cat = pick.cat; $('#stage').append(el); fit(el); void el.offsetWidth; el.classList.add('in'); const old = cur; cur = el; el.enter?.(); if (old) { old.classList.add('out'); old.leave?.(); drop(old, 1800); }
     if (el.video && !el.video.loop) el.video.onended = () => { if (cur === el) advance(); };
-    clearTimeout(nextTimer); nextTimer = setTimeout(() => advance(), sec * 1000);
+    clearTimeout(nextTimer); nextTimer = setTimeout(() => advance(), (sec + (el.extra || 0)) * 1000);
   } catch (err) {
     if (my !== turn) return; console.warn('skipped', pick, err.message); bad.add(pick.id); setTimeout(() => bad.delete(pick.id), 10 * 60e3); if (tries < 6) return advance(tries + 1);
   }
@@ -161,7 +164,9 @@ function drop(el, ms) { const v = el.video, end = () => { if (v) { v.pause(); v.
 function advance(tries = 0) { if (showing) return; const p = mode === 'demo' && demoNext ? demoNext() : prog.next(S, Object.keys(CATS), itemsOf); if (p) showItem(p, tries); }
 
 // ---------- heads-up display ----------
-let timerB, timerS;
+let timerB, timerS, note = '';
+/** A line of text at the top of the screen for a while. */
+function tell(txt, sec) { note = txt; hud(); setTimeout(() => { if (note === txt) { note = ''; hud(); } }, sec * 1000); }
 function hud() {
   document.documentElement.style.setProperty('--scale', S.scale / 100); document.documentElement.lang = S.lang; body.dataset.timer = S.timer ? S.timerPos : '';
   const z = Object.fromEntries(['tl', 'tm', 'tr', 'bl', 'bm', 'br'].map((k) => [k, []]));
@@ -169,14 +174,14 @@ function hud() {
   timerB = h('b'); timerS = h('span'); if (S.timer) z[S.timerPos].push(h('div.timer', timerB, timerS));
   if (S.qr) z[S.timerPos === 'br' ? 'tr' : 'br'].push(h('div.miniqr.qr', { svg: qr(CFG.join.qr) }, t('joinShort')));
   if (mode !== 'live') z.tm.unshift(h('div.chip.mode', t(mode), h('button', { onclick: live }, t('back'))));
-  if (!online) z.tm.push(h('div.chip', t('offline'))); if (begun && !sound.on && (S.voiceVol || S.fxVol)) z.tm.push(h('div.chip', t('soundOff')));
+  if (note) z.tm.push(h('div.chip.note', note)); if (!online) z.tm.push(h('div.chip', t('offline'))); if (begun && !sound.on && (S.voiceVol || S.fxVol)) z.tm.push(h('div.chip', t('soundOff')));
   z.tr.push(h('div.tools', h('button.btn', { onclick: openSettings }, t('settings')), h('button.btn', { onclick: full }, t('fullscreen'))));
   for (const [k, v] of Object.entries(z)) $(`#hud .${k}`).replaceChildren(...v); tickHud(); fit(cur);
 }
 function tickHud() { if (!timerB) return; const r = TARGET - now(); if (r > 0) { timerB.textContent = clockText(r); timerS.textContent = t('untilNY', { y: YEAR }); } else { timerB.textContent = t('happyY', { y: YEAR }); timerS.textContent = hhmm(now()); } }
 
 // ---------- the big moments ----------
-const sky = new Fireworks($('#sky'), { quality: S.quality === 'low' ? 0.4 : 1, onSound: (...a) => sound.firework(...a), onBurst: (x, y, d, name) => { if (!name || $('#names').children.length > 14) return; const n = h('div.fwname', { style: { left: `${Math.min(92, Math.max(8, (x / sky.aspect + 0.5) * 100))}%`, top: `${Math.min(88, (1 - y) * 100 + 13)}%`, '--c': COLOURS[d.a]?.css } }, name); $('#names').append(n); setTimeout(() => n.remove(), 3400); } });
+const sky = new Fireworks($('#sky'), { calm: S.calm, quality: S.quality === 'low' ? 0.4 : 1, onSound: (...a) => sound.firework(...a), onBurst: (x, y, d, name) => { if (!name || $('#names').children.length > 14) return; const n = h('div.fwname', { style: { left: `${Math.min(92, Math.max(8, (x / sky.aspect + 0.5) * 100))}%`, top: `${Math.min(88, (1 - y) * 100 + 13)}%`, '--c': COLOURS[d.a]?.css } }, name); $('#names').append(n); setTimeout(() => n.remove(), 3400); } });
 sky.start();
 let showing = null, showRun = 0, overTimer, overUntil = 0, begun = false;
 let midPic = null; // fetched early, so that midnight does not depend on the network
@@ -184,6 +189,7 @@ function readyMidnight() { midPic = picFor('midnight', 'fireworks'); if (midPic)
 async function backdrop(on) { const b = $('#backdrop'); if (!on) { b.classList.remove('in'); return; } const m = midPic; if (m) try { const i = await img(src(m), 300); b.replaceChildren(i); } catch { b.replaceChildren(); } b.classList.add('in'); }
 function stopShow() { showRun++; const was = showing; showing = null; quiet(); sky.clear(); sky.water = 0; $('#big').className = ''; $('#big').replaceChildren(); $('#names').replaceChildren(); $('#over').classList.remove('in'); overUntil = 0; body.classList.remove('solo'); sound.hush(); backdrop(false); return was; }
 function second(n) { // n = whole seconds left
+  if ((n === 300 || n === 60) && !S.calm) tell(`${t('flashMidnight')}. ${t('flashHow')}`, n === 60 ? 25 : 40);
   if (n === 60 && n !== lastSec) sound.say(`/audio/${S.lang}/minute.mp3`);
   if (n > 15 || n < 1) return;
   if (showing !== 'count') { stopShow(); showing = 'count'; clearTimeout(nextTimer); turn++; cur?.video?.pause(); body.classList.add('solo'); backdrop(true); $('#big').className = 'in'; }
@@ -250,7 +256,7 @@ const demoStep = () => demo();
 // ---------- settings ----------
 function change(patch, redraw) {
   const lang = S.lang; S = tidy(patch, S); stored = S; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode: keep it for this session */ }
-  sound.volumes(); if (S.lang !== lang) { sound.preload(S.lang, CFG.voice); if (mode === 'demo') demoItems = demoGuests(); } if (cur?.video) cur.video.volume = S.videoVol / 100; if ('quality' in patch) sky.quality = S.quality === 'low' ? 0.4 : 1; hud(); if (redraw && begun && !showing) advance();
+  sound.volumes(); if (S.lang !== lang) { sound.preload(S.lang, CFG.voice); if (mode === 'demo') demoItems = demoGuests(); } if (cur?.video) cur.video.volume = S.videoVol / 100; if ('calm' in patch) { sky.calm = S.calm; if (S.calm) { sky.clear(); note = ''; if (cur?.extra) advance(); } } if ('quality' in patch) sky.quality = S.quality === 'low' ? 0.4 : 1; hud(); if (redraw && begun && !showing) advance();
   if (['mode', 'cats', 'one'].some((k) => k in patch) && begun && cur && !showing && !prog.allowed(S, Object.keys(CATS)).includes(cur.pick.cat)) advance();
 }
 function openSettings() {
@@ -261,7 +267,7 @@ function full() { if (document.fullscreenElement) document.exitFullscreen(); els
 
 // ---------- server ----------
 async function sync() { const k = await clockSkew(); if (k !== null && !showing && Math.abs(k - skew) > 150) { skew = k; last = now(); } }
-function take(b) { if (b.config) { CFG = b.config; const fresh = !Object.keys(stored).length; if (fresh && Object.keys(CFG.displayDefaults || {}).length) S = tidy(CFG.displayDefaults, S); } if (b.items) items = b.items; if (b.votes) votes = b.votes; if (b.news) news = b.news; if (b.extra) extra = b.extra; }
+function take(b) { if (b.config) { CFG = b.config; const fresh = !Object.keys(stored).length; if (fresh && Object.keys(CFG.displayDefaults || {}).length) { S = tidy(CFG.displayDefaults, S); sky.calm = S.calm; } } if (b.items) items = b.items; if (b.votes) votes = b.votes; if (b.news) news = b.news; if (b.extra) extra = b.extra; }
 let lost = 0;
 function listen() {
   const es = new EventSource('/api/events');
@@ -274,13 +280,13 @@ function listen() {
 function command(c) { ({ jump: () => { jump(c.seconds); if (c.seconds > 20) advance(); }, mini: () => mini(WAVE[Math.floor(Math.random() * WAVE.length)], true), demo, live, next: () => advance(), reload: () => location.reload(), announce: () => { const s = sched().find((x) => x.id === c.id); if (s) announce(s); } })[c.name]?.(); }
 
 async function wake() { try { await navigator.wakeLock?.request('screen'); } catch { /* not allowed on plain http */ } }
-async function begin(fullscreen) { if (begun) return; begun = true; $('#start').replaceChildren(); await sound.unlock(); if (fullscreen && !Q.has('window')) full(); sound.preload(S.lang, CFG.voice); wake(); hud(); if (Q.get('demo')) demo(); else if (Q.get('test')) { jump(+Q.get('test') || 60); if (now() < TARGET - 16e3) advance(); } else if (now() >= TARGET && now() - TARGET < 5 * 60e3) midnightShow({ late: (now() - TARGET) / 1000 }); else if (!showing) advance(); }
+async function begin(fullscreen) { if (begun) return; begun = true; $('#start').replaceChildren(); await sound.unlock(); if (fullscreen && !Q.has('window')) full(); sound.preload(S.lang, CFG.voice); wake(); hud(); if (!S.calm) tell(`${t('flashShow')}. ${t('flashHow')}`, 15); if (Q.get('demo')) demo(); else if (Q.get('test')) { jump(+Q.get('test') || 60); if (now() < TARGET - 16e3) advance(); } else if (now() >= TARGET && now() - TARGET < 5 * 60e3) midnightShow({ late: (now() - TARGET) / 1000 }); else if (!showing) advance(); }
 
 async function main() {
   const [b, m] = await Promise.all([api('GET', '/api/bootstrap').catch(() => null), fetch('/media/media.json').then((r) => (r.ok ? r.json() : [])).catch(() => []), sync()]);
   if (b) take(b); else online = false; media = m; readyMidnight(); last = now(); retime(); hud(); listen(); setInterval(beat, 50); setInterval(sync, 10 * 60e3);
   setInterval(() => { if (document.visibilityState === 'visible') wake(); }, 5 * 60e3);
-  const go = h('button.btn.go', { onclick: () => begin(true) }, t('start')); $('#start').append(h('div', h('h1', t('startHead')), h('p', t('startHint')), go)); go.focus();
+  const go = h('button.btn.go', { onclick: () => begin(true) }, t('start')); $('#start').append(h('div', h('h1', t('startHead')), h('p', t('startHint')), go, h('p.small', `${t('flashShow')}. ${t('flashHow')}.`))); go.focus();
   if (Q.has('go')) begin(false); else setTimeout(() => begin(false), 25000); // unattended screens start by themselves
 }
 let mouse; addEventListener('mousemove', () => { body.classList.add('mouse'); clearTimeout(mouse); mouse = setTimeout(() => body.classList.remove('mouse'), 3000); });

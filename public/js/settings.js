@@ -7,7 +7,7 @@ export const CATS = {
 };
 export const DEFAULTS = {
   lang: (typeof navigator !== 'undefined' && /^(sv|nb|nn|da)/.test(navigator.language || '')) ? 'sv' : 'en', scale: 100, mode: 'all', cats: Object.keys(CATS), one: 'v_fire',
-  photoSec: 20, videoSec: 60, infoSec: 25, timer: true, timerPos: 'tl', voiceVol: 90, fxVol: 60, videoVol: 25, qr: true, minis: true, miniVoice: true, captions: true, quality: 'auto',
+  photoSec: 20, videoSec: 60, infoSec: 25, timer: true, timerPos: 'tl', voiceVol: 90, fxVol: 60, videoVol: 25, qr: true, minis: true, miniVoice: true, captions: true, quality: 'auto', calm: typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches,
 };
 const POS = ['tl', 'tm', 'tr', 'bl', 'bm', 'br'];
 /** Accept only known keys with sane values, whatever was stored or pushed. */
@@ -22,7 +22,7 @@ export function tidy(raw, base = DEFAULTS) {
   return o;
 }
 export function settingsForm({ t, s, set, actions, footer, isEmpty = () => false }) {
-  const name = (c) => (c[0] === 'v' && isEmpty(c) ? `${t(c)} (${t('noVideos')})` : t(c));
+  const name = (c) => (c[0] === 'v' && isEmpty(c) ? `${t(c)} (${t(s.calm ? 'calmHides' : 'noVideos')})` : t(c));
   const time = (n) => (n >= 60 ? t('min', { n: Math.round(n / 6) / 10 }) : t('sec', { n }));
   const range = (key, label, min, max, step, show) => { const out = h('output', show(s[key])); return h('label.row', h('span', t(label)), h('input', { type: 'range', min, max, step, value: s[key], oninput: (e) => { out.textContent = show(+e.target.value); set({ [key]: +e.target.value }); } }), out); };
   const steps = (key, label, list) => { const at = Math.max(0, list.findIndex((x) => x >= s[key])), out = h('output', time(s[key])); return h('label.row', h('span', t(label)), h('input', { type: 'range', min: 0, max: list.length - 1, step: 1, value: at, oninput: (e) => { const v = list[+e.target.value]; out.textContent = time(v); set({ [key]: v }); } }), out); };
@@ -37,6 +37,7 @@ export function settingsForm({ t, s, set, actions, footer, isEmpty = () => false
     actions && h('section', h('h3', t('tryIt')), h('div.btns', [['demo', 'demoMode'], ['jump60', 'jump60'], ['jump20', 'jump20'], ['mini', 'mini'], ['voice', 'testVoice'], ['full', 'fullscreen']].filter(([k]) => actions[k]).map(([k, l]) => h('button.btn', { type: 'button', onclick: actions[k] }, t(l)))), h('p.hint', t('testHint'))),
     h('section', h('h3', t('language')), h('div.btns', radio(`l${uid}`, 'lang', 'en', 'English', actions?.redraw), radio(`l${uid}`, 'lang', 'sv', 'Svenska', actions?.redraw))),
     h('section', range('scale', 'fontSize', 70, 180, 5, pct)),
+    h('section', h('h3', t('flashing')), check('calm', 'calm'), h('p.hint', t('calmHint'))),
     h('section', h('h3', t('show')), h('div.btns', [['all', 'modeAll'], ['some', 'modeSome'], ['one', 'modeOne']].map(([m, l]) => radio(`m${uid}`, 'mode', m, t(l), () => mode(m)))), some, one,
       steps('photoSec', 'photoTime', [5, 8, 10, 15, 20, 30, 45, 60, 120, 300, 600]), steps('videoSec', 'videoTime', [10, 15, 20, 30, 45, 60, 90, 120, 300, 600, 1800, 3600]), steps('infoSec', 'infoTime', [8, 10, 15, 20, 25, 30, 45, 60, 120, 300, 600]), check('captions', 'captions')),
     h('section', h('h3', t('timer')), check('timer', 'timer'), h('div.corners', { role: 'radiogroup', 'aria-label': t('timerPos') }, POS.map((p) => h('label', h('input', { type: 'radio', name: `p${uid}`, checked: s.timerPos === p, onchange: () => set({ timerPos: p }) }), t(p))))),
