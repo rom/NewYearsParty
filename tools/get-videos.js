@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = path.join(process.env.DATA_DIR || path.join(ROOT, 'data'), 'extra');
 const SA = 'CC BY-SA 4.0';
-const FLASHING = ['budapest', 'malmo', 'jakarta', 'backyard', 'dhaka1', 'dhaka2']; // budapest is measured; the others are fireworks nobody has measured, so warn to be safe
+const FLASHING = ['budapest', 'malmo', 'backyard', 'manchester1', 'manchester2', 'manchester3', 'toronto']; // measured: more than three flashes in a second
 // name, folder, path on Commons, largest ready-made size, English, Swedish, credit
 export const CLIPS = [
   ['budapest', 'videos-countdown', 'b/b3/New_Year_countdown_party_in_Budapest.ogv', 1080, 'Countdown party in Budapest', 'Nedräkning på nyårsfest i Budapest', `Elekes Andor, ${SA}`],
