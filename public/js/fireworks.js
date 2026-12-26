@@ -20,8 +20,8 @@ const N = 12; // floats per particle: x y vx vy r g b life max size drag kind
 const STAR = 0, SPARK = 1, SHELL = 2, SPLIT = 3, CRACK = 4, SMOKE = 5, WILLOW = 6, PALM = 7;
 
 export class Fireworks {
-  constructor(canvas, { quality = 1, max = 16000, water = 0, onSound = () => {}, onBurst = () => {} } = {}) {
-    this.canvas = canvas; this.max = Math.round(max * quality); this.quality = quality; this.water = water; this.onSound = onSound; this.onBurst = onBurst;
+  constructor(canvas, { quality = 1, max = 16000, water = 0, calm = false, onSound = () => {}, onBurst = () => {} } = {}) {
+    this.canvas = canvas; this.max = Math.round(max * quality); this.quality = quality; this.water = water; this.calm = calm; this.wait = 0; this.onSound = onSound; this.onBurst = onBurst;
     this.d = new Float32Array(this.max * N); this.meta = new Array(this.max); this.n = 0; this.flash = [0, 0, 0]; this.queue = []; this.slow = 0;
     const gl = this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'high-performance' });
     this.ok = !!gl; if (!gl) return;
@@ -77,6 +77,7 @@ export class Fireworks {
   /** Launch a shell. `design` is a guest design; `name` is shown where it bursts. */
   launch({ design = randomDesign(), name = '', x = rand(-0.36, 0.36) * this.aspect, y = rand(0.58, 0.8) - (design.size === 3 ? 0.06 : 0), delay = 0 } = {}) {
     if (delay) { this.queue.push({ t: delay, o: { design, name, x, y } }); return; }
+    if (this.calm) { if (this.wait > 0) { this.queue.push({ t: this.wait, o: { design, name, x, y } }); return; } this.wait = 0.55; } // one at a time
     const g = 0.55, y0 = this.water || 0, vy = Math.sqrt(2 * g * (y - y0)), t = vy / g;
     this.add(x - rand(-0.05, 0.05), y0, 0, vy, COLOURS.charcoal.rgb, t * 0.94, 0.006, 0, SHELL, { design, name, tx: x });
     const i = this.n - 1; if (i >= 0 && this.meta[i]) this.d[i * N + 2] = (x - this.d[i * N]) / t;
@@ -84,7 +85,7 @@ export class Fireworks {
   }
   burst(x, y, design, name) {
     const a = COLOURS[design.a]?.rgb || COLOURS.strontium.rgb, b = COLOURS[design.b]?.rgb || a, S = [0.75, 1, 1.35][design.size - 1] || 1, q = this.quality;
-    const v = 0.52 * S, cnt = Math.round([130, 200, 280][design.size - 1] * q) || 150, m = design.crackle ? { crackle: 1 } : undefined;
+    const v = 0.52 * S, cnt = Math.round([130, 200, 280][design.size - 1] * q) || 150, m = design.crackle && !this.calm ? { crackle: 1 } : undefined;
     const sphere = (n, f) => { const off = R() * 9; for (let i = 0; i < n; i++) { const z = 1 - 2 * (i + 0.5) / n, r = Math.sqrt(1 - z * z), t = off + i * 2.399963; f(r * Math.cos(t), r * Math.sin(t), z, i); } };
     const flat = (n, f, size) => { const rot = rand(-0.2, 0.2), cs = Math.cos(rot), sn = Math.sin(rot); for (let i = 0; i < n; i++) { const [px, py] = f(i / n); const k = v * size; this.add(x, y, (px * cs - py * sn) * k, (px * sn + py * cs) * k, a, rand(1.7, 2.1), 0.0075, 1.9, STAR, m); } };
     switch (design.shape) {
@@ -98,12 +99,13 @@ export class Fireworks {
       default: sphere(cnt, (X, Y, Z, i) => { const s = rand(0.93, 1.04); this.add(x, y, X * v * s, Y * v * s, a, rand(1.7, 2.3), 0.0075, 1.9, STAR, m); }); sphere(cnt * 0.4, (X, Y) => this.add(x, y, X * v * 0.45, Y * v * 0.45, b, rand(1.4, 1.9), 0.007, 1.9, STAR, m));
     }
     for (let i = 0; i < 5 * q; i++) this.add(x + rand(-0.03, 0.03), y + rand(-0.03, 0.03), rand(-0.05, 0.07), rand(-0.04, 0.03), [(a[0] + 0.4) * 0.011, (a[1] + 0.4) * 0.011, (a[2] + 0.4) * 0.011], rand(2.5, 4), 0.3 * S, 0.8, SMOKE);
-    this.add(x, y, 0, 0, [6, 5.6, 5], 0.1, 0.11 * S, 0, CRACK);
-    for (let i = 0; i < 3; i++) this.flash[i] += (a[i] * 0.7 + 0.3) * S;
+    if (!this.calm) this.add(x, y, 0, 0, [6, 5.6, 5], 0.1, 0.11 * S, 0, CRACK);
+    if (!this.calm) for (let i = 0; i < 3; i++) this.flash[i] += (a[i] * 0.7 + 0.3) * S;
     this.onSound('burst', x / this.aspect, S, design.crackle); this.onBurst(x, y, design, name);
   }
   sparks(x, y, n = 60, c = COLOURS.charcoal.rgb, v = 0.5) { for (let i = 0; i < n * this.quality; i++) { const t = R() * TAU, k = v * Math.sqrt(R()); this.add(x, y, Math.cos(t) * k, Math.sin(t) * k + 0.12, c, rand(0.5, 1.3), 0.005, 1.4, STAR); } }
   step(dt) {
+    this.wait -= dt;
     for (let i = this.queue.length - 1; i >= 0; i--) if ((this.queue[i].t -= dt) <= 0) { const { o } = this.queue.splice(i, 1)[0]; this.launch(o); }
     const d = this.d;
     for (let i = this.n - 1; i >= 0; i--) {
@@ -133,8 +135,8 @@ export class Fireworks {
       else if (k === SHELL) b = 0.9 * (0.6 + R() * 0.4);
       else if (k === CRACK) b = R() < 0.5 ? 1.6 : 0.3;
       else if (k === SPARK) b = t * 1.1 * (0.5 + R() * 0.5);
-      else { b = Math.min(1, t * 2.2) * 2.3; if (t < 0.4) b *= 0.35 + R() * 1.1; if (k === WILLOW) b *= 0.62; if (k === PALM) b *= 1.3; }
-      const hot = k === STAR || k === WILLOW || k === PALM || k === SPLIT ? Math.max(0, (t - 0.8) * 5) * 0.8 : 0;
+      else { b = Math.min(1, t * 2.2) * 2.3; if (t < 0.4 && !this.calm) b *= 0.35 + R() * 1.1; if (this.calm) b *= Math.min(1, 0.25 + (1 - t) * 5); if (k === WILLOW) b *= 0.62; if (k === PALM) b *= 1.3; }
+      const hot = k === STAR || k === WILLOW || k === PALM || k === SPLIT ? Math.max(0, (t - 0.8) * 5) * (this.calm ? 0.2 : 0.8) : 0;
       buf[p] = d[o]; buf[p + 1] = d[o + 1]; buf[p + 2] = d[o + 9] * (k === SMOKE ? 0.6 + (1 - t) : 1); buf[p + 3] = k === SMOKE ? 1 : 0;
       // on a slow screen a star moves several of its own widths per frame: fill the gap so trails stay smooth
       const dx = d[o + 2] * dt, dy = d[o + 3] * dt, more = k === SMOKE || k === CRACK || k === SPARK ? 0 : Math.min(5, Math.floor(Math.hypot(dx, dy) / (d[o + 9] * 0.28)), room - n - (this.n - i));
@@ -166,6 +168,6 @@ export class Fireworks {
     this.raf = requestAnimationFrame(loop);
   }
   stop() { cancelAnimationFrame(this.raf); this.raf = 0; }
-  clear() { this.n = 0; this.queue = []; }
+  clear() { this.n = 0; this.queue = []; this.wait = 0; }
   destroy() { this.stop(); this.gl?.getExtension('WEBGL_lose_context')?.loseContext(); }
 }

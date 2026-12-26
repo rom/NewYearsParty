@@ -600,7 +600,7 @@
   ],
   "en": "New Year in the snowy forest, Ruka, Finland",
   "sv": "Nyår i den snöiga skogen, Ruka, Finland",
-  "credit": "Timo Newton-Syms from Helsinki, Finland &amp; Maidenhead,…, CC BY-SA 2.0",
+  "credit": "Timo Newton-Syms from Helsinki, Finland & Maidenhead,…, CC BY-SA 2.0",
   "src": "https://commons.wikimedia.org/wiki/File:Happy_New_Year!_(16137156226).jpg",
   "licurl": "https://creativecommons.org/licenses/by-sa/2.0"
  },
@@ -820,7 +820,7 @@
   "id": "devils",
   "file": "photos/devils.jpg",
   "type": "photo",
-  "cat": "p_people",
+  "cat": "p_culture",
   "en": "Dance of the devils, Catalonia",
   "sv": "Djävlarnas dans, Katalonien",
   "sub": {
@@ -1562,7 +1562,8 @@
   },
   "credit": "Adnan Islam, CC BY 2.0",
   "src": "https://archive.org/details/Flickr-8328424060",
-  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+  "licurl": "https://creativecommons.org/licenses/by/2.0/",
+  "flash": true
  },
  {
   "id": "v_aurora",
@@ -1577,7 +1578,8 @@
   },
   "credit": "Northern Lights Graffiti Crew, CC BY 2.0",
   "src": "https://archive.org/details/Flickr-18470141333",
-  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+  "licurl": "https://creativecommons.org/licenses/by/2.0/",
+  "flash": true
  },
  {
   "id": "v_launch",
@@ -1636,6 +1638,7 @@
   },
   "credit": "Tristan Schmurr, CC BY 2.0",
   "src": "https://archive.org/details/Flickr-14305320369",
-  "licurl": "https://creativecommons.org/licenses/by/2.0/"
+  "licurl": "https://creativecommons.org/licenses/by/2.0/",
+  "flash": true
  }
 ]

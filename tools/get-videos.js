@@ -9,12 +9,12 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT = path.join(process.env.DATA_DIR || path.join(ROOT, 'data'), 'extra');
 const SA = 'CC BY-SA 4.0';
+const FLASHING = ['budapest']; // measured: more than three flashes a second
 // name, folder, path on Commons, largest ready-made size, English, Swedish, credit
 export const CLIPS = [
   ['budapest', 'videos-countdown', 'b/b3/New_Year_countdown_party_in_Budapest.ogv', 1080, 'Countdown party in Budapest', 'Nedräkning på nyårsfest i Budapest', `Elekes Andor, ${SA}`],
   ['london', 'videos-fireworks', "d/d7/New_Year's_Eve_London_fireworks_20-21_01.webm", 1080, 'Fireworks over London, New Year 2021', 'Fyrverkeri över London, nyår 2021', `Acabashi, ${SA}`],
   ['berlin', 'videos-people', '6/69/Berlin-Mitte_from_Drachenberg_during_new_year_celebration_2023_01.webm', 1080, 'New Year seen from Drachenberg, Berlin', 'Nyår sett från Drachenberg, Berlin', 'Leonhard Lenz, CC0'],
-  ['dhaka', 'videos-people', '6/67/New_year_celebrations_in_Dhaka_04.webm', 1080, 'New Year in Dhaka, Bangladesh', 'Nyår i Dhaka, Bangladesh', `MdsShakil, ${SA}`],
   ['bell', 'videos-culture', 'c/c7/Joyanokane-groupringsbell-tokyoarea-jan1-2008.ogv', 720, 'Ringing the temple bell 108 times, Japan', 'Tempelklockan slås 108 gånger, Japan', `Nesnad, ${SA}`],
   ['shishimai', 'videos-culture', '3/3d/Shishimai_-_Japanese_Lion_Dance_-_Hachijoji_matsuri_-_2015_8_8.webm', 1080, 'Shishimai, the Japanese lion dance', 'Shishimai, den japanska lejondansen', `Nesnad, ${SA}`],
   ['tbilisi', 'videos-fireworks', 'a/ae/2025-01-01_New_Year_fireworks_above_Saburtalo_(1).webm', 1080, 'New Year over Tbilisi, Georgia', 'Nyår över Tbilisi, Georgien', `Yuri Samoylov, ${SA}`],
@@ -56,7 +56,7 @@ async function main() {
     let got = false; for (const u of addresses(src, size)) if ((got = await fetchTo(u, file))) break;
     fs.rmSync(`${file}.part`, { force: true });
     if (!got) { missed.push(name); console.log('   could not be fetched'); continue; }
-    fs.writeFileSync(`${file}.json`, JSON.stringify({ en, sv, credit, source: `https://commons.wikimedia.org/wiki/File:${src.split('/').slice(2).join('/')}` }, null, 1));
+    fs.writeFileSync(`${file}.json`, JSON.stringify({ en, sv, credit, ...(FLASHING.includes(name) ? { flash: true } : {}), source: `https://commons.wikimedia.org/wiki/File:${src.split('/').slice(2).join('/')}` }, null, 1));
     console.log(`   ${(got / 1e6).toFixed(1)} MB`); ok++; await wait(2);
   }
   console.log(`\n${ok} of ${CLIPS.length} videos are in ${OUT}`);
