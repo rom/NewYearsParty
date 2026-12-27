@@ -20,7 +20,7 @@ English and Swedish. The download is about 750 MB, most of it pictures and video
 
 <img src="docs/phone.jpg" width="260" alt="The party page on a phone, with a star-shaped firework being designed">
 
-*Guests design their firework on the phone. The names, wifi and address in these pictures are made up. Photos behind them: [Tokyo by night](https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan_%28Night%29-denoised.jpg) by David Kernan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), and [Fireworks over the Swan River, Perth](https://commons.wikimedia.org/wiki/File:Australia_Day_2013_Perth_28.jpg) by Kaoz69, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), as is the picture with the codes.*
+*Guests design their firework on the phone. The names, wifi and address in these pictures are made up. Photos behind them: [Tokyo by night](https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan_%28Night%29-denoised.jpg) by David Kernan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), and [A sky full of peonies, Perth](https://commons.wikimedia.org/wiki/File:Australia_Day_2013_Perth_39.jpg) by Kaoz69, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), as is the picture with the codes.*
 
 ## Start
 
