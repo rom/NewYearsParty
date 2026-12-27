@@ -303,7 +303,7 @@ function beat() {
 let demoRun = 0, demoNext = null;
 function demo() {
   if (nearMidnight()) return; stopShow(); demoItems = demoGuests(); demoRun++;
-  const tour = ['p_landmarks', 'v_fireworks', 'l_globe', 'p_people', 'l_facts', 'v_people', 'g_words', 'p_culture', 'l_map', 'v_culture', 'l_join', 'p_snow', 'g_polls', 'v_fire', 'l_places', 'p_year', 'v_snow', 'l_schedule', 'p_fireworks', 'l_news', 'g_photos', 'l_fireworks', 'v_countdown', 'l_count']; let i = 0;
+  const tour = ['p_landmarks', 'v_fireworks', 'l_globe', 'p_people', 'l_facts', 'v_people', 'g_words', 'p_culture', 'l_map', 'v_culture', 'l_join', 'v_world', 'p_snow', 'g_polls', 'v_fire', 'l_places', 'p_year', 'v_snow', 'l_schedule', 'p_fireworks', 'l_news', 'g_photos', 'l_fireworks', 'v_countdown', 'p_space', 'l_count']; let i = 0;
   const step = () => { while (i < tour.length && !itemsOf(tour[i]).length) i++; if (i < tour.length) return prog.from(tour[i++], itemsOf); if (i++ === tour.length) { const w = WAVE.find((x) => x.places[0].id === 'tokyo') || WAVE[8]; mini(w, true); const my = demoRun; setTimeout(() => { if (my === demoRun && mode === 'demo') { jump(18, 'demo'); } }, 23000); clearTimeout(nextTimer); turn++; } return null; };
   // mid-afternoon of New Year's Eve, so that part of the world has already crossed over
   shift = midnight(zone(), partyYear(real(), zone())) - 5.5 * 36e5 - real(); last = now(); lastSec = null; demoNext = step; setMode('demo'); retime(); hud(); advance();

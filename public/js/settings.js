@@ -1,7 +1,7 @@
 import { h } from './dom.js';
 export const CATS = {
-  p_landmarks: 'catPictures', p_people: 'catPictures', p_culture: 'catPictures', p_snow: 'catPictures', p_fireworks: 'catPictures', p_year: 'catPictures',
-  v_fireworks: 'catVideos', v_people: 'catVideos', v_culture: 'catVideos', v_fire: 'catVideos', v_snow: 'catVideos', v_countdown: 'catVideos',
+  p_landmarks: 'catPictures', p_people: 'catPictures', p_culture: 'catPictures', p_snow: 'catPictures', p_fireworks: 'catPictures', p_year: 'catPictures', p_space: 'catPictures',
+  v_fireworks: 'catVideos', v_people: 'catVideos', v_culture: 'catVideos', v_world: 'catVideos', v_fire: 'catVideos', v_snow: 'catVideos', v_countdown: 'catVideos',
   l_map: 'catLive', l_globe: 'catLive', l_places: 'catLive', l_facts: 'catLive', l_news: 'catLive', l_fireworks: 'catLive', l_count: 'catLive', l_schedule: 'catLive', l_join: 'catLive',
   g_photos: 'catGuests', g_words: 'catGuests', g_polls: 'catGuests',
 };
