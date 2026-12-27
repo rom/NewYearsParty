@@ -1,11 +1,12 @@
 import { h, api, t, L, party, header, toast, upload, getLang } from './page.js';
 import { errText } from './dom.js';
+import { videoFormat } from './codec.js';
 import { Fireworks, COLOURS, SHAPES } from './fireworks.js';
 
 const app = document.querySelector('#app'); let tab = 'rocket', me = { items: [], votes: {} }, info = { config: { polls: [] }, votes: {} }, sky = null, inside = false;
 const mem = { get name() { try { return localStorage.getItem('nyp-name') || ''; } catch { return ''; } }, set name(v) { try { localStorage.setItem('nyp-name', v); } catch { /* fine */ } } };
 let design = { shape: 'peony', a: 'strontium', b: 'magnesium', size: 2, crackle: true }, wordKind = 'greeting';
-const fail = (e) => { toast(errText(t, e), true); if (e.message === 'login') { inside = false; draw(); } };
+const fail = (e) => { toast(errText(t, e), true, e.message === 'video-format' ? 14000 : undefined); if (e.message === 'login') { inside = false; draw(); } };
 const after = () => party.left <= 0; // from midnight, fireworks go up straight away
 const calm = () => info.config.displayDefaults?.calm || matchMedia('(prefers-reduced-motion: reduce)').matches;
 const refresh = async () => { me = await api('GET', '/api/guest/me'); const d = me.items.find((i) => i.kind === 'firework'); if (d) design = { ...d.design }; };
@@ -21,7 +22,7 @@ function rocket() {
   const again = () => { clearTimeout(wait); wait = setTimeout(fire, 120); }; const fire = () => { if (!sky?.ok) return; sky.launch({ design, x: 0, y: 0.6 }); };
   const up = (k) => (v) => { design = { ...design, [k]: v }; again(); }; const sv = getLang() === 'sv';
   setTimeout(() => { if (!cv.isConnected) return; sky = new Fireworks(cv, { quality: 0.6, max: 6000, calm: calm() }); sky.start(); fire(); sky.timer = setInterval(fire, 4200); }, 30);
-  return h('form', { onsubmit: async (e) => { e.preventDefault(); try { await api('POST', '/api/guest/firework', { ...design, name: mem.name }); await refresh(); toast(t(after() ? 'fired' : 'loaded')); draw(); } catch (x) { fail(x); } } },
+  return h('form', { onsubmit: async (e) => { e.preventDefault(); try { const r = await api('POST', '/api/guest/firework', { ...design, name: mem.name }); await refresh(); toast(t(!r.ok ? (after() ? 'sentWait' : 'loadedWait') : after() ? 'fired' : 'loaded')); draw(); } catch (x) { fail(x); } } },
     h('div', h('h1', t('rocketHead')), h('p.hint', t(after() ? 'rocketNow' : 'rocketBody'))), h('div.pad', { onclick: fire }, cv), nameField(),
     choice('', t('shape'), 'shape', SHAPES.map((s) => [s, t(`s_${s}`)]), design.shape, up('shape')),
     choice('', t('colour1'), 'a', Object.entries(COLOURS).map(([k, c]) => [k, (sv ? c.sv : c.en).split(',')[0], c.css]), design.a, up('a')), choice('', t('colour2'), 'b', Object.entries(COLOURS).map(([k, c]) => [k, (sv ? c.sv : c.en).split(',')[0], c.css]), design.b, up('b')),
@@ -33,10 +34,15 @@ async function shrink(file) {
   const url = URL.createObjectURL(file);
   try { const i = new Image(); i.src = url; await i.decode(); const k = Math.min(1, 2200 / Math.max(i.naturalWidth, i.naturalHeight)), c = h('canvas'); c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); return await new Promise((ok) => c.toBlob((b) => ok(b || file), 'image/jpeg', 0.86)); } catch { return file; } finally { URL.revokeObjectURL(url); }
 }
+/** Ask before sending 200 MB that the TV would only skip. */
+async function check(file) {
+  if (file.type.startsWith('image/')) return; const f = await videoFormat(async (at, n) => new Uint8Array(await file.slice(at, at + n).arrayBuffer()), file.size);
+  if (f === 'other' || (f === 'hevc' && !(await api('GET', '/api/guest/me')).hevc)) throw new Error('video-format');
+}
 function photo() {
   const input = h('input', { type: 'file', accept: 'image/*,video/*', multiple: true, hidden: true }), cap = h('input', { type: 'text', maxLength: 120 }), go = h('button.btn.go', { disabled: true }, t('sendPhoto')), prev = h('div.btns'), bar = h('progress', { max: 1, value: 0, hidden: true });
   input.onchange = () => { const f = [...input.files]; go.disabled = !f.length; go.textContent = f.length > 1 ? t('sendN', { n: f.length }) : t('sendPhoto'); prev.replaceChildren(...f.slice(0, 6).map((x) => { const u = URL.createObjectURL(x), e = h(x.type.startsWith('video') ? 'video' : 'img', { style: { width: '96px', height: '96px', 'object-fit': 'cover', 'border-radius': '10px' } }); e.src = u; return e; })); };
-  return h('form', { onsubmit: async (e) => { e.preventDefault(); const f = [...input.files]; go.disabled = true; bar.hidden = false; let ok = true; try { for (let i = 0; i < f.length; i++) { const r = await upload(`/api/guest/upload?name=${encodeURIComponent(mem.name)}&caption=${encodeURIComponent(cap.value)}`, await shrink(f[i]), (p) => { bar.value = (i + p) / f.length; go.textContent = t('sending', { n: Math.round((i + p) / f.length * 100) }); }); ok = r.ok; } toast(t(ok ? 'sent' : 'sentWait')); } catch (x) { fail(x); } await refresh().catch(() => {}); if (inside) draw(); } },
+  return h('form', { onsubmit: async (e) => { e.preventDefault(); const f = [...input.files]; go.disabled = true; bar.hidden = false; let ok = true, bad = null; try { for (let i = 0; i < f.length; i++) try { await check(f[i]); const r = await upload(`/api/guest/upload?name=${encodeURIComponent(mem.name)}&caption=${encodeURIComponent(cap.value)}`, await shrink(f[i]), (p) => { bar.value = (i + p) / f.length; go.textContent = t('sending', { n: Math.round((i + p) / f.length * 100) }); }); ok = r.ok; } catch (x) { if (!['video-format', 'file-type', 'too-big'].includes(x.message)) throw x; bad = x; } if (bad) fail(bad); else toast(t(ok ? 'sent' : 'sentWait')); } catch (x) { fail(x); } await refresh().catch(() => {}); if (inside) draw(); } },
     h('div', h('h1', t('photoHead')), h('p.hint', t('photoBody'))), input, h('button.btn', { type: 'button', onclick: () => input.click() }, t('choose')), prev, h('label.field', h('span', t('caption')), cap), nameField(), bar, go);
 }
 function words() {
@@ -44,7 +50,7 @@ function words() {
   return h('form', { onsubmit: async (e) => { e.preventDefault(); try { const r = await api('POST', '/api/guest/message', { kind: wordKind, text: area.value, name: mem.name }); await refresh(); toast(t(r.ok ? 'sent' : 'sentWait')); draw(); } catch (x) { fail(x); } } }, h('h1', t('wordsHead')), choice('.two', '', 'kind', ['greeting', 'prediction', 'resolution', 'memory'].map((k) => [k, t(`k_${k}`)]), wordKind, (v) => { wordKind = v; hint(); }), area, nameField(), h('button.btn.go', t('send')));
 }
 function vote() {
-  return h('div.stack', h('h1', t('voteHead')), info.config.polls.length ? info.config.polls.map((p) => { const v = info.votes[p.id] || [], sum = v.reduce((a, b) => a + b, 0), my = me.votes[p.id]; return h('div.stack', { style: { gap: '.5em' } }, h('h2', L(p.q)), p.options.map((o, i) => h('button.btn.opt', { type: 'button', 'aria-pressed': String(my === i), style: { '--v': my != null && sum ? `${(v[i] || 0) / sum * 100}%` : '0%' }, onclick: async () => { try { info.votes = (await api('POST', '/api/guest/vote', { poll: p.id, option: i })).votes; me.votes[p.id] = i; draw(); } catch (x) { fail(x); } } }, h('i'), h('span', L(o)), my != null && h('b', v[i] || 0)))); }) : h('p', t('noPolls')));
+  return h('div.stack', h('h1', t('voteHead')), info.config.polls.length ? info.config.polls.map((p) => { const v = info.votes[p.id] || [], sum = v.reduce((a, b) => a + b, 0), my = me.votes[p.id]; return h('div.stack', { style: { gap: '.5em' } }, h('h2', L(p.q)), p.options.map((o, i) => h('button.btn.opt', { type: 'button', 'aria-pressed': String(my === o.id), style: { '--v': my != null && sum ? `${(v[i] || 0) / sum * 100}%` : '0%' }, onclick: async () => { try { info.votes = (await api('POST', '/api/guest/vote', { poll: p.id, option: o.id })).votes; me.votes[p.id] = o.id; draw(); } catch (x) { fail(x); } } }, h('i'), h('span', L(o)), my != null && h('b', v[i] || 0)))); }) : h('p', t('noPolls')));
 }
 function mine() {
   const l = me.items.filter((i) => i.kind !== 'firework'); if (!l.length || !['photo', 'words'].includes(tab)) return null;
@@ -71,7 +77,7 @@ async function main() {
   header('', draw); try { info = await api('GET', '/api/bootstrap'); if (info.config.timezone !== 'auto') party.zone = info.config.timezone; } catch (e) { fail(e); }
   const k = new URLSearchParams(location.hash.slice(1)).get('k'); if (k) { history.replaceState(null, '', '/join'); try { await api('POST', '/api/login', { role: 'guest', password: k }); } catch { /* fall back to typing it */ } }
   try { await refresh(); inside = true; } catch { inside = false; } draw();
-  const es = new EventSource('/api/events'); es.onmessage = (m) => { const { type, data } = JSON.parse(m.data); if (type === 'votes') { info.votes = data; if (tab === 'vote' && inside) draw(); } else if (type === 'config') { info.config = data; if (tab === 'vote' && inside) draw(); } };
+  const es = new EventSource('/api/events?as=phone'); es.onopen = async () => { try { info = await api('GET', '/api/bootstrap'); if (sky) sky.calm = calm(); } catch { /* keep what we have */ } }; es.onmessage = (m) => { const { type, data } = JSON.parse(m.data); if (type === 'votes') { info.votes = data; if (tab === 'vote' && inside) draw(); } else if (type === 'config') { info.config = data; if (sky) sky.calm = calm(); if (tab === 'vote' && inside) draw(); } };
   let before = party.left; setInterval(() => { const l = party.left; if (before > 0 && before < 5000 && l <= 0) boom(); if ((before > 0) !== (l > 0) && tab === 'rocket' && inside) draw(); before = l; }, 100);
 }
 main();

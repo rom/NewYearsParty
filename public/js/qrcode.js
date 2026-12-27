@@ -733,12 +733,7 @@ export const qrcode = function(typeNumber, errorCorrectionLevel) {
 //---------------------------------------------------------------------
 
 qrcode.stringToBytes = function(s) {
-  const bytes = [];
-  for (let i = 0; i < s.length; i += 1) {
-    const c = s.charCodeAt(i);
-    bytes.push(c & 0xff);
-  }
-  return bytes;
+  return [...new TextEncoder().encode(s)]; // changed from the original: UTF-8, which phones expect in wifi names
 };
 
 //---------------------------------------------------------------------

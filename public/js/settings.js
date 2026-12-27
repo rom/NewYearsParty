@@ -7,7 +7,7 @@ export const CATS = {
 };
 export const DEFAULTS = {
   lang: (typeof navigator !== 'undefined' && /^(sv|nb|nn|da)/.test(navigator.language || '')) ? 'sv' : 'en', scale: 100, mode: 'all', cats: Object.keys(CATS), one: 'v_fire',
-  photoSec: 20, videoSec: 60, infoSec: 25, timer: true, timerPos: 'tl', voiceVol: 90, fxVol: 60, videoVol: 25, qr: true, minis: true, miniVoice: true, recap: true, reactions: true, captions: true, quality: 'auto', calm: typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches,
+  photoSec: 20, videoSec: 60, infoSec: 25, timer: true, timerPos: 'tl', voiceVol: 90, fxVol: 60, videoVol: 25, qr: true, minis: true, miniVoice: true, recap: true, groupPhoto: true, reactions: true, captions: true, quality: 'auto', calm: typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches,
 };
 const POS = ['tl', 'tm', 'tr', 'bl', 'bm', 'br'];
 /** Accept only known keys with sane values, whatever was stored or pushed. */
@@ -34,7 +34,7 @@ export function settingsForm({ t, s, set, actions, footer, isEmpty = () => false
   one.append(h('label.field', h('span', t('onlyThis')), h('select', { onchange: (e) => set({ one: e.target.value }) }, groups.map((g) => h('optgroup', { label: t(g) }, Object.keys(CATS).filter((c) => CATS[c] === g).map((c) => h('option', { value: c, selected: s.one === c }, name(c))))))));
   const mode = (m) => { some.hidden = m !== 'some'; one.hidden = m !== 'one'; }; mode(s.mode);
   return h('div.set',
-    actions && h('section', h('h3', t('tryIt')), h('div.btns', [['demo', 'demoMode'], ['jump60', 'jump60'], ['jump20', 'jump20'], ['mini', 'mini'], ['recap', 'recapNow'], ['voice', 'testVoice'], ['full', 'fullscreen']].filter(([k]) => actions[k]).map(([k, l]) => h('button.btn', { type: 'button', onclick: actions[k] }, t(l)))), h('p.hint', t('testHint'))),
+    actions && h('section', h('h3', t('tryIt')), h('div.btns', [['demo', 'demoMode'], ['jump60', 'jump60'], ['jump20', 'jump20'], ['mini', 'mini'], ['recap', 'recapNow'], ['group', 'groupNow'], ['voice', 'testVoice'], ['full', 'fullscreen']].filter(([k]) => actions[k]).map(([k, l]) => h('button.btn', { type: 'button', onclick: actions[k] }, t(l)))), h('p.hint', t('testHint'))),
     h('section', h('h3', t('language')), h('div.btns', radio(`l${uid}`, 'lang', 'en', 'English', actions?.redraw), radio(`l${uid}`, 'lang', 'sv', 'Svenska', actions?.redraw))),
     h('section', range('scale', 'fontSize', 70, 180, 5, pct)),
     h('section', h('h3', t('flashing')), check('calm', 'calm'), h('p.hint', t('calmHint'))),
@@ -42,6 +42,6 @@ export function settingsForm({ t, s, set, actions, footer, isEmpty = () => false
       steps('photoSec', 'photoTime', [5, 8, 10, 15, 20, 30, 45, 60, 120, 300, 600]), steps('videoSec', 'videoTime', [10, 15, 20, 30, 45, 60, 90, 120, 300, 600, 1800, 3600]), steps('infoSec', 'infoTime', [8, 10, 15, 20, 25, 30, 45, 60, 120, 300, 600]), check('captions', 'captions')),
     h('section', h('h3', t('timer')), check('timer', 'timer'), h('div.corners', { role: 'radiogroup', 'aria-label': t('timerPos') }, POS.map((p) => h('label', h('input', { type: 'radio', name: `p${uid}`, checked: s.timerPos === p, onchange: () => set({ timerPos: p }) }), t(p))))),
     h('section', h('h3', t('sound')), range('voiceVol', 'voiceVol', 0, 100, 5, pct), range('fxVol', 'fxVol', 0, 100, 5, pct), range('videoVol', 'videoVol', 0, 100, 5, pct)),
-    h('section', h('h3', t('extras')), h('div.two', check('minis', 'minis'), check('miniVoice', 'miniVoice'), check('qr', 'qrCorner'), check('recap', 'recap'), check('reactions', 'reactions')), h('label.field', h('span', t('quality')), h('select', { onchange: (e) => set({ quality: e.target.value }) }, ['auto', 'low'].map((q) => h('option', { value: q, selected: s.quality === q }, t(q)))))),
+    h('section', h('h3', t('extras')), h('div.two', check('minis', 'minis'), check('miniVoice', 'miniVoice'), check('qr', 'qrCorner'), check('recap', 'recap'), check('groupPhoto', 'groupPhoto'), check('reactions', 'reactions')), h('label.field', h('span', t('quality')), h('select', { onchange: (e) => set({ quality: e.target.value }) }, ['auto', 'low'].map((q) => h('option', { value: q, selected: s.quality === q }, t(q)))))),
     footer);
 }
