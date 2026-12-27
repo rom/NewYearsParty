@@ -33,7 +33,7 @@ body.display{overflow:hidden;height:100vh;cursor:none}body.display.mouse,body.di
 .miniqr{background:#fff;border-radius:.7rem;padding:.5rem .5rem .25rem;width:7.6rem;color:#0a1024;text-align:center;font-size:1.05rem;font-weight:700}
 .chip{background:rgba(6,10,26,.75);border:1px solid var(--line);border-radius:.7rem;padding:.5rem 1rem;font-size:1.3rem}.chip.mode{background:var(--red);border:0;display:flex;gap:1rem;align-items:center;font-weight:700}.chip.mode button{all:unset;cursor:pointer;text-decoration:underline;font-weight:600}
 .tools{display:flex;gap:.6rem;opacity:0;transition:opacity .3s}.mouse .tools,.tools:focus-within{opacity:1}.tools button{font-size:1.2rem}
-#hud{translate:0 0;transition:opacity .6s,translate 6s}.minis{display:flex;gap:.6rem}.minis:empty{display:none}
+#hud{translate:0 0;transition:opacity .6s,translate 6s}.minis{display:flex;gap:.6rem;filter:brightness(.85);transition:opacity 2s}.rest .minis{opacity:0}.chip.clock{background:var(--red);border:0;font-weight:700;max-width:44vw;text-align:center}.minis:empty{display:none}
 .join .qrs{position:absolute;right:4vw;top:50%;transform:translateY(-50%);display:flex;gap:2.4vw}.join .qrs>div{width:min(20vw,42vh);display:grid;gap:1.2rem;align-content:start}.join .qrs .qr{position:static;transform:none;width:100%;padding:1vw;border-radius:1.2vw}.join .qrs p{margin:0;font-size:1.7rem;font-weight:600;text-align:center;overflow-wrap:anywhere;text-shadow:0 0 .6rem #000}.join:has(.qrs) .text{max-width:44vw}
 #over .three{font-size:calc(16*var(--u,1rem));line-height:1}#over .text .qr{width:min(24vw,38vh);background:#fff;padding:1vw;border-radius:1.2vw}
 body.solo #hud{opacity:0}body.solo #hud .tools button{pointer-events:none}

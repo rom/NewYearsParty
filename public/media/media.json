@@ -395,6 +395,7 @@
   "file": "photos/eiffel.jpg",
   "type": "photo",
   "cat": "p_landmarks",
+  "place": "paris",
   "en": "Fireworks at the Eiffel Tower, Paris",
   "sv": "Fyrverkerier vid Eiffeltornet, Paris",
   "credit": "Yann Caradec from Paris, France, CC BY-SA 2.0",
@@ -437,6 +438,7 @@
  },
  {
   "id": "paris2020",
+  "shows": 2020,
   "file": "photos/paris2020.jpg",
   "type": "photo",
   "cat": "p_people",
@@ -452,6 +454,7 @@
  },
  {
   "id": "taipei101",
+  "shows": 2024,
   "file": "photos/taipei101.jpg",
   "type": "photo",
   "cat": "p_landmarks",
@@ -576,6 +579,7 @@
  },
  {
   "id": "hongkongnye",
+  "shows": 2010,
   "file": "photos/hongkongnye.jpg",
   "type": "photo",
   "cat": "p_fireworks",
@@ -1367,6 +1371,7 @@
  },
  {
   "id": "spain",
+  "shows": 2026,
   "file": "photos/spain.jpg",
   "type": "photo",
   "cat": "p_year",
@@ -1448,6 +1453,7 @@
  },
  {
   "id": "ball2026",
+  "shows": 2026,
   "file": "photos/ball2026.jpg",
   "type": "photo",
   "cat": "p_year",

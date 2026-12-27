@@ -27,11 +27,16 @@ export function eventTime(item, tz, year) {
   return item.day === 'day' ? zonedToUtc(tz, year, 1, 1, h, m) : zonedToUtc(tz, year - 1, 12, 31, h, m);
 }
 const MIN = 60e3;
+/** When to gather for the group photo. Morning times are on New Year's Day. It keeps clear of the countdown and the show at midnight. */
+export function groupTime(time, tz, year) {
+  const at = eventTime({ time, day: +time.slice(0, 2) < 12 ? 'day' : 'eve' }, tz, year), target = midnight(tz, year);
+  return at > target - 3 * MIN && at < target + 6 * MIN ? target + 6 * MIN : at;
+}
 /** When to announce each event: `lead` minutes ahead, moved a little earlier when that moment is taken. Every full and
     half hour is kept free, and so is each place's midnight, our own countdown and show, and the other announcements. */
-export function heads(events, lead, wave, target) {
+export function heads(events, lead, wave, target, busy = []) {
   const out = [], near = (a, b, m) => Math.abs(a - b) < m * MIN;
-  const taken = (at) => near(at, Math.round(at / (30 * MIN)) * 30 * MIN, 2) || wave.some((w) => near(at, w.at, 2)) || (at > target - 3 * MIN && at < target + 9 * MIN) || out.some((o) => near(at, o.at, 1));
+  const taken = (at) => near(at, Math.round(at / (30 * MIN)) * 30 * MIN, 2) || wave.some((w) => near(at, w.at, 2)) || (at > target - 3 * MIN && at < target + 6 * MIN) || busy.some((b) => near(at, b, 2)) || out.some((o) => near(at, o.at, 1));
   for (const event of [...events].sort((a, b) => b.at - a.at)) { let at = event.at - lead * MIN; while (taken(at)) at -= MIN; out.push({ at, event }); }
   return out.reverse();
 }

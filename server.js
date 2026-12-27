@@ -86,8 +86,12 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
   const wifi = () => { const c = store.config; return c.wifi.ssid && (!c.publicUrl || nearby(c.publicUrl)) ? { ssid: c.wifi.ssid, qr: wifiCode(c.wifi) } : null; };
   const tally = () => Object.fromEntries(store.config.polls.map((p) => { const v = Object.values(store.votes[p.id] || {}); return [p.id, p.options.map((o) => v.filter((x) => x === o.id).length)]; }));
   const pub = ({ guest, clean: _, ...i }) => i;
-  const publicConfig = () => { const { title, timezone, schedule, leadMin, polls, displayDefaults, displayAt, voice, news: n } = store.config; return { title, timezone, schedule, leadMin, polls, displayDefaults, displayAt, voice, news: n, join: joinUrl(), wifi: wifi() }; };
-  const visible = () => store.items.filter((i) => i.ok).map(pub);
+  const publicConfig = () => { const { title, timezone, schedule, leadMin, polls, displayDefaults, displayAt, voice, news: n, groupAt } = store.config; return { title, timezone, schedule, leadMin, polls, displayDefaults, displayAt, voice, news: n, groupAt, join: joinUrl(), wifi: !!wifi() }; };
+  /** The wifi password goes to the computer itself, and to the TVs the host has picked. Nobody else can read it. */
+  const local = (req) => /^(::ffff:)?127\.|^::1$/.test(req.socket.remoteAddress || '') && /^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(req.headers.host || '') && !req.headers['x-forwarded-for'] && !req.headers.forwarded;
+  /** What everyone may see. A firework that waits for approval goes up all the same, but without the name: only the name needs approval. */
+  const open = (i) => (i.ok ? pub(i) : i.kind === 'firework' && !i.hidden ? { ...pub(i), name: '' } : null);
+  const visible = () => store.items.map(open).filter(Boolean);
   const pushItems = () => emit('items', visible());
 
   // Reactions are gathered for a moment, so that a cheering room does not mean hundreds of messages a second.
@@ -130,23 +134,24 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
   const removeItem = (id) => { const i = store.items.findIndex((x) => x.id === id); if (i < 0) throw new Bad('not-found', 404); dropFile(store.items[i].url); store.items.splice(i, 1); store.save(); pushItems(); };
   const addItem = (guest, item) => {
     if (store.items.filter((i) => i.guest === guest).length >= 200) throw new Bad('slow-down', 429);
-    const it = { id: crypto.randomUUID().slice(0, 12), at: Date.now(), ok: !store.config.moderation, guest, clean: true, ...item };
+    const it = { id: crypto.randomUUID().slice(0, 12), at: Date.now(), ok: !store.config.moderation, hidden: false, guest, clean: true, ...item };
     store.items.push(it); store.save();
-    if (it.ok) { pushItems(); emit('arrived', pub(it)); }
+    if (open(it)) { pushItems(); emit('arrived', open(it)); }
     emit('admin-ping', 1);
     return pub(it);
   };
 
   // Uploads from before hidden details were taken out: do it now. What cannot be cleaned is hidden until the host decides.
-  for (const i of store.items) if (i.url && !i.clean) { try { cleanFile(path.join(store.uploads, path.basename(i.url))); i.clean = true; } catch (e) { if (e.code !== 'ENOENT') i.ok = false; } store.save(); }
+  for (const i of store.items) if (i.url && !i.clean) { try { cleanFile(path.join(store.uploads, path.basename(i.url))); i.clean = true; } catch (e) { if (e.code !== 'ENOENT') { i.ok = false; i.hidden = true; } } store.save(); }
 
   const routes = {
     'GET /api/time': (req, res) => send(res, { now: Date.now() }),
-    'GET /api/bootstrap': (req, res) => send(res, { now: Date.now(), config: publicConfig(), items: visible(), votes: tally(), news: news.items, extra: listExtra(extra) }),
+    'GET /api/wifi': (req, res, u) => { send(res, { wifi: local(req) || store.config.wifiScreens.includes(u.searchParams.get('screen')) ? wifi() : null }); },
+    'GET /api/bootstrap': (req, res) => send(res, { now: Date.now(), config: publicConfig(), items: visible(), votes: tally(), news: news.items, clock: news.clockSkew, extra: listExtra(extra) }),
     'POST /api/screen': async (req, res) => { // a TV tells what it is doing, for the admin page
       const b = await body(req), s = screens.get(clean(b.id, 40)); if (!s) throw new Bad('not-found', 404);
       const a = (req.socket.remoteAddress || '').replace(/^::ffff:/, '');
-      Object.assign(s, { seen: Date.now(), at: /^(127\.|::1$)/.test(a) ? '' : a, cat: clean(b.cat, 20), mode: clean(b.mode, 10), started: !!b.started, sound: !!b.sound, calm: !!b.calm, hevc: !!b.hevc, w: Math.round(+b.w) || 0, h: Math.round(+b.h) || 0 }); send(res, { ok: true });
+      Object.assign(s, { seen: Date.now(), local: local(req), at: /^(127\.|::1$)/.test(a) ? '' : a, cat: clean(b.cat, 20), mode: clean(b.mode, 10), started: !!b.started, sound: !!b.sound, calm: !!b.calm, hevc: !!b.hevc, w: Math.round(+b.w) || 0, h: Math.round(+b.h) || 0 }); send(res, { ok: true });
     },
     'GET /api/events': (req, res, u) => {
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-store', 'x-accel-buffering': 'no' });
@@ -203,7 +208,7 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
     'GET /api/admin/state': (req, res) => {
       need(req, 'admin'); const { ...config } = store.config;
       send(res, { config, guestPassword: store.auth.guest, items: store.items.map(pub), votes: tally(), join: joinUrl(), addresses: lanAddresses().map((a) => `http://${a}:${realPort}`), wifi: wifi(), saveError: store.saveError || null, phones: [...streams.values()].filter((x) => x === 'phone').length,
-        now: Date.now(), screens: [...screens.values()].filter((s) => connected(s.id) || Date.now() - s.seen < 12 * 36e5).map(({ on, ...s }) => ({ ...s, on: connected(s.id) })), news: { ...news.status, count: news.items.length }, clockSkew: news.clockSkew });
+        now: Date.now(), screens: [...screens.values()].filter((s) => connected(s.id) || Date.now() - s.seen < 12 * 36e5).map(({ on, ...s }) => ({ ...s, on: connected(s.id), wifi: s.local || store.config.wifiScreens.includes(s.id) })), news: { ...news.status, count: news.items.length }, clockSkew: news.clockSkew });
     },
     'POST /api/admin/config': async (req, res) => {
       need(req, 'admin'); const b = await body(req), c = store.config;
@@ -213,6 +218,8 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
       for (const k of ['qrSignsIn', 'moderation', 'news']) if (k in b) c[k] = !!b[k];
       if (b.wifi && typeof b.wifi === 'object') { const v = (x, n) => String(x ?? '').replace(/[\u0000-\u001f\u007f]/g, '').slice(0, n); c.wifi = { ssid: v(b.wifi.ssid, 32).trim(), password: v(b.wifi.password, 63) }; }
       if ('leadMin' in b) c.leadMin = Math.min(60, Math.max(3, Math.round(+b.leadMin) || 10));
+      if ('groupAt' in b) { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(b.groupAt)) throw new Bad('time'); c.groupAt = b.groupAt; }
+      if (b.wifiScreen && typeof b.wifiScreen === 'object') { const id = clean(b.wifiScreen.id, 40); c.wifiScreens = c.wifiScreens.filter((x) => x !== id); if (id && b.wifiScreen.on) c.wifiScreens = [...c.wifiScreens, id].slice(-20); }
       if ('schedule' in b) c.schedule = cleanSchedule(b.schedule);
       if (Array.isArray(b.polls)) c.polls = b.polls.slice(0, 20).map((p) => ({ id: clean(p.id, 20) || crypto.randomUUID().slice(0, 8), q: both(p.q, 120), options: (p.options || []).slice(0, 6).map((o) => ({ id: clean(o?.id, 20) || crypto.randomUUID().slice(0, 8), ...both(o, 50) })).filter((o) => o.en) })).filter((p) => p.q.en && p.options.length > 1);
       if (Array.isArray(b.newsFeeds)) c.newsFeeds = b.newsFeeds.map((s) => clean(s, 400)).filter((s) => /^https?:\/\//.test(s)).slice(0, 12);
@@ -233,10 +240,15 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
     },
     'POST /api/admin/item': async (req, res) => {
       need(req, 'admin'); const b = await body(req);
+      if (Array.isArray(b.ids)) { // approve several: only those the host has seen in the list, and none that were hidden on purpose
+        const l = store.items.filter((x) => !x.ok && !x.hidden && b.ids.includes(x.id)); for (const x of l) { x.ok = true; if (x.kind === 'firework') delete store.held[x.guest]; }
+        store.save(); pushItems(); for (const x of l) if (x.kind !== 'firework') emit('arrived', pub(x)); // the fireworks have had their test shot
+        return send(res, { ok: true, n: l.length });
+      }
       const i = store.items.find((x) => x.id === b.id); if (!i) throw new Bad('not-found', 404);
       if (i.kind === 'firework') { if (b.action === 'show') delete store.held[i.guest]; else store.held[i.guest] = 1; } // or the guest could just send it again
       if (b.action === 'delete') removeItem(b.id);
-      else { const was = i.ok; i.ok = b.action === 'show'; store.save(); pushItems(); if (i.ok && !was) emit('arrived', pub(i)); }
+      else { const was = i.ok; i.ok = b.action === 'show'; i.hidden = !i.ok; store.save(); pushItems(); if (i.ok && !was) emit('arrived', pub(i)); }
       send(res, { ok: true });
     },
     'POST /api/admin/command': async (req, res) => {
@@ -299,7 +311,10 @@ export function createApp({ dataDir = process.env.DATA_DIR || path.join(ROOT, 'd
   server.requestTimeout = 15 * 60e3;
   const beat = setInterval(() => { for (const s of streams.keys()) s.write(': hi\n\n'); }, 20e3);
   const poll = setInterval(() => news.refresh().then(() => emit('news', news.items)).catch(() => {}), 10 * 60e3);
-  server.on('close', () => { clearInterval(beat); clearInterval(poll); clearTimeout(cheerTimer); store.saveNow({ retry: false }); });
+  let told = null; news.onClock = (s) => { if (s !== told) { told = s; emit('clock', s); emit('admin-ping', 1); } };
+  // a clock that is wrong, or not checked yet, is looked at more often, so that the warning goes away soon after it is put right
+  const clock = setInterval(() => { if (news.clockSkew === null || Math.abs(news.clockSkew) > 2) news.checkClock(); }, 60e3);
+  server.on('close', () => { clearInterval(clock); clearInterval(beat); clearInterval(poll); clearTimeout(cheerTimer); store.saveNow({ retry: false }); });
   return { server, store, news, joinUrl, listen: (p = port) => new Promise((ok, no) => { server.once('error', no); server.listen(p, () => { realPort = server.address().port; ok(realPort); }); }), close: () => { for (const s of streams.keys()) s.end(); server.closeAllConnections(); return new Promise((r) => server.close(r)); } };
 }
 
@@ -314,7 +329,7 @@ if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import
     console.log(`\n  ✦ New Year's party is running\n\n  TV screen   http://localhost:${port}/\n  Admin       http://localhost:${port}/admin\n  Guests      ${app.joinUrl().url}\n\n  Guest password   ${app.store.auth.guest}`);
     if (app.store.newAdminPassword) console.log(`  Admin password   ${app.store.newAdminPassword}   (shown once: change it on the admin page)`);
     console.log('\n  Forgot the admin password? Run: node server.js --reset-password\n');
-    app.news.refresh().catch(() => {});
+    app.news.refresh().catch(() => {}); app.news.checkClock();
     if (process.argv.includes('--open')) openKiosk(`http://localhost:${port}/?go=1`, path.join(app.store.dir, 'browser'));
   } catch (e) { console.error(e.code === 'EADDRINUSE' ? `Port ${process.env.PORT || 2027} is already in use. Is the party already running? Try PORT=2028 node server.js` : e); process.exit(2); }
   for (const s of ['SIGINT', 'SIGTERM']) process.on(s, async () => { await app.close(); process.exit(0); });

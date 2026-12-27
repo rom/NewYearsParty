@@ -40,12 +40,24 @@ More screens can show the same party: open the computer's address on them, for e
 
 1. **Run the test.** Press `S` on the screen and choose "Jump to 23:59". You get the last minute, the voice, the declaration and everyone's fireworks. Check the volume on the TV itself.
 2. **Scan the QR code with a phone.** The phone has to be on the same wifi as the computer. If the page does not open, the computer's firewall is probably blocking Node.js, or the wifi is a guest network that keeps devices apart.
-3. **Add your wifi** on the admin page, name and password. The TV then shows a QR code for it next to the one for joining, since phones have to be on the wifi first. Everyone who can see the TV can use it.
+3. **Add your wifi** on the admin page, name and password. A QR code for it is then shown next to the one for joining, since phones have to be on the wifi first. If the show runs on this computer it appears by itself; for a TV with its own browser, press "Show the wifi code on this TV" on the admin page. Nobody else can read the password from the server, but everyone who can see the TV can use the code.
 4. **Set your programme** on the admin page: drinks, dinner, speeches, toast, breakfast. Items marked "Announce" take over the screen with a chime and a voice, ten minutes ahead so that people can get ready ("Dinner in 10 minutes"). You choose how long before. If that moment is a full or half hour, or midnight somewhere in the world, the announcement moves a few minutes earlier, and two announcements never play at the same time.
-5. **Turn off sleep and the screen saver** on the computer.
-6. **Turn on automatic time.** The countdown follows the computer's clock. The admin page warns you if it is wrong.
+5. **Turn off sleep and the screen saver** on the computer. On a Mac, `start.sh` keeps it awake by itself while the server runs. Keep it plugged in and the lid open.
+6. **Turn on automatic time.** The countdown follows the computer's clock. The TV and the admin page warn you if it is wrong.
 
 Tests stop by themselves, and are locked during the last five minutes before the real midnight.
+
+### If phones cannot connect to a Mac
+
+The firewall in macOS allows programs, not ports. If it is on, let Node.js through: choose *Allow* if macOS asks when the server starts, or go to System Settings → Network → Firewall → Options, add `node` and set it to *Allow incoming connections*. "Block all incoming connections" has to be off. The same in Terminal:
+
+```
+FW=/usr/libexec/ApplicationFirewall/socketfilterfw
+sudo $FW --add "$(node -p process.execPath)"
+sudo $FW --unblockapp "$(node -p process.execPath)"
+```
+
+This allows everything that runs with that copy of Node.js. After an update of Node.js you may have to do it again. To take it away, use `--remove` instead of `--add`.
 
 ## On the screen
 
@@ -62,9 +74,9 @@ Settings cover text size, language, sound, seconds per picture and video, where 
 
 When the fireworks on the screen are over, about five minutes past midnight, the evening plays again: the guests' pictures, videos and greetings in the order they came. It is shown once more at 00:40 and 01:40, for those who were outside. "Photo recap" on the admin page or in the settings starts it at any time, and you can turn it off in the settings.
 
-At six minutes past midnight everyone is gathered for a **group photo**, with 3-2-1 on the TV and a QR code for sending the picture. One of you takes it with a phone. You can start it at any time from the admin page or the settings, or turn it off.
+At 00:30 everyone is gathered for a **group photo**, with 3-2-1 on the TV and a QR code for sending the picture. One of you takes it with a phone. Change the time under Programme on the admin page, start it at any time from there or from the settings, or turn it off. Pictures sent during the recap are shown straight after the one on the screen.
 
-The timer and the QR codes move a few pixels every few minutes, so that they do not burn in.
+The timer and the QR codes move a few pixels every few minutes, and the codes in the corner are away one minute in four, so that they do not burn in.
 
 ### Flashing lights
 
@@ -72,7 +84,7 @@ The show warns when it starts, before videos with strong flashing, and five minu
 
 ## Guests: `/join`
 
-Guests sign in with the guest password and can design a firework, send photos and short videos, write a greeting, prediction, resolution or best moment of the year, and vote. The row of emojis on the phone sends hearts, applause and cheers floating up across the TV straight away. Fireworks sent in after midnight go up at once. On the admin page you can put the password in the QR code, so that scanning is enough, and choose to approve everything before it is shown, names on fireworks included. If you hide someone's firework, their next one waits for your approval.
+Guests sign in with the guest password and can design a firework, send photos and short videos, write a greeting, prediction, resolution or best moment of the year, and vote. The row of emojis on the phone sends hearts, applause and cheers floating up across the TV straight away. Fireworks sent in after midnight go up at once. On the admin page you can put the password in the QR code, so that scanning is enough, and choose to approve everything before it is shown. The admin page then counts what is waiting and can approve it all at once. A firework goes off even if you have not got round to it, but without the guest's name. If you hide someone's firework it does not go off, and the name on their next one waits for your approval.
 
 Photos and videos lose their hidden details, such as where they were taken, before they are stored. Files that cannot be read are refused. So are videos in a format the TV cannot show, and the guest is told: iPhones often film in HEVC, which many browsers lack. It is accepted when every connected TV can play it. Anyone who can open the show's address can see what is on the screen, without the password.
 

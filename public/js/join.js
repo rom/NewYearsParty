@@ -22,7 +22,7 @@ function rocket() {
   const again = () => { clearTimeout(wait); wait = setTimeout(fire, 120); }; const fire = () => { if (!sky?.ok) return; sky.launch({ design, x: 0, y: 0.6 }); };
   const up = (k) => (v) => { design = { ...design, [k]: v }; again(); }; const sv = getLang() === 'sv';
   setTimeout(() => { if (!cv.isConnected) return; sky = new Fireworks(cv, { quality: 0.6, max: 6000, calm: calm() }); sky.start(); fire(); sky.timer = setInterval(fire, 4200); }, 30);
-  return h('form', { onsubmit: async (e) => { e.preventDefault(); try { const r = await api('POST', '/api/guest/firework', { ...design, name: mem.name }); await refresh(); toast(t(!r.ok ? (after() ? 'sentWait' : 'loadedWait') : after() ? 'fired' : 'loaded')); draw(); } catch (x) { fail(x); } } },
+  return h('form', { onsubmit: async (e) => { e.preventDefault(); try { const r = await api('POST', '/api/guest/firework', { ...design, name: mem.name }); await refresh(); toast(t(!r.ok ? (after() ? 'firedWait' : 'loadedWait') : after() ? 'fired' : 'loaded')); draw(); } catch (x) { fail(x); } } },
     h('div', h('h1', t('rocketHead')), h('p.hint', t(after() ? 'rocketNow' : 'rocketBody'))), h('div.pad', { onclick: fire }, cv), nameField(),
     choice('', t('shape'), 'shape', SHAPES.map((s) => [s, t(`s_${s}`)]), design.shape, up('shape')),
     choice('', t('colour1'), 'a', Object.entries(COLOURS).map(([k, c]) => [k, (sv ? c.sv : c.en).split(',')[0], c.css]), design.a, up('a')), choice('', t('colour2'), 'b', Object.entries(COLOURS).map(([k, c]) => [k, (sv ? c.sv : c.en).split(',')[0], c.css]), design.b, up('b')),
