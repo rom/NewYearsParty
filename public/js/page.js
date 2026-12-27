@@ -5,7 +5,7 @@ let lang = null; try { lang = localStorage.getItem('nyp-lang'); } catch { /* fin
 lang ||= /^(sv|nb|nn|da)/.test(navigator.language) ? 'sv' : 'en';
 export const getLang = () => lang, t = translator(() => lang), L = (o) => o?.[lang] ?? '';
 export const party = { skew: 0, zone: localZone(), now() { return Date.now() + this.skew; }, get year() { return partyYear(this.now(), this.zone); }, get left() { return midnight(this.zone, this.year) - this.now(); } };
-export function toast(msg, bad) { const e = h(`div${bad ? '.bad' : ''}`, msg); document.querySelector('#live').replaceChildren(e); setTimeout(() => e.remove(), 4500); }
+export function toast(msg, bad, ms = 4500) { const e = h(`div${bad ? '.bad' : ''}`, msg); document.querySelector('#live').replaceChildren(e); setTimeout(() => e.remove(), ms); }
 export function header(title, redraw) {
   const b = h('b'), s = h('span'), f = h('button.flag', { type: 'button', onclick: () => { lang = lang === 'sv' ? 'en' : 'sv'; try { localStorage.setItem('nyp-lang', lang); } catch { /* fine */ } draw(); redraw(); } });
   const tick = () => { const l = party.left; b.textContent = l > 0 ? clockText(l) : t('happyY', { y: party.year }); s.textContent = l > 0 ? t('untilNY', { y: party.year }) : ''; };

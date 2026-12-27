@@ -5,13 +5,13 @@ import { midnight, subsolar } from './time.js';
 const load = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 let zones;
 async function zoneData() {
-  return zones ??= (async () => {
+  return zones ??= (async () => { try {
     const [img, names] = await Promise.all([load('/media/zones.png'), fetch('/media/zones.json').then((r) => r.json())]);
     const c = new OffscreenCanvas(img.width, img.height), x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0);
     const p = x.getImageData(0, 0, img.width, img.height).data, id = new Uint16Array(img.width * img.height);
     for (let i = 0; i < id.length; i++) id[i] = p[i * 4] | (p[i * 4 + 1] << 8);
     return { id, w: img.width, h: img.height, names, sea: names.map((n) => n.startsWith('Etc/')) };
-  })();
+  } catch (e) { zones = null; throw e; } })(); // a failed download is tried again next time
 }
 export class Earth {
   constructor(canvas, { flat = false } = {}) { this.canvas = canvas; this.flat = flat; this.lon = 0; this.lat = 15; this.ok = false; }

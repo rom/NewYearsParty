@@ -6,5 +6,5 @@
   "private": true,
   "license": "GPL-3.0",
   "engines": { "node": ">=20" },
-  "scripts": { "start": "node server.js", "test": "node --test test/" }
+  "scripts": { "start": "node start.js", "test": "node --test" }
 }

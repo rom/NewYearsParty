@@ -36,16 +36,27 @@ export class Fireworks {
       void main(){ gl_Position=vec4(a.x*scale.x, a.y*2.-1.,0,1); gl_PointSize=max(1.5,a.z*px); col=vec4(c.rgb,a.w); }`,
       `in vec4 col; out vec4 o; void main(){ vec2 p=gl_PointCoord*2.-1.; float d=dot(p,p); if(d>1.) discard; float g=col.a>.5? pow(1.-d,2.)*.5 : exp(-d*4.5)-.011; o=vec4(col.rgb*g,1.); }`);
     this.fade = program(gl, QUAD, 'uniform sampler2D t; uniform float k, sub; uniform vec2 drift; in vec2 uv; out vec4 o; void main(){ o=vec4(max(texture(t,uv+drift).rgb*k-sub,0.),1.); }');
-    this.blur = program(gl, QUAD, `uniform sampler2D t; uniform vec2 d; in vec2 uv; out vec4 o;
-      void main(){ vec3 c=texture(t,uv).rgb*.227; c+=(texture(t,uv+d*1.385).rgb+texture(t,uv-d*1.385).rgb)*.316; c+=(texture(t,uv+d*3.23).rgb+texture(t,uv-d*3.23).rgb)*.0703; o=vec4(c,1.); }`);
-    this.out = program(gl, QUAD, `uniform sampler2D t,b1,b2; uniform vec3 flash; uniform float water,time; in vec2 uv; out vec4 o;
-      vec3 S(vec2 p){ return texture(t,p).rgb + texture(b1,p).rgb*.8 + texture(b2,p).rgb*1.2; }
+    // Every pixel within reach is counted: with gaps between them, each spark's glow turns into a grid of copies.
+    const gauss = (sigma, reach) => { // neighbours are read two at a time, from a point between them
+      const w = [...Array(reach + 1).keys()].map((x) => Math.exp(-x * x / (2 * sigma * sigma))), sum = w[0] + 2 * w.slice(1).reduce((a, b) => a + b, 0), f = (x) => x.toFixed(6); let c = `vec3 c=texture(t,uv).rgb*${f(w[0] / sum)};`;
+      for (let x = 1; x < reach; x += 2) { const two = w[x] + w[x + 1], at = f(x + w[x + 1] / two); c += `c+=(texture(t,uv+d*${at}).rgb+texture(t,uv-d*${at}).rgb)*${f(two / sum)};`; }
+      return program(gl, QUAD, `uniform sampler2D t; uniform vec2 d; in vec2 uv; out vec4 o; void main(){ ${c} o=vec4(c,1.); }`);
+    };
+    this.near = gauss(1.8, 4); this.wide = gauss(4, 12);
+    this.half = program(gl, QUAD, 'uniform sampler2D t; uniform vec2 d; in vec2 uv; out vec4 o; void main(){ o=vec4((texture(t,uv+d).rgb+texture(t,uv-d).rgb+texture(t,uv+vec2(d.x,-d.y)).rgb+texture(t,uv+vec2(-d.x,d.y)).rgb)*.25,1.); }');
+    // The glow is worked out on small pictures. Enlarged the plain way their pixels show as a grid, so they are enlarged along a smooth curve instead.
+    const smooth = `vec3 soft(sampler2D s, vec2 p){ vec2 z=vec2(textureSize(s,0)), q=p*z-.5, f=fract(q), i=q-f; vec2 a=(1.-f)*(1.-f)*(1.-f)/6., b=(4.-6.*f*f+3.*f*f*f)/6., d=f*f*f/6., c=1.-a-b-d, g0=a+b, g1=c+d, h0=(i-.5+b/g0)/z, h1=(i+1.5+d/g1)/z;
+      return (texture(s,h0).rgb*g0.x+texture(s,vec2(h1.x,h0.y)).rgb*g1.x)*g0.y+(texture(s,vec2(h0.x,h1.y)).rgb*g0.x+texture(s,h1).rgb*g1.x)*g1.y; }`;
+    this.join = program(gl, QUAD, `uniform sampler2D b1,b2; in vec2 uv; out vec4 o; ${smooth} void main(){ o=vec4(texture(b1,uv).rgb*.8+soft(b2,uv)*1.2,1.); }`);
+    this.out = program(gl, QUAD, `uniform sampler2D t,b1; uniform vec3 flash; uniform float water,time; in vec2 uv; out vec4 o;
+      ${smooth}
+      vec3 S(vec2 p){ return texture(t,p).rgb + texture(b1,p).rgb; }
       void main(){ vec3 c;
         if(uv.y<water){ float d=(water-uv.y)/water; vec2 p=vec2(uv.x, water+(water-uv.y)*2.6);
           float w=sin(uv.y*420./(1.+d*2.)+time*1.7+sin(uv.x*30.+time)*1.5)*.5+sin(uv.y*170.-time*1.1+uv.x*55.)*.5;
           p.x+=w*.006*(1.+d*4.); p.y+=w*.01; vec3 r=S(p)*.4+S(p+vec2(0,.05))*.16+S(p+vec2(0,.11))*.1; c=r*(.75+.35*w)*(1.-d*.35)+flash*.05*(1.-d); }
-        else { float h=(uv.y-water)/(1.-water); c=S(uv)+flash*.055*(1.-h*.7); }
-        c=1.-exp(-c*1.25); c=pow(c,vec3(.88)); float a=max(c.r,max(c.g,c.b)); o=vec4(c,a); }`);
+        else { float h=(uv.y-water)/(1.-water); c=texture(t,uv).rgb+soft(b1,uv)+flash*.055*(1.-h*.7); }
+        c=1.-exp(-c*1.25); c=pow(c,vec3(.88)); c=max(c+(fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))-.5)/255.,0.); float a=max(c.r,max(c.g,c.b)); o=vec4(c,a); }`);
     this.vbo = gl.createBuffer(); this.vao = gl.createVertexArray(); this.empty = gl.createVertexArray();
     this.buf = new Float32Array(this.max * 8 * 3); // room for in-between points on slow screens
     gl.bindVertexArray(this.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo); gl.bufferData(gl.ARRAY_BUFFER, this.buf.byteLength, gl.DYNAMIC_DRAW);
@@ -150,9 +161,11 @@ export class Fireworks {
     gl.useProgram(this.pt.p); gl.bindVertexArray(this.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.vbo); gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf, 0, n * 8);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE); gl.uniform2f(this.pt.u('scale'), 2 / this.aspect, 1); gl.uniform1f(this.pt.u('px'), this.h);
     if (n) gl.drawArrays(gl.POINTS, 0, n); gl.disable(gl.BLEND);
-    const B2 = (src, dst, x, y) => { Q(dst, this.blur); T(0, src.t, this.blur, 't'); gl.uniform2f(this.blur.u('d'), x / dst.w, y / dst.h); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-    B2(B, C, 1, 0); B2(C, D, 0, 1); B2(D, E, 1.5, 0); B2(E, F, 0, 1.5); B2(F, E, 2.5, 0); B2(E, F, 0, 2.5);
-    Q(null, this.out); T(0, B.t, this.out, 't'); T(1, D.t, this.out, 'b1'); T(2, F.t, this.out, 'b2'); gl.uniform3fv(this.out.u('flash'), this.flash); gl.uniform1f(this.out.u('water'), this.water || 0); gl.uniform1f(this.out.u('time'), time); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    const run = (prog, src, dst, x, y) => { Q(dst, prog); T(0, src.t, prog, 't'); gl.uniform2f(prog.u('d'), x / src.w, y / src.h); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    run(this.half, B, D, 1, 1); run(this.near, D, C, 1, 0); run(this.near, C, D, 0, 1);
+    run(this.half, D, F, 0.75, 0.75); run(this.wide, F, E, 1, 0); run(this.wide, E, F, 0, 1);
+    Q(C, this.join); T(0, D.t, this.join, 'b1'); T(1, F.t, this.join, 'b2'); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    Q(null, this.out); T(0, B.t, this.out, 't'); T(1, C.t, this.out, 'b1'); gl.uniform3fv(this.out.u('flash'), this.flash); gl.uniform1f(this.out.u('water'), this.water || 0); gl.uniform1f(this.out.u('time'), time); gl.drawArrays(gl.TRIANGLES, 0, 3);
     this.bufs[0] = B; this.bufs[1] = A;
   }
   get idle() { return !this.n && !this.queue.length; }

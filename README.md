@@ -14,9 +14,9 @@ On the computer connected to the TV:
 |---|---|
 | Windows | double-click `start.bat` |
 | Mac, Linux | `./start.sh` |
-| Any other way | `node server.js`, then open `http://localhost:2027/` |
+| Any other way | `node start.js`, then open `http://localhost:2027/` |
 
-The window prints the **guest password** and, the first time, the **admin password**. The start scripts open the show full screen in Chrome, Edge or Chromium with sound allowed. In any other browser, click once so that the browser lets the sound through.
+The window prints the **guest password** and, the first time, the **admin password**. The start scripts open the show full screen in Chrome, Edge or Chromium with sound allowed. In any other browser, click once so that the browser lets the sound through. If the server ever stops by accident it is started again within seconds, and the screens reconnect by themselves. `Ctrl+C` stops it for real.
 
 More screens can show the same party: open the computer's address on them, for example `http://192.168.1.20:2027/`.
 
@@ -24,9 +24,10 @@ More screens can show the same party: open the computer's address on them, for e
 
 1. **Run the test.** Press `S` on the screen and choose "Jump to 23:59". You get the last minute, the voice, the declaration and everyone's fireworks. Check the volume on the TV itself.
 2. **Scan the QR code with a phone.** The phone has to be on the same wifi as the computer. If the page does not open, the computer's firewall is probably blocking Node.js, or the wifi is a guest network that keeps devices apart.
-3. **Set your programme** on the admin page: drinks, dinner, speeches, toast, breakfast. Items marked "Announce" take over the screen with a chime and a voice, ten minutes ahead so that people can get ready ("Dinner in 10 minutes"). You choose how long before. If that moment is a full or half hour, or midnight somewhere in the world, the announcement moves a few minutes earlier, and two announcements never play at the same time.
-4. **Turn off sleep and the screen saver** on the computer.
-5. **Turn on automatic time.** The countdown follows the computer's clock. The admin page warns you if it is wrong.
+3. **Add your wifi** on the admin page, name and password. The TV then shows a QR code for it next to the one for joining, since phones have to be on the wifi first. Everyone who can see the TV can use it. It is never shown when guests join over an address on the internet.
+4. **Set your programme** on the admin page: drinks, dinner, speeches, toast, breakfast. Items marked "Announce" take over the screen with a chime and a voice, ten minutes ahead so that people can get ready ("Dinner in 10 minutes"). You choose how long before. If that moment is a full or half hour, or midnight somewhere in the world, the announcement moves a few minutes earlier, and two announcements never play at the same time.
+5. **Turn off sleep and the screen saver** on the computer.
+6. **Turn on automatic time.** The countdown follows the computer's clock. The admin page warns you if it is wrong.
 
 Tests stop by themselves, and are locked during the last five minutes before the real midnight.
 
@@ -45,19 +46,25 @@ Settings cover text size, language, sound, seconds per picture and video, where 
 
 When the fireworks on the screen are over, about five minutes past midnight, the evening plays again: the guests' pictures, videos and greetings in the order they came. It is shown once more at 00:40 and 01:40, for those who were outside. "Photo recap" on the admin page or in the settings starts it at any time, and you can turn it off in the settings.
 
+At six minutes past midnight everyone is gathered for a **group photo**, with 3-2-1 on the TV and a QR code for sending the picture. One of you takes it with a phone. You can start it at any time from the admin page or the settings, or turn it off.
+
+The timer and the QR codes move a few pixels every few minutes, so that they do not burn in.
+
 ### Flashing lights
 
-The show warns when it starts, before videos with strong flashing, and five minutes and one minute before midnight. **Calmer mode** in the settings gives softer fireworks, one at a time, and leaves those videos out. Set it for every screen on the admin page. Videos from guests, and ones you add yourself, are not checked: write `{"flash": true}` in `my video.mp4.json` next to a video to mark it.
+The show warns when it starts, before videos with strong flashing, and five minutes and one minute before midnight. **Calmer mode** in the settings gives softer fireworks, one at a time, and leaves those videos out. Set it for every screen on the admin page; a TV that is off or offline at that moment picks it up when it comes back. Videos from guests, and ones you add yourself, are not checked: write `{"flash": true}` in `my video.mp4.json` next to a video to mark it.
 
 ## Guests: `/join`
 
-Guests sign in with the guest password and can design a firework, send photos and short videos, write a greeting, prediction, resolution or best moment of the year, and vote. The row of emojis on the phone sends hearts, applause and cheers floating up across the TV straight away. Fireworks sent in after midnight go up at once. On the admin page you can put the password in the QR code, so that scanning is enough, and choose to approve everything before it is shown.
+Guests sign in with the guest password and can design a firework, send photos and short videos, write a greeting, prediction, resolution or best moment of the year, and vote. The row of emojis on the phone sends hearts, applause and cheers floating up across the TV straight away. Fireworks sent in after midnight go up at once. On the admin page you can put the password in the QR code, so that scanning is enough, and choose to approve everything before it is shown, names on fireworks included. If you hide someone's firework, their next one waits for your approval.
 
-Photos and videos lose their hidden details, such as where they were taken, before they are stored. Files that cannot be read are refused. Anyone who can open the show's address can see what is on the screen, without the password.
+Photos and videos lose their hidden details, such as where they were taken, before they are stored. Files that cannot be read are refused. So are videos in a format the TV cannot show, and the guest is told: iPhones often film in HEVC, which many browsers lack. It is accepted when every connected TV can play it. Anyone who can open the show's address can see what is on the screen, without the password.
 
 ## Admin: `/admin`
 
-Remote control for all screens, the programme, guest content, passwords, votes, settings for every screen, news feeds, and your own voice recording for the countdown.
+Which TVs are connected and what they show, remote control for all screens, the programme, guest content, passwords, votes, settings for every screen, news feeds, and your own voice recording for the countdown.
+
+**Download everything** gives you one zip with all photos, videos and greetings.
 
 Forgot the password? Run `node server.js --reset-password` while the server is stopped.
 
@@ -77,7 +84,7 @@ If the server asks for a pause, the script waits. You can stop it and run it aga
 
 ## Good to know
 
-- Everything your party creates is stored in `data/`, which git ignores. Delete that folder to start over.
+- Everything your party creates is stored in `data/`, which git ignores. To start over, stop the server and delete `data/party.json`, `data/party.json.bak` and the folder `data/uploads/`. Keep `data/extra/`: your own pictures and videos are there.
 - The show works without internet, apart from the news.
 - It is made for a home network and has no encryption. If guests should join over mobile data, put a tunnel with https in front and enter its address under "Address in the QR code".
 - The news comes from public RSS feeds. Google's feed is meant for personal, non-commercial use; replace it on the admin page if you show this in public.

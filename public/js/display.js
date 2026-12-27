@@ -7,6 +7,7 @@ import { FACTS } from './facts.js';
 import { Fireworks, COLOURS, randomDesign, SHAPES } from './fireworks.js';
 import { Earth } from './earth.js';
 import { Sound } from './audio.js';
+import { playsHevc } from './codec.js';
 import { localZone, partyYear, midnight, eventTime, split, clockText, pad, wave, heads } from './time.js';
 import qrcode from './qrcode.js';
 
@@ -34,7 +35,7 @@ function jump(seconds, as = 'test') {
   if (as === 'test') modeEnds = real() + seconds * 1000 + 5 * 60e3;
 }
 function setMode(m) { mode = m; hud(); }
-function live() { const was = mode; shift = 0; last = now(); lastSec = null; modeEnds = 0; demoRun++; stopShow(); recap = null; setMode('live'); retime(); if (was !== 'live') advance(); }
+function live() { if (mode === 'live') return; shift = 0; last = now(); lastSec = null; modeEnds = 0; demoRun++; stopShow(); recap = null; setMode('live'); retime(); advance(); }
 
 // ---------- content ----------
 const demoGuests = () => [
@@ -57,7 +58,7 @@ const title = (s) => s.title || t(s.type);
 const listNames = (a) => (a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} ${t('and')} ${a.at(-1)}`);
 
 const SOURCES = {
-  l_map: () => ['map'], l_globe: () => (earth.failed ? [] : ['globe']), l_places: () => past().flatMap((w) => w.places).map((p) => p.id), l_facts: () => FACTS.map((f) => f.id), l_news: () => (CFG.news !== false && news.length ? ['news'] : []),
+  l_map: () => (earth.ready ? ['map'] : []), l_globe: () => (earth.ready ? ['globe'] : []), l_places: () => past().flatMap((w) => w.places).map((p) => p.id), l_facts: () => FACTS.map((f) => f.id), l_news: () => (CFG.news !== false && news.length ? ['news'] : []),
   l_fireworks: () => (sky.ok ? ['photo', 'lake'] : []), l_count: () => (now() < TARGET ? ['count'] : []), l_schedule: () => (CFG.schedule.length ? ['schedule'] : []), l_join: () => ['join'],
   g_photos: () => guests().filter((i) => i.kind === 'photo' || i.kind === 'video').map((i) => i.id), g_words: () => guests().filter((i) => ['greeting', 'prediction', 'resolution', 'memory'].includes(i.kind)).map((i) => i.id), g_polls: pollsNow,
 };
@@ -76,8 +77,9 @@ const film = (src, loop) => new Promise((ok, no) => {
 });
 async function backed(cls, pic, sec, ...kids) { const e = h(`div.slide.big-text${cls}`); if (pic) try { e.append(await img(src(pic), sec)); } catch { /* text works without it */ } e.append(h('div.shade.all'), ...kids.filter(Boolean)); const c = credit(pic); if (c) e.append(c); return e; }
 
-const earth = { failed: false, canvas: null, e: null, year: 0, reset() { this.e?.destroy(); this.e = null; this.year = 0; },
-  async get(flat) { if (this.failed) throw new Error('earth'); if (!this.e || !this.e.ok || this.e.gl.isContextLost()) { this.canvas = h('canvas'); this.e = new Earth(this.canvas); try { await this.e.init(YEAR); this.year = YEAR; } catch (x) { this.failed = true; throw x; } } this.e.flat = flat; return this.e; } };
+const earth = { fails: 0, retry: 0, get ready() { return Date.now() >= this.retry; }, canvas: null, e: null, year: 0, reset() { this.e?.destroy(); this.e = null; this.year = 0; },
+  async get(flat) { if (!this.e || !this.e.ok || this.e.gl.isContextLost()) { this.reset(); this.canvas = h('canvas'); this.e = new Earth(this.canvas); try { await this.e.init(YEAR); this.year = YEAR; this.fails = 0; } catch (x) { this.reset(); this.retry = Date.now() + Math.min(10, 0.5 * 2 ** this.fails++) * 60e3; throw x; } } // a moment without the server must not cost the map the whole evening
+    this.e.flat = flat; return this.e; } };
 async function earthSlide(flat, sec) {
   const e = await earth.get(flat), el = h(`div.slide.earth${flat ? '.flat' : ''}`), pins = h('div.pins'), info = h('div.text'); el.append(earth.canvas, pins);
   const marks = PLACES.map((p) => { const n = h('div.pin'); pins.append(n); return { p, n, at: midnight(p.tz, YEAR) }; });
@@ -119,8 +121,8 @@ const RENDER = {
     e.append(h('div.shade.all'), text(id === 'open' ? [kind(L(CFG.title) || t('tonight'), 'g'), h('h2', t('recapHead')), h('p', listNames(sum))] : [h('h2', t('recapEnd')), now() >= TARGET && h('div.hi', t('happyY', { y: YEAR }))].filter(Boolean))); return e;
   },
   async poll(id, sec) {
-    const p = CFG.polls.find((x) => x.id === id), CS = ['--flare', '--red', '--blue', '--green', '--violet', '--dim'], box = h('div.bars'), n = h('p');
-    const fill = () => { const v = votes[id] || [], sum = v.reduce((a, b) => a + b, 0); box.replaceChildren(...p.options.map((o, i) => h('div', { style: { '--v': `${sum ? (v[i] || 0) / sum * 100 : 0}%`, '--c': `var(${CS[i]})` } }, h('span', L(o)), h('b', v[i] || 0), h('i')))); n.textContent = sum === 1 ? t('vote1') : sum ? t('votes', { n: sum }) : t('noVotes'); }; fill();
+    let p = CFG.polls.find((x) => x.id === id); const CS = ['--flare', '--red', '--blue', '--green', '--violet', '--dim'], box = h('div.bars'), n = h('p');
+    const fill = () => { p = CFG.polls.find((x) => x.id === id) || p; const v = votes[id] || [], sum = v.reduce((a, b) => a + b, 0); box.replaceChildren(...p.options.map((o, i) => h('div', { style: { '--v': `${sum ? (v[i] || 0) / sum * 100 : 0}%`, '--c': `var(${CS[i]})` } }, h('span', L(o)), h('b', v[i] || 0), h('i')))); n.textContent = sum === 1 ? t('vote1') : sum ? t('votes', { n: sum }) : t('noVotes'); }; fill();
     const e = await backed('', picFor('people') || anyPic(), sec, text(kind(t('poll'), 'g'), h('h2', { style: { 'font-size': 'calc(4.2*var(--u))' } }, L(p.q)), box, n)); e.votes = fill; return e;
   },
   news: async (_, sec) => { const top = newsNow(), k = Math.floor(Math.random() * Math.max(1, top.length - 3)); return backed('.news', picFor('newyork', 'sydney', 'london') || anyPic(), sec, text(kind(t('news'), 'l'), h('ul.list', top.slice(k, k + 4).map((n) => h('li', n.title, h('small', `${n.source}, ${hhmm(n.when)}`)))))); },
@@ -129,18 +131,18 @@ const RENDER = {
     return backed('', picFor('table', 'champagne') || anyPic(), sec, text(kind(L(CFG.title) || t('programme'), 'l'), h('h2', { style: { 'font-size': 'calc(4.4*var(--u))' } }, nx ? `${t('next')}: ${title(nx)} ${t('at', { t: hhmm(nx.at) })}` : t('happyY', { y: YEAR })), h('ul.list', s.slice(from, from + 6).map((x) => h('li', { className: x === nx ? 'on' : x.at < now() ? 'past' : '' }, h('span.when', hhmm(x.at)), h('span', title(x), h('small', [x.day === 'day' && x.time > '04' ? t('tomorrow') : '', x.note].filter(Boolean).join('. '))))))));
   },
   async join(_, sec) {
-    const n = rockets().length, up = now() >= TARGET, e = await backed('.join', picFor('fireworks'), sec, text(kind(t('joinShort'), 'g'), h('h2', t('joinHead')), h('p', t(up ? 'joinAfter' : 'joinBody')), h('p.addr', CFG.join.url.replace(/^https?:\/\//, '')), !CFG.join.qr.includes('#') && h('p', t('joinPw')), n > 0 && h('p.hi', t(up ? (n === 1 ? 'rocketUp1' : 'rocketsUp') : n === 1 ? 'rocket1' : 'rockets', { n })))); e.append(h('div.qr', { svg: qr(CFG.join.qr) })); return e;
+    const n = rockets().length, up = now() >= TARGET, e = await backed('.join', picFor('fireworks'), sec, text(kind(t('joinShort'), 'g'), h('h2', t('joinHead')), h('p', t(up ? 'joinAfter' : 'joinBody')), h('p.addr', CFG.join.url.replace(/^https?:\/\//, '')), !CFG.join.qr.includes('#') && h('p', t('joinPw')), n > 0 && h('p.hi', t(up ? (n === 1 ? 'rocketUp1' : 'rocketsUp') : n === 1 ? 'rocket1' : 'rockets', { n })))); const W = CFG.wifi; e.append(W ? h('div.qrs', h('div', h('div.qr', { svg: qr(W.qr) }), h('p', t('wifiStep', { s: W.ssid }))), h('div', h('div.qr', { svg: qr(CFG.join.qr) }), h('p', t('joinStep')))) : h('div.qr', { svg: qr(CFG.join.qr) })); return e;
   },
   async count(_, sec) { const m = picFor('midnight', 'fireworks'), c = h('h2'), e = h('div.slide.bigclock'); if (m) e.append(await img(src(m), sec)); const f = () => { const d = split(TARGET - now()); c.textContent = `${d.d ? `${d.d}:` : ''}${pad(d.h)}:${pad(d.m)}:${pad(d.s)}`; }; f(); const i = setInterval(f, 100); e.leave = () => clearInterval(i); e.append(h('div.shade'), text(h('div.hi', t('liveCount')), c)); return e; },
   async fireworks(id, sec) {
     const m = id === 'photo' && picFor('midnight'), e = h(`div.slide${m ? '' : '.lake'}`); if (m) { e.append(await img(src(m), sec, true)); const c = credit(m); if (c) e.append(c); }
-    e.enter = () => { sky.water = m ? 0 : 0.26; volley(1250, () => { return {}; }); }; e.leave = () => { if (!showing) { quiet(); setTimeout(() => { if (!live_) sky.water = 0; }, 3500); } }; return e;
+    e.enter = e.resume = () => { sky.water = m ? 0 : 0.26; volley(1250); }; e.leave = () => { if (!showing && !overUntil) { quiet(); setTimeout(() => { if (!live_) sky.water = 0; }, 3500); } }; return e;
   },
   async media(id, sec, cat) {
     const m = [...media, ...extra].find((x) => x.id === id), e = h('div.slide'), loop = ['v_fire', 'v_snow'].includes(cat) || (S.mode === 'one' && itemsOf(cat).length === 1);
     if (m.type === 'video') {
       e.video = await film(src(m), loop); e.append(e.video);
-      if (m.flash) { const v = e.video, w = h('div.warn', h('h2', t('flashNext')), h('p', t('flashHow'))); v.pause(); v.currentTime = 0; e.append(w); e.extra = 4; let i; e.enter = () => { i = setTimeout(() => { w.remove(); if (e === cur && !showing) v.play().catch(() => {}); }, 4000); }; e.leave = () => clearTimeout(i); } // time to look away
+      if (m.flash) { const v = e.video, w = h('div.warn', h('h2', t('flashNext')), h('p', t('flashHow'))); v.pause(); v.currentTime = 0; e.append(w); e.extra = 4; let i; e.enter = () => { v.pause(); i = setTimeout(() => { w.remove(); if (e === cur && !showing) v.play().catch(() => {}); }, 4000); }; e.leave = e.pause = () => clearTimeout(i); e.resume = () => { if (w.isConnected) e.enter(); }; } // time to look away
     } else e.append(await img(src(m), sec));
     if (S.captions && cat !== 'v_fire' && L(m)) { e.append(h('div.shade'), text(kind(cat === 'p_year' ? t('highlight', { y: m.year || YEAR - 1 }) : t(cat), cat), h('h2', L(m)), m.sub && h('p', L(m.sub)))); } const c = credit(m); if (c) e.append(c); return e;
   },
@@ -155,25 +157,31 @@ function fit(el, over) {
   T.style.top = `${top}px`; T.style.bottom = `${low}px`; let f = 1; const tall = () => { T.style.setProperty('--fit', f); const k = [...T.children].map((n) => n.getBoundingClientRect()); return Math.max(...k.map((b) => b.bottom)) - Math.min(...k.map((b) => b.top)); };
   while (tall() > H - top - low && f > 0.35) f -= 0.05;
 }
-const prog = new Programme(); let cur = null, turn = 0, nextTimer;
+const prog = new Programme(); let cur = null, turn = 0, nextTimer, nextAt = 0, held = null;
+const nextIn = (ms) => { clearTimeout(nextTimer); nextAt = Date.now() + ms; nextTimer = setTimeout(() => advance(), ms); };
+/** While an announcement covers the screen the slide behind it stands still, and gets the rest of its time afterwards. */
+function hold() { if (held) return; held = { left: Math.max(0, nextAt - Date.now()), skip: false }; clearTimeout(nextTimer); quiet(); sky.water = 0; cur?.pause?.(); cur?.video?.pause(); }
+function release() {
+  if (!held) return; const { left, skip } = held; held = null; if (skip || !cur) { advance(); return; }
+  if (cur.video) { cur.video.muted = !(sound.on && S.videoVol > 0); cur.video.play().catch(() => {}); } (cur.fresh ? cur.enter : cur.resume)?.(); cur.fresh = false; nextIn(Math.max(left, 3000));
+}
 const secFor = (c, video) => (c === 'g_recap' ? (mode === 'demo' ? 4 : video ? 20 : 8) : mode === 'demo' ? 8 : video ? S.videoSec : c[0] === 'p' || c === 'g_photos' ? S.photoSec : S.infoSec);
 async function showItem(pick, tries = 0) {
-  const my = ++turn; clearTimeout(nextTimer); nextTimer = setTimeout(() => advance(), 25000); // whatever goes wrong, the show moves on
+  const my = ++turn; nextIn(25000); // whatever goes wrong, the show moves on
   try {
     const isVid = [...media, ...extra].find((m) => m.id === pick.id)?.type === 'video' || guests().find((g) => g.id === pick.id)?.kind === 'video', sec = secFor(pick.cat, isVid);
     const el = await (HOW[pick.cat] || RENDER.media)(pick.id, sec, pick.cat); if (my !== turn) { drop(el, 0); return; }
-    el.pick = pick; body.dataset.cat = pick.cat; $('#stage').append(el); fit(el); void el.offsetWidth; el.classList.add('in'); const old = cur; cur = el; el.enter?.(); if (old) { old.classList.add('out'); old.leave?.(); drop(old, 1800); }
+    el.pick = pick; body.dataset.cat = pick.cat; $('#stage').append(el); fit(el); void el.offsetWidth; el.classList.add('in'); const old = cur; cur = el; if (old) { old.classList.add('out'); old.leave?.(); drop(old, 1800); } if (!overUntil) el.enter?.(); // in this order: leaving stops the fireworks that entering starts
     if (el.video && !el.video.loop) el.video.onended = () => { if (cur === el) advance(); };
-    clearTimeout(nextTimer); nextTimer = setTimeout(() => advance(), (sec + (el.extra || 0)) * 1000);
+    nextIn((sec + (el.extra || 0)) * 1000); if (overUntil) { clearTimeout(nextTimer); el.video?.pause(); el.fresh = true; held = { left: nextAt - Date.now(), skip: false }; } report();
   } catch (err) {
-    if (my !== turn) return; console.warn('skipped', pick, err.message); bad.add(pick.id); setTimeout(() => bad.delete(pick.id), 10 * 60e3); if (tries < 6) return advance(tries + 1);
+    if (my !== turn) return; console.warn('skipped', pick, err.message); if (!['map', 'globe'].includes(pick.id)) { bad.add(pick.id); setTimeout(() => bad.delete(pick.id), 10 * 60e3); } if (tries < 6) return advance(tries + 1);
   }
 }
 function drop(el, ms) { const v = el.video, end = () => { if (v) { v.pause(); v.removeAttribute('src'); v.load(); } el.remove(); }; if (v && ms) { const s = v.volume; let n = 10; const i = setInterval(() => { v.volume = Math.max(0, s * --n / 10); if (!n) clearInterval(i); }, ms / 12); } if (!ms) el.leave?.(); setTimeout(end, ms); }
 function advance(tries = 0) {
-  if (showing) return;
-  if (recap) { // wait behind an announcement, so that nobody's picture is missed
-    if (overUntil) { clearTimeout(nextTimer); nextTimer = setTimeout(() => advance(), 1000); return; }
+  if (showing) return; if (held) { held.skip = true; return; }
+  if (recap) {
     let x; while ((x = recap.shift()) && !['open', 'close'].includes(x) && !guests().some((g) => g.id === x)); if (x) { showItem({ cat: 'g_recap', id: x }, tries); return; }
     recap = null; if (mode === 'demo') { demoStep(); return; }
   }
@@ -202,12 +210,14 @@ function hud() {
   const z = Object.fromEntries(['tl', 'tm', 'tr', 'bl', 'bm', 'br'].map((k) => [k, []]));
   z.tr.push(h('button.flag', { svg: FLAGS[S.lang], title: S.lang === 'sv' ? 'Switch to English' : 'Byt till svenska', 'aria-label': S.lang === 'sv' ? 'Switch to English' : 'Byt till svenska', onclick: () => change({ lang: S.lang === 'sv' ? 'en' : 'sv' }, true) }));
   timerB = h('b'); timerS = h('span'); if (S.timer) z[S.timerPos].push(h('div.timer', timerB, timerS));
-  if (S.qr) z[S.timerPos === 'br' ? 'tr' : 'br'].push(h('div.miniqr.qr', { svg: qr(CFG.join.qr) }, t('joinShort')));
+  if (S.qr) z[S.timerPos === 'br' ? 'tr' : 'br'].push(h('div.minis', CFG.wifi && h('div.miniqr.qr', { svg: qr(CFG.wifi.qr) }, `1. ${t('wifiShort')}`), h('div.miniqr.qr', { svg: qr(CFG.join.qr) }, `${CFG.wifi ? '2. ' : ''}${t('joinShort')}`)));
   if (mode !== 'live') z.tm.unshift(h('div.chip.mode', t(mode), h('button', { onclick: live }, t('back'))));
   if (note) z.tm.push(h('div.chip.note', note)); if (!online) z.tm.push(h('div.chip', t('offline'))); if (begun && !sound.on && (S.voiceVol || S.fxVol)) z.tm.push(h('div.chip', t('soundOff')));
   z.tr.push(h('div.tools', h('button.btn', { onclick: openSettings }, t('settings')), h('button.btn', { onclick: full }, t('fullscreen'))));
   for (const [k, v] of Object.entries(z)) $(`#hud .${k}`).replaceChildren(...v); tickHud(); fit(cur);
 }
+/** The timer and the codes stand still all day: move them a few pixels now and then, so that they do not burn in. */
+let spot = 0; function drift() { const a = ++spot * 2.4, r = 0.2 + 0.25 * (spot % 3) / 2; $('#hud').style.translate = `${(Math.cos(a) * r).toFixed(3)}vw ${(Math.sin(a) * r).toFixed(3)}vw`; }
 function tickHud() { if (!timerB) return; const r = TARGET - now(); if (r > 0) { timerB.textContent = clockText(r); timerS.textContent = t('untilNY', { y: YEAR }); } else { timerB.textContent = t('happyY', { y: YEAR }); timerS.textContent = hhmm(now()); } }
 
 // ---------- the big moments ----------
@@ -217,18 +227,18 @@ let showing = null, showRun = 0, overTimer, overUntil = 0, begun = false;
 let midPic = null; // fetched early, so that midnight does not depend on the network
 function readyMidnight() { midPic = picFor('midnight', 'fireworks'); if (midPic) (readyMidnight.keep = new Image()).src = src(midPic); }
 async function backdrop(on) { const b = $('#backdrop'); if (!on) { b.classList.remove('in'); return; } const m = midPic; if (m) try { const i = await img(src(m), 300); b.replaceChildren(i); } catch { b.replaceChildren(); } b.classList.add('in'); }
-function stopShow() { showRun++; const was = showing; showing = null; quiet(); sky.clear(); sky.water = 0; $('#big').className = ''; $('#big').replaceChildren(); $('#names').replaceChildren(); $('#over').classList.remove('in'); overUntil = 0; body.classList.remove('solo'); waiting = []; late_ = []; clearTimeout(overTimer); sound.hush(); backdrop(false); return was; }
+function stopShow() { showRun++; const was = showing; showing = null; quiet(); sky.clear(); sky.water = 0; $('#big').className = ''; $('#big').replaceChildren(); $('#names').replaceChildren(); $('#over').classList.remove('in'); overUntil = 0; held = null; body.classList.remove('solo'); waiting = []; late_ = []; clearTimeout(overTimer); sound.hush(); backdrop(false); return was; }
 function second(n) { // n = whole seconds left
   if ((n === 300 || n === 60) && !S.calm) tell(`${t('flashMidnight')}. ${t('flashHow')}`, n === 60 ? 25 : 40);
   if (n === 60 && n !== lastSec) sound.say(`/audio/${S.lang}/minute.mp3`);
   if (n > 15 || n < 1) return;
-  if (showing !== 'count') { stopShow(); showing = 'count'; clearTimeout(nextTimer); turn++; cur?.video?.pause(); body.classList.add('solo'); backdrop(true); $('#big').className = 'in'; }
+  if (showing !== 'count') { stopShow(); showing = 'count'; clearTimeout(nextTimer); turn++; cur?.pause?.(); cur?.video?.pause(); body.classList.add('solo'); backdrop(true); $('#big').className = 'in'; }
   $('#big').replaceChildren(h('div.num', n)); const s = 0.3 * sky.aspect, c = COLOURS[n <= 3 ? 'strontium' : n <= 6 ? 'calcium' : 'charcoal'].rgb; sky.sparks(-s, 0.5, 70, c, 0.7); sky.sparks(s, 0.5, 70, c, 0.7);
   if (n <= 10) { const own = CFG.voice?.countdown; if (own) { if (n === 10 || (lastSec === null || lastSec > 10)) sound.say(own, { offset: 10 - n }); } else sound.say(`/audio/${S.lang}/${n}.mp3`, { late: 0.35 }); } else sound.tick(n);
 }
 function midnightShow({ late = 0 } = {}) {
   stopShow(); showing = 'midnight'; const my = ++showRun, go = (s, f) => setTimeout(() => { if (my === showRun) f(); }, Math.max(0, s - late) * 1000), after = (s, f) => { if (s >= late) go(s, f); };
-  clearTimeout(nextTimer); turn++; cur?.video?.pause(); body.classList.add('solo'); backdrop(true); const big = $('#big');
+  clearTimeout(nextTimer); turn++; cur?.pause?.(); cur?.video?.pause(); body.classList.add('solo'); backdrop(true); const big = $('#big');
   if (late < 12) { big.className = 'in'; big.replaceChildren(h('div.num.year', String(YEAR), h('small', t('happy')))); sound.say(CFG.voice?.declare || `/audio/${S.lang}/happy.mp3`); sound.cheer(10); }
   const own = shuffle(rockets()), W = sky.aspect, demo = mode === 'demo', end = demo ? 32 : 300;
   after(0, () => { for (let i = 0; i < 9; i++) sky.launch({ x: (i / 8 - 0.5) * W * 0.86, y: 0.62 + 0.2 * Math.abs(Math.sin(i * 1.7)), delay: Math.abs(i - 4) * 0.12 }); });
@@ -248,8 +258,8 @@ function nextInLine() {
   while (waiting.length && !overUntil) { const x = waiting.shift(); if (now() <= x.until) x.run(); }
   if (!overUntil && late_.length) late_.splice(0).slice(-12).forEach((i, k) => setTimeout(() => flyGuest(i), k * 350));
 }
-function overlay(pic, sec, ...kids) { clearTimeout(overTimer); const o = $('#over'); overUntil = Date.now() + sec * 1000; body.classList.add('solo'); const base = h('div.slide.in', { style: { transition: 'none' } }); o.replaceChildren(base); if (pic) img(src(pic), sec).then((i) => base.prepend(i), () => {}); base.append(h('div.shade'), text(kids)); const c = credit(pic); if (c) base.append(c); fit(base, true); o.classList.add('in'); cur?.video && (cur.video.muted = true);
-  overTimer = setTimeout(() => { o.classList.remove('in'); overUntil = 0; free = Date.now() + 1500; quiet(); if (!showing) body.classList.remove('solo'); if (cur?.video && sound.on) cur.video.muted = false; }, sec * 1000); }
+function overlay(pic, sec, ...kids) { clearTimeout(overTimer); const o = $('#over'); overUntil = Date.now() + sec * 1000; body.classList.add('solo'); const base = h('div.slide.in', { style: { transition: 'none' } }); o.replaceChildren(base); if (pic) img(src(pic), sec).then((i) => base.prepend(i), () => {}); base.append(h('div.shade'), text(kids)); const c = credit(pic); if (c) base.append(c); fit(base, true); o.classList.add('in'); hold();
+  overTimer = setTimeout(() => { o.classList.remove('in'); overUntil = 0; free = Date.now() + 1500; quiet(); if (!showing) body.classList.remove('solo'); release(); }, sec * 1000); return base; }
 const FAMOUS = ['sydney', 'tokyo', 'dubai', 'paris', 'london', 'rio', 'newyork', 'losangeles', 'stockholm', 'giza', 'hongkong', 'bangkok', 'athens', 'reykjavik', 'delhi', 'auckland', 'kathmandu', 'chicago', 'honolulu'];
 function mini(w, force) {
   if (showing || (!force && (!S.minis || Math.abs(TARGET - w.at) < 90e3))) return; const ps = [...w.places].sort((a, b) => (FAMOUS.indexOf(b.id) >= 0) - (FAMOUS.indexOf(a.id) >= 0) || (!!picFor(b.id)) - (!!picFor(a.id))), p = ps[0];
@@ -261,6 +271,18 @@ function announce(s, soon = true) {
   if (showing || Math.abs(TARGET - now()) < 40e3) return; sound.chime(); setTimeout(() => (s.type === 'other' || !overUntil ? 0 : sound.say(`/audio/${S.lang}/${soon ? 'soon-' : ''}${s.type}.mp3`, { late: 4 })), 1300);
   const n = Math.round((s.at - now()) / 60e3), head = !soon ? title(s) : n === 1 ? t('in1', { p: title(s) }) : n > 1 && n <= 90 ? t('inMin', { p: title(s), n }) : t('soonAt', { p: title(s) });
   const pic = { drinks: 'champagne', dinner: 'table', toast: 'champagne', speeches: 'table', fireworks: 'fireworks', games: 'people', dancing: 'people', breakfast: 'snow' }[s.type]; overlay(picFor(pic, 'champagne') || anyPic(), 25, h('div.hi', soon ? cap(t('at', { t: hhmm(s.at) })) : hhmm(now())), h('h2', head), s.note && h('p', s.note));
+}
+const GROUP_AT = 6; // minutes past midnight
+/** Gathers everyone, counts 3-2-1, and shows how to send the picture. */
+function group() {
+  if (showing || overUntil || Math.abs(TARGET - now()) < 90e3) return; sound.chime(); const lead = mode === 'demo' ? 8 : 35, end = Date.now() + lead * 1000, base = overlay(picFor('people', 'champagne') || anyPic(), lead + 21), T = base.querySelector('.text'); let was = null;
+  const step = () => {
+    if (!base.isConnected || !overUntil) { clearInterval(i); return; }
+    const n = Math.ceil((end - Date.now()) / 1000), k = n > 3 ? n : n > 0 ? -n : n > -4 ? 'smile' : 'send'; if (k === was) return;
+    if (n > 0 && n <= 3) { T.replaceChildren(h('h2.three', n)); sound.say(`/audio/${S.lang}/${n}.mp3`, { late: 0.35 }); } else if (k === 'smile') { T.replaceChildren(h('h2.three', t('groupSmile'))); sound.bell(1047, 0.3); }
+    else if (k === 'send') { T.replaceChildren(h('h2', t('groupSend')), h('div.qr', { svg: qr(CFG.join.qr) }), h('p', t('groupHow'))); } else if (typeof was !== 'number' || was < 0) T.replaceChildren(h('h2', t('groupHead')), h('p', t('groupBody')), h('div.hi', t('groupIn', { n }))); else T.lastChild.textContent = t('groupIn', { n });
+    if (typeof was !== typeof k || k < 0) fit(base, true); was = k;
+  }; const i = setInterval(step, 100); step();
 }
 const cap = (x) => x[0].toUpperCase() + x.slice(1);
 function flyGuest(i) {
@@ -293,6 +315,7 @@ function beat() {
     for (const w of crossed(WAVE, last, n)) inTurn(() => mini(w), n + 3 * 60e3);
     for (const x of crossed(heads(sched().filter((s) => s.announce), CFG.leadMin ?? 10, WAVE, TARGET), last, n)) inTurn(() => announce(x.event), x.event.at - 60e3);
     if (S.recap && !showing && mode !== 'demo' && crossed(RECAP_AT.map((m) => ({ at: TARGET + m * 60e3 })), last, n).length && !recap && startRecap()) advance();
+    if (S.groupPhoto) for (const x of crossed([{ at: TARGET + GROUP_AT * 60e3 }], last, n)) inTurn(group, x.at + 5 * 60e3);
     if (mode === 'demo' && sec % 7 === 0) react({ [['party', 'cheers', 'heart', 'laugh', 'clap', 'wow', 'fire'][Math.floor(Math.random() * 7)]]: 3, heart: 1 });
     nextInLine();
   }
@@ -316,32 +339,46 @@ function change(patch, redraw) {
   sound.volumes(); if (S.lang !== lang) { sound.preload(S.lang, CFG.voice); if (mode === 'demo') demoItems = demoGuests(); } if (cur?.video) cur.video.volume = S.videoVol / 100; if ('calm' in patch) { sky.calm = S.calm; if (S.calm) { sky.clear(); note = ''; if (cur?.extra) advance(); } } if ('quality' in patch) sky.quality = S.quality === 'low' ? 0.4 : 1; hud(); if (redraw && begun && !showing) advance();
   if (['mode', 'cats', 'one'].some((k) => k in patch) && begun && cur && !showing && !recap && !prog.allowed(S, Object.keys(CATS)).includes(cur.pick.cat)) advance();
 }
+/** What the host has set for all screens since this one last heard, however long it has been away. */
+let seen = null; try { seen = JSON.parse(localStorage.getItem(`${KEY}-seen`)); } catch { /* as new */ }
+function catchUp() {
+  const d = CFG.displayDefaults || {}, at = CFG.displayAt || {}, fresh = !Object.keys(stored).length, top = Math.max(seen || 0, ...Object.values(at));
+  const p = Object.fromEntries(Object.entries(d).filter(([k, v]) => fresh || (at[k] || 0) > (seen || 0) || (seen === null && k === 'calm' && v === true)));
+  if (top !== seen) { seen = top; try { localStorage.setItem(`${KEY}-seen`, JSON.stringify(seen)); } catch { /* private mode */ } }
+  if (Object.keys(p).length) change(p, 'lang' in p && p.lang !== S.lang);
+}
 function openSettings() {
-  const d = $('#settings'), acts = { demo: () => { d.close(); demo(); }, jump60: () => { d.close(); jump(60); advance(); }, jump20: () => { d.close(); jump(20); }, recap: () => { d.close(); if (!showing && startRecap(true)) advance(); }, mini: () => { d.close(); mini(WAVE[Math.floor(Math.random() * WAVE.length)], true); }, voice: async () => { await sound.unlock(); sound.say(`/audio/${S.lang}/happy.mp3`, { late: 5 }); }, full, redraw: () => { const y = d.scrollTop; openSettings(); d.scrollTop = y; } };
+  const d = $('#settings'), acts = { demo: () => { d.close(); demo(); }, jump60: () => { d.close(); jump(60); advance(); }, jump20: () => { d.close(); jump(20); }, recap: () => { d.close(); if (!showing && startRecap(true)) advance(); }, group: () => { d.close(); inTurn(group, Infinity); }, mini: () => { d.close(); mini(WAVE[Math.floor(Math.random() * WAVE.length)], true); }, voice: async () => { await sound.unlock(); sound.say(`/audio/${S.lang}/happy.mp3`, { late: 5 }); }, full, redraw: () => { const y = d.scrollTop; openSettings(); d.scrollTop = y; } };
   d.replaceChildren(h('header', h('h2', t('settings')), h('button.btn', { onclick: () => d.close() }, t('close'))), settingsForm({ t, isEmpty: (c) => !itemsOf(c).length, s: { ...S }, set: (p) => change(p, 'lang' in p), actions: acts, footer: h('p.hint', t('thisScreen'), ' ', h('a', { href: '/admin', target: '_blank', style: { color: 'var(--flare)' } }, t('adminLink'))) })); if (!d.open) d.showModal();
 }
 function full() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); }
 
 // ---------- server ----------
 async function sync() { const k = await clockSkew(); if (k !== null && !showing && Math.abs(k - skew) > 150) { skew = k; last = now(); } }
-function take(b) { if (b.config) { CFG = b.config; const fresh = !Object.keys(stored).length; if (fresh && Object.keys(CFG.displayDefaults || {}).length) { S = tidy(CFG.displayDefaults, S); sky.calm = S.calm; } } if (b.items) items = b.items; if (b.votes) votes = b.votes; if (b.news) news = b.news; if (b.extra) extra = b.extra; }
+function take(b) { if (b.config) { CFG = b.config; catchUp(); } if (b.items) items = b.items; if (b.votes) votes = b.votes; if (b.news) news = b.news; if (b.extra) extra = b.extra; }
 let lost = 0;
+/** However short the break was, something may have been said meanwhile. */
+async function refresh(es) { try { take(await api('GET', '/api/bootstrap')); retime(); hud(); } catch { if (es.readyState === 1) setTimeout(() => refresh(es), 3000); } }
+let ME = Math.random().toString(36).slice(2, 12); try { ME = localStorage.getItem(`${KEY}-id`) || ME; localStorage.setItem(`${KEY}-id`, ME); } catch { /* a new one each time */ }
+const hevc = playsHevc();
+/** Tells the admin page that this screen is alive, and what it shows. */
+const report = () => api('POST', '/api/screen', { id: ME, cat: showing || (overUntil ? 'over' : cur?.pick.cat), mode, started: begun, sound: sound.on, calm: S.calm, hevc, w: innerWidth, h: innerHeight }).catch(() => {});
 function listen() {
-  const es = new EventSource('/api/events');
-  es.onopen = async () => { clearTimeout(lost); lost = 0; if (!online) { online = true; try { take(await api('GET', '/api/bootstrap')); retime(); } catch { /* the next event will tell */ } hud(); } };
+  const es = new EventSource(`/api/events?screen=${ME}`);
+  es.onopen = () => { clearTimeout(lost); lost = 0; online = true; refresh(es); report(); };
   es.onerror = () => { lost ||= setTimeout(() => { online = false; hud(); }, 8000); if (es.readyState === 2) setTimeout(listen, 5000); };
   es.onmessage = (m) => { const { type, data } = JSON.parse(m.data);
     if (type === 'items') { items = data; if (cur && ['g_photos', 'g_words', 'g_recap'].includes(cur.pick?.cat) && !['open', 'close'].includes(cur.pick.id) && !guests().some((i) => i.id === cur.pick.id)) advance(); } else if (type === 'arrived') arrived(data); else if (type === 'votes') { votes = data; cur?.votes?.(); } else if (type === 'react') react(data); else if (type === 'news') news = data;
-    else if (type === 'config') { take({ config: data }); sound.preload(S.lang, CFG.voice); retime(); hud(); } else if (type === 'settings') change(data, true); else if (type === 'command') command(data); };
+    else if (type === 'config') { take({ config: data }); sound.preload(S.lang, CFG.voice); retime(); hud(); cur?.votes?.(); } else if (type === 'command') command(data); };
 }
-function command(c) { ({ jump: () => { jump(c.seconds); if (c.seconds > 20) advance(); }, mini: () => inTurn(() => mini(WAVE[Math.floor(Math.random() * WAVE.length)], true), Infinity), demo, live, next: () => advance(), reload: () => location.reload(), announce: () => { const s = sched().find((x) => x.id === c.id); if (s) inTurn(() => announce(s, c.when !== 'now'), Infinity); }, recap: () => { if (!showing && startRecap(true)) advance(); } })[c.name]?.(); }
+function command(c) { ({ jump: () => { jump(c.seconds); if (c.seconds > 20) advance(); }, mini: () => inTurn(() => mini(WAVE[Math.floor(Math.random() * WAVE.length)], true), Infinity), demo, live, next: () => advance(), reload: () => location.reload(), announce: () => { const s = sched().find((x) => x.id === c.id); if (s) inTurn(() => announce(s, c.when !== 'now'), Infinity); }, recap: () => { if (!showing && startRecap(true)) advance(); }, group: () => inTurn(group, Infinity) })[c.name]?.(); }
 
 async function wake() { try { await navigator.wakeLock?.request('screen'); } catch { /* not allowed on plain http */ } }
 async function begin(fullscreen) { if (begun) return; begun = true; $('#start').replaceChildren(); await sound.unlock(); if (fullscreen && !Q.has('window')) full(); sound.preload(S.lang, CFG.voice); wake(); hud(); if (!S.calm) tell(`${t('flashShow')}. ${t('flashHow')}`, 15); if (Q.get('demo')) demo(); else if (Q.get('test')) { jump(+Q.get('test') || 60); if (now() < TARGET - 16e3) advance(); } else if (now() >= TARGET && now() - TARGET < 5 * 60e3) midnightShow({ late: (now() - TARGET) / 1000 }); else if (!showing) advance(); }
 
 async function main() {
   const [b, m] = await Promise.all([api('GET', '/api/bootstrap').catch(() => null), fetch('/media/media.json').then((r) => (r.ok ? r.json() : [])).catch(() => []), sync()]);
-  if (b) take(b); else online = false; media = m; readyMidnight(); last = now(); retime(); hud(); listen(); setInterval(beat, 50); setInterval(sync, 10 * 60e3);
+  if (b) take(b); else online = false; media = m; readyMidnight(); last = now(); retime(); hud(); listen(); setInterval(beat, 50); setInterval(report, 15e3); setInterval(drift, 3 * 60e3); setInterval(sync, 10 * 60e3);
   setInterval(() => { if (document.visibilityState === 'visible') wake(); }, 5 * 60e3);
   const go = h('button.btn.go', { onclick: () => begin(true) }, t('start')); $('#start').append(h('div', h('h1', t('startHead')), h('p', t('startHint')), go, h('p.small', `${t('flashShow')}. ${t('flashHow')}.`))); go.focus();
   if (Q.has('go')) begin(false); else setTimeout(() => begin(false), 25000); // unattended screens start by themselves
@@ -349,5 +386,5 @@ async function main() {
 let mouse; addEventListener('mousemove', () => { body.classList.add('mouse'); clearTimeout(mouse); mouse = setTimeout(() => body.classList.remove('mouse'), 3000); });
 addEventListener('pointerdown', async () => { if (begun && !sound.on) { await sound.unlock(); sound.preload(S.lang, CFG.voice); hud(); } });
 addEventListener('keydown', (e) => { if (!begun || $('#settings').open || e.ctrlKey || e.metaKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (k === 's' || k === 'contextmenu') openSettings(); else if (k === 'f') full(); else if (k === 'arrowright') advance(); else if (k === 'escape' && mode !== 'live') live(); else if (k === 'enter' && e.target === body) openSettings(); });
-window.party = { jump, demo, live, mini, react, recap: () => startRecap(true) && advance(), get state() { return { mode, showing, over: overUntil > 0, waiting: waiting.length, recap: recap?.length ?? null, now: now(), target: TARGET, year: YEAR, cat: cur?.pick, voices: sound.voices, particles: sky.n, sound: sound.on }; }, showItem, sky, itemsOf };
+window.party = { jump, demo, live, mini, group, drift, announce, react, recap: () => startRecap(true) && advance(), get state() { return { mode, showing, over: overUntil > 0, waiting: waiting.length, recap: recap?.length ?? null, now: now(), target: TARGET, year: YEAR, cat: cur?.pick, left: held ? held.left : nextAt - Date.now(), calm: S.calm, voices: sound.voices, particles: sky.n, sound: sound.on }; }, showItem, sky, itemsOf };
 main();
