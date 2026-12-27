@@ -6,6 +6,22 @@ English and Swedish. The download is about 750 MB, most of it pictures and video
 
 *Svensk snabbstart: installera Node.js, kör `start.bat` (Windows) eller `./start.sh` (Mac, Linux) och klicka på flaggan uppe till höger för att byta språk.*
 
+> [!WARNING]
+> **For your own local network only. Do not put this on the internet.** It is made for a party at home, on wifi you trust. There is no encryption, so passwords, photos and greetings travel in plain text, and anyone who can open the address sees the show without a password. Do not forward a port to it in your router, and do not run it on a public server or behind a public tunnel.
+
+![Midnight on the TV: 2027, Happy new year, and the guests' fireworks over a city](docs/midnight.jpg)
+
+| | |
+|---|---|
+| ![A red heart firework over the city with the name of the guest who made it](docs/guest-firework.jpg) | ![A world map with day and night, and where it is midnight](docs/map.jpg) |
+| Each guest's firework, with their name | Where it is midnight right now |
+| ![QR codes for the wifi and for joining](docs/join.jpg) | ![The admin page with remote control, screens and programme](docs/admin.jpg) |
+| Two codes to scan: the wifi, then the party | The admin page |
+
+<img src="docs/phone.jpg" width="260" alt="The party page on a phone, with a star-shaped firework being designed">
+
+*Guests design their firework on the phone. The names, wifi and address in these pictures are made up. Photos behind them: [Tokyo by night](https://commons.wikimedia.org/wiki/File:Minato_City,_Tokyo,_Japan_%28Night%29-denoised.jpg) by David Kernan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), and [Fireworks over the Swan River, Perth](https://commons.wikimedia.org/wiki/File:Australia_Day_2013_Perth_28.jpg) by Kaoz69, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0), as is the picture with the codes.*
+
 ## Start
 
 On the computer connected to the TV:
@@ -24,7 +40,7 @@ More screens can show the same party: open the computer's address on them, for e
 
 1. **Run the test.** Press `S` on the screen and choose "Jump to 23:59". You get the last minute, the voice, the declaration and everyone's fireworks. Check the volume on the TV itself.
 2. **Scan the QR code with a phone.** The phone has to be on the same wifi as the computer. If the page does not open, the computer's firewall is probably blocking Node.js, or the wifi is a guest network that keeps devices apart.
-3. **Add your wifi** on the admin page, name and password. The TV then shows a QR code for it next to the one for joining, since phones have to be on the wifi first. Everyone who can see the TV can use it. It is never shown when guests join over an address on the internet.
+3. **Add your wifi** on the admin page, name and password. The TV then shows a QR code for it next to the one for joining, since phones have to be on the wifi first. Everyone who can see the TV can use it.
 4. **Set your programme** on the admin page: drinks, dinner, speeches, toast, breakfast. Items marked "Announce" take over the screen with a chime and a voice, ten minutes ahead so that people can get ready ("Dinner in 10 minutes"). You choose how long before. If that moment is a full or half hour, or midnight somewhere in the world, the announcement moves a few minutes earlier, and two announcements never play at the same time.
 5. **Turn off sleep and the screen saver** on the computer.
 6. **Turn on automatic time.** The countdown follows the computer's clock. The admin page warns you if it is wrong.
@@ -86,7 +102,7 @@ If the server asks for a pause, the script waits. You can stop it and run it aga
 
 - Everything your party creates is stored in `data/`, which git ignores. To start over, stop the server and delete `data/party.json`, `data/party.json.bak` and the folder `data/uploads/`. Keep `data/extra/`: your own pictures and videos are there.
 - The show works without internet, apart from the news.
-- It is made for a home network and has no encryption. If guests should join over mobile data, put a tunnel with https in front and enter its address under "Address in the QR code".
+- Guests have to be on the same wifi as the computer. Joining over mobile data would mean putting the show on the internet, which it is not made for: see the warning at the top.
 - The news comes from public RSS feeds. Google's feed is meant for personal, non-commercial use; replace it on the admin page if you show this in public.
 - The built-in voices are synthetic.
 - Other options: `PORT`, `DATA_DIR`, `ADMIN_PASSWORD`, `GUEST_PASSWORD` and `BROWSER_PATH` as environment variables.
